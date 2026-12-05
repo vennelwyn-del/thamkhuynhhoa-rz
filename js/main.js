@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THẨM KHUYNH HÒA — LOGIC TƯƠNG TÁC, VOICE, MẪU HỒ SƠ & CANVAS TUYẾT
+   THẨM KHUYNH HÒA — LOGIC TƯƠNG TÁC, GATE VIDEO AUDIO, VOICE & CANVAS TUYẾT
    ========================================================================== */
 
 (function () {
@@ -69,7 +69,7 @@
   }
 
   // ========================================================================
-  // 1. ĐƯỜNG DẪN NGOÀI, VIDEO NỀN & ẢNH NHÂN VẬT CHÍNH
+  // 1. ĐƯỜNG DẪN NGOÀI, VIDEO NỀN CÓ TIẾNG Ở GATE & ẢNH NHÂN VẬT CHÍNH
   // ========================================================================
   function hydrateLinks() {
     const links = CONFIG.links || {};
@@ -96,29 +96,232 @@
   function initBackgroundVideo() {
     const video = $('#bg-video');
     const source = $('#bg-video-source');
-    const videoUrl = CONFIG.media && CONFIG.media.bgVideo ? CONFIG.media.bgVideo.trim() : '';
+    const gate = $('#gate-overlay');
+    const soundBtn = $('#gate-video-sound-btn');
 
-    if (!video || !source || !videoUrl) return;
+    const mediaCfg = CONFIG.media || {};
+    const videoUrl = mediaCfg.bgVideo ? mediaCfg.bgVideo.trim() : '';
+    const rawVol = Number(mediaCfg.bgVideoVolume);
+    const targetVolume = Number.isFinite(rawVol) ? Math.min(1, Math.max(0, rawVol)) : 0.75;
+    const gateOnly = mediaCfg.bgVideoGateOnly !== false;
 
-    source.src = videoUrl;
-    video.load();
+    let userMuted = false;
+    let fadeFrameId = null;
+    let disarmAutoUnmute = null;
 
-    const markReady = () => {
-      video.classList.add('is-ready');
-    };
+    function updateSoundButton(isSoundOn, isWaitingTap = false) {
+      if (!soundBtn) return;
+      const glyph = $('.pill-glyph', soundBtn);
+      const label = $('.sound-label', soundBtn);
 
-    video.addEventListener('canplay', markReady, { once: true });
-    video.addEventListener('loadeddata', markReady, { once: true });
-    video.addEventListener('error', () => {
-      video.classList.remove('is-ready');
-    });
+      soundBtn.classList.toggle('is-active', isSoundOn);
+      if (glyph) glyph.textContent = isSoundOn ? '♫' : '♪';
+      if (label) {
+        if (!videoUrl) {
+          label.textContent = 'Tiếng video';
+        } else if (isSoundOn) {
+          label.textContent = 'Đang bật tiếng';
+        } else {
+          label.textContent = isWaitingTap ? 'Bật tiếng video' : 'Đã tắt tiếng';
+        }
+      }
+    }
 
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        // Trình duyệt có thể chờ người dùng tương tác ở Gate
+    function fadeVideoVolume(toVolume, durationMs, onComplete) {
+      if (fadeFrameId) {
+        cancelAnimationFrame(fadeFrameId);
+        fadeFrameId = null;
+      }
+
+      if (!video || durationMs <= 0) {
+        if (video) video.volume = toVolume;
+        if (onComplete) onComplete();
+        return;
+      }
+
+      const fromVolume = video.volume;
+      const startTime = performance.now();
+
+      function step(now) {
+        const progress = Math.min(1, (now - startTime) / durationMs);
+        video.volume = Math.min(1, Math.max(0, fromVolume + (toVolume - fromVolume) * progress));
+        if (progress < 1) {
+          fadeFrameId = requestAnimationFrame(step);
+        } else {
+          fadeFrameId = null;
+          if (onComplete) onComplete();
+        }
+      }
+
+      fadeFrameId = requestAnimationFrame(step);
+    }
+
+    function clearAutoUnmute() {
+      if (typeof disarmAutoUnmute === 'function') {
+        disarmAutoUnmute();
+        disarmAutoUnmute = null;
+      }
+    }
+
+    function armAutoUnmute() {
+      clearAutoUnmute();
+      if (!gate || !video || !videoUrl) return;
+
+      const onFirstGateInteraction = (e) => {
+        if (gate.classList.contains('is-leaving') || userMuted) {
+          clearAutoUnmute();
+          return;
+        }
+
+        // Nếu người dùng bấm thẳng nút rời Gate thì không bật tiếng video đột ngột lúc đang thoát
+        if (e.target.closest('#enter-site-btn, #enter-silent-btn')) {
+          clearAutoUnmute();
+          return;
+        }
+
+        // Nếu bấm đúng nút Tiếng video thì để handler riêng của nút xử lý
+        if (e.target.closest('#gate-video-sound-btn')) {
+          clearAutoUnmute();
+          return;
+        }
+
+        clearAutoUnmute();
+        video.muted = false;
+        video.volume = 0;
+        video
+          .play()
+          .then(() => {
+            fadeVideoVolume(targetVolume, 320);
+            updateSoundButton(true, false);
+          })
+          .catch(() => {});
+      };
+
+      gate.addEventListener('pointerdown', onFirstGateInteraction);
+      gate.addEventListener('keydown', onFirstGateInteraction);
+
+      disarmAutoUnmute = () => {
+        gate.removeEventListener('pointerdown', onFirstGateInteraction);
+        gate.removeEventListener('keydown', onFirstGateInteraction);
+      };
+    }
+
+    if (soundBtn) {
+      soundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        clearAutoUnmute();
+
+        if (!video || !videoUrl) {
+          showToast('Chưa chèn đường dẫn video nền trong js/config.js.');
+          return;
+        }
+
+        const currentlySilent = video.muted || video.paused || video.volume === 0;
+        if (currentlySilent) {
+          userMuted = false;
+          video.muted = false;
+          video.volume = 0;
+          video
+            .play()
+            .then(() => {
+              fadeVideoVolume(targetVolume, 280);
+              updateSoundButton(true, false);
+            })
+            .catch(() => {
+              showToast('Không thể phát tiếng video lúc này.');
+            });
+        } else {
+          userMuted = true;
+          fadeVideoVolume(0, 220, () => {
+            video.muted = true;
+          });
+          updateSoundButton(false, false);
+        }
       });
     }
+
+    if (video && source && videoUrl) {
+      source.src = videoUrl;
+      video.load();
+
+      const markReady = () => {
+        video.classList.add('is-ready');
+      };
+
+      video.addEventListener('canplay', markReady, { once: true });
+      video.addEventListener('loadeddata', markReady, { once: true });
+      video.addEventListener('error', () => {
+        video.classList.remove('is-ready');
+      });
+
+      // Thử phát có tiếng ngay khi vào Gate
+      video.muted = false;
+      video.volume = targetVolume;
+
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            updateSoundButton(true, false);
+          })
+          .catch(() => {
+            // Trình duyệt chặn tự phát có tiếng khi chưa tương tác -> chạy nền không tiếng và chờ chạm đầu tiên
+            video.muted = true;
+            video.volume = 0;
+            video.play().catch(() => {});
+            updateSoundButton(false, true);
+            armAutoUnmute();
+          });
+      }
+    } else {
+      updateSoundButton(false, false);
+    }
+
+    return {
+      onEnterMain(withMusic) {
+        clearAutoUnmute();
+        if (!video || !videoUrl) return;
+
+        if (gateOnly || withMusic) {
+          if (!video.muted) {
+            fadeVideoVolume(0, 520, () => {
+              video.muted = true;
+            });
+          }
+        } else if (!userMuted) {
+          video.muted = false;
+          video.play().catch(() => {});
+          fadeVideoVolume(targetVolume, 400);
+        }
+      },
+      onReturnToGate() {
+        if (!video || !videoUrl) return;
+
+        if (!userMuted) {
+          video.muted = false;
+          video.volume = 0;
+          video
+            .play()
+            .then(() => {
+              fadeVideoVolume(targetVolume, 500);
+              updateSoundButton(true, false);
+            })
+            .catch(() => {
+              updateSoundButton(false, true);
+              armAutoUnmute();
+            });
+        } else {
+          updateSoundButton(false, false);
+        }
+      },
+      muteForMedia() {
+        if (!video || video.muted) return;
+        fadeVideoVolume(0, 320, () => {
+          video.muted = true;
+        });
+        updateSoundButton(false, false);
+      }
+    };
   }
 
   function hydrateCharacterImages() {
@@ -525,7 +728,7 @@
   // ========================================================================
   // 9. TRÌNH PHÁT AUDIO TRÊN THANH HEADER (DROPDOWN + HẠ ÂM KHI VOICE PHÁT)
   // ========================================================================
-  function createRadioController() {
+  function createRadioController(videoAudioController) {
     const dock = $('#radio-dock');
     const quickPlayBtn = $('#radio-quick-play');
     const togglePanelBtn = $('#radio-toggle-panel');
@@ -634,6 +837,7 @@
       applyEffectiveVolume();
 
       if (autoPlay) {
+        if (videoAudioController) videoAudioController.muteForMedia();
         const playPromise = audio.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise
@@ -660,6 +864,7 @@
       }
 
       if (audio.paused) {
+        if (videoAudioController) videoAudioController.muteForMedia();
         applyEffectiveVolume();
         audio
           .play()
@@ -767,6 +972,12 @@
           loadTrack(validIdx, true);
         }
       },
+      pause() {
+        if (audio && !audio.paused) {
+          audio.pause();
+          updatePlayingState(false);
+        }
+      },
       collapse() {
         setDropdownOpen(false);
       },
@@ -784,14 +995,14 @@
   // ========================================================================
   // 10. VOICE CỦA THẨM KHUYNH HÒA (Mục 柒 · 声韵)
   // ========================================================================
-  function initVoiceShowcase(radioController) {
+  function initVoiceShowcase(radioController, videoAudioController) {
     const grid = $('#voice-grid');
     const audio = $('#voice-audio');
     const playAllBtn = $('#voice-play-all-btn');
     const stopBtn = $('#voice-stop-btn');
     const samples = Array.isArray(CONFIG.voiceSamples) ? CONFIG.voiceSamples : [];
 
-    if (!grid || !audio) return;
+    if (!grid || !audio) return { stopAll() {} };
 
     grid.innerHTML = samples
       .map((item, idx) => {
@@ -868,9 +1079,9 @@
       const card = cards[idx];
       const btn = $('[data-voice-toggle]', card);
 
-      // Nếu đang chọn đúng câu hiện tại thì bật / tạm dừng
       if (activeIdx === idx && audio.getAttribute('src')) {
         if (audio.paused) {
+          if (videoAudioController) videoAudioController.muteForMedia();
           if (radioController) radioController.duckForVoice();
           audio
             .play()
@@ -892,6 +1103,7 @@
       audio.src = item.src.trim();
       audio.load();
 
+      if (videoAudioController) videoAudioController.muteForMedia();
       if (radioController) radioController.duckForVoice();
 
       audio
@@ -997,6 +1209,8 @@
     if (stopBtn) {
       stopBtn.addEventListener('click', stopAllVoice);
     }
+
+    return { stopAll: stopAllVoice };
   }
 
   // ========================================================================
@@ -1094,12 +1308,11 @@
   // ========================================================================
   // 12. CỔNG GATE & NÚT MỞ LẠI GATE INTRO
   // ========================================================================
-  function initGate(radioController) {
+  function initGate(radioController, voiceController, videoAudioController) {
     const gate = $('#gate-overlay');
     const enterBtn = $('#enter-site-btn');
     const silentBtn = $('#enter-silent-btn');
     const reopenBtn = $('#reopen-gate-btn');
-    const video = $('#bg-video');
     const nav = $('#main-nav');
 
     if (!gate) {
@@ -1114,8 +1327,8 @@
       gate.classList.add('is-leaving');
       document.body.classList.remove('is-locked');
 
-      if (video && video.paused && CONFIG.media && CONFIG.media.bgVideo) {
-        video.play().catch(() => {});
+      if (videoAudioController) {
+        videoAudioController.onEnterMain(withMusic);
       }
 
       if (withMusic && radioController) {
@@ -1130,12 +1343,22 @@
     function reopenGate() {
       if (hideTimer) clearTimeout(hideTimer);
       if (nav) nav.classList.remove('is-open');
-      if (radioController) radioController.collapse();
+      if (radioController) {
+        radioController.collapse();
+        radioController.pause();
+      }
+      if (voiceController) {
+        voiceController.stopAll();
+      }
 
       gate.style.display = 'flex';
       void gate.offsetWidth;
       gate.classList.remove('is-leaving');
       document.body.classList.add('is-locked');
+
+      if (videoAudioController) {
+        videoAudioController.onReturnToGate();
+      }
     }
 
     if (enterBtn) enterBtn.addEventListener('click', () => openGate(true));
@@ -1314,7 +1537,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     initThemeSwitcher();
     hydrateLinks();
-    initBackgroundVideo();
+    const videoAudioController = initBackgroundVideo();
     hydrateCharacterImages();
     initWardrobeFilter();
     initLocations();
@@ -1326,10 +1549,10 @@
 
     observeRevealItems($$('.reveal-item'));
 
-    const radioController = createRadioController();
-    initVoiceShowcase(radioController);
+    const radioController = createRadioController(videoAudioController);
+    const voiceController = initVoiceShowcase(radioController, videoAudioController);
     initGuideAndTemplate();
-    initGate(radioController);
+    initGate(radioController, voiceController, videoAudioController);
 
     initCursorGlow();
     initSnowCanvas();

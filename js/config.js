@@ -73,7 +73,7 @@ window.SITE_CONFIG = {
       context: 'Đời thường',
       title: 'Bữa tối ở Quốc Mậu',
       transcript: 'Chuyện bên ngoài của em chị không hỏi tới. Có điều tối nào không về ăn cơm thì nhắn cho chị một tiếng trước năm giờ chiều là được, đỡ mất công dì Tần nấu thừa.',
-      src: ''
+      src: 'assets/Chars/ThamKhuynhHoa/voice01.mp3'
     },
     {
       id: 'voice-02',
@@ -81,15 +81,15 @@ window.SITE_CONFIG = {
       context: 'Cuối tuần',
       title: 'Mật khẩu tủ rượu',
       transcript: 'Tối thứ sáu này ban đầu chị có cái hẹn bên ngoài, nhưng hai đứa mới dọn về chung nên chị nhắn hủy rồi. Em ở nhà cần dùng gì cứ bảo dì Tần, mật khẩu tủ rượu dưới tầng chị để giống ngày sinh của em đấy.',
-      src: ''
+      src: 'assets/Chars/ThamKhuynhHoa/voice02.mp3'
     },
     {
       id: 'voice-03',
       hanzi: '声 · 03',
       context: 'Trò chuyện',
       title: 'Khác với năm xưa',
-      transcript: 'Hồi trước gặp chị câu dài nhất em nói được là "Em chào chị Hòa", lúc nào cũng đứng cách xa cả mét. Kết hôn xong lại đổi sang cái kiểu ăn nói dỗ người thế này, nghe chưa quen tai đâu.',
-      src: ''
+      transcript: 'Hồi trước gặp chị câu dài nhất em nói được là Em chào chị Hòa", lúc nào cũng đứng cách xa cả mét. Kết hôn xong lại đổi sang cái kiểu ăn nói dỗ người thế này, nghe chưa quen tai đâu.',
+      src: 'assets/Chars/ThamKhuynhHoa/voice03.mp3'
     },
     {
       id: 'voice-04',
@@ -97,7 +97,7 @@ window.SITE_CONFIG = {
       context: 'Đêm đông',
       title: 'Trước giờ nghỉ',
       transcript: 'Thôi đi, đừng có nhìn chị bằng cái ánh mắt đấy, chị qua cái tuổi nghe hai câu nói ngọt là tưởng thật rồi. Chị vào tắm trước đây, bình nước nóng bật sẵn rồi đấy.',
-      src: ''
+      src: 'assets/Chars/ThamKhuynhHoa/voice04.mp3'
     },
     {
       id: 'voice-05',
@@ -105,7 +105,7 @@ window.SITE_CONFIG = {
       context: 'Xã giao',
       title: 'Trên bàn tiệc',
       transcript: 'Chuyện trong nhà, hai đứa tôi tự thu xếp với nhau được. Cảm ơn anh đã hỏi thăm, tôi xin phép qua bàn bên kia trước.',
-      src: ''
+      src: 'assets/Chars/ThamKhuynhHoa/voice05.mp3'
     }
   ],
 
