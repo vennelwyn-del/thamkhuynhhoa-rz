@@ -1,22 +1,22 @@
 /* ==========================================================================
-   FILE 5/11 · css/animations.css
-   Thẩm Khuynh Hòa (沈倾禾) · Hiệu Ứng Tuyết Bắc Kinh, Sóng Âm & Chuyển Cảnh
+   css/animations.css
+   Thẩm Khuynh Hòa (沈倾禾) · Chuyển Động Tĩnh Lặng, Sóng Âm & Nền Video
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. HIỆU ỨNG TUYẾT CUỐI ĐÔNG BẮC KINH (GPU-ACCELERATED)
+   1. TUYẾT CUỐI ĐÔNG BẮC KINH (MỜ NHẸ, TỐI ƯU PIN ANDROID / IOS)
 -------------------------------------------------------------------------- */
 .snowflake {
   position: absolute;
   top: -16px;
   left: var(--x, 50%);
-  width: var(--size, 4px);
-  height: var(--size, 4px);
+  width: var(--size, 3.5px);
+  height: var(--size, 3.5px);
   border-radius: 50%;
   background: var(--snow-color);
-  opacity: var(--alpha, 0.55);
+  opacity: var(--alpha, 0.35);
   will-change: transform, opacity;
-  animation: snowFall var(--dur, 14s) linear var(--delay, 0s) infinite;
+  animation: snowFall var(--dur, 16s) linear var(--delay, 0s) infinite;
 }
 
 @keyframes snowFall {
@@ -24,30 +24,61 @@
     transform: translate3d(0, -2vh, 0) scale(0.85);
     opacity: 0;
   }
-  12% {
-    opacity: var(--alpha, 0.55);
+  15% {
+    opacity: var(--alpha, 0.35);
   }
   50% {
-    transform: translate3d(var(--drift, 18px), 50vh, 0) scale(1);
+    transform: translate3d(var(--drift, 14px), 50vh, 0) scale(1);
   }
-  88% {
-    opacity: var(--alpha, 0.55);
+  85% {
+    opacity: var(--alpha, 0.35);
   }
   100% {
-    transform: translate3d(calc(var(--drift, 18px) * -0.6), 104vh, 0) scale(0.9);
+    transform: translate3d(calc(var(--drift, 14px) * -0.55), 104vh, 0) scale(0.9);
     opacity: 0;
   }
 }
 
 /* --------------------------------------------------------------------------
-   2. GATE INTRO & CHUYỂN CẢNH NỘI DUNG
+   2. NỀN VIDEO CĂN HỘ & CHẾ ĐỘ KHUNG CẢNH (CINEMA MODE)
+-------------------------------------------------------------------------- */
+.tkh-bg-video {
+  animation: tkhVideoReveal 900ms var(--ease-out) both;
+}
+
+@keyframes tkhVideoReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+body.tkh-cinema-mode .tkh-cinema-exit {
+  animation: cinemaExitRise 320ms var(--ease-out) both;
+}
+
+@keyframes cinemaExitRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. GATE INTRO & HIỂN THỊ THẺ KÍNH BÓNG MỜ
 -------------------------------------------------------------------------- */
 .gate-intro:not(.is-hidden) .gate-hero {
-  animation: gateRise 620ms var(--ease-out) both;
+  animation: gateRise 680ms var(--ease-out) both;
 }
 
 .gate-intro:not(.is-hidden) .gate-bento-card {
-  animation: gateRise 580ms var(--ease-out) both;
+  animation: gateRise 620ms var(--ease-out) both;
 }
 
 .gate-intro:not(.is-hidden) .gate-bento-card:nth-child(1) { animation-delay: 60ms; }
@@ -60,7 +91,7 @@
 @keyframes gateRise {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
@@ -69,7 +100,7 @@
 }
 
 .panel-enter {
-  animation: panelFadeIn 280ms var(--ease-out) both;
+  animation: panelFadeIn 300ms var(--ease-out) both;
 }
 
 @keyframes panelFadeIn {
@@ -84,30 +115,30 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. SÓNG ÂM LOUNGE QUỐC MẬU & ĐÈN TÍN HIỆU
+   4. SÓNG ÂM LOUNGE QUỐC MẬU (NHỊP CHẬM ÊM)
 -------------------------------------------------------------------------- */
 .soundboard-panel.is-playing .viz-bars span {
-  opacity: 0.92;
-  animation: loungeWave 1.15s ease-in-out infinite alternate;
+  opacity: 0.88;
+  animation: loungeWave 1.35s ease-in-out infinite alternate;
 }
 
 .soundboard-panel.is-playing .viz-bars span:nth-child(3n + 1) {
-  animation-duration: 0.85s;
+  animation-duration: 1.05s;
   animation-delay: -0.2s;
 }
 
 .soundboard-panel.is-playing .viz-bars span:nth-child(3n + 2) {
-  animation-duration: 1.25s;
+  animation-duration: 1.45s;
   animation-delay: -0.55s;
 }
 
 .soundboard-panel.is-playing .viz-bars span:nth-child(4n) {
-  animation-duration: 1.05s;
+  animation-duration: 1.2s;
   animation-delay: -0.8s;
 }
 
 .soundboard-panel.is-playing .viz-bars span:nth-child(5n) {
-  animation-duration: 0.72s;
+  animation-duration: 0.9s;
   animation-delay: -0.35s;
 }
 
@@ -116,48 +147,46 @@
     height: 18%;
   }
   50% {
-    height: 62%;
+    height: 58%;
   }
   100% {
-    height: 92%;
+    height: 86%;
   }
 }
 
-/* Nhịp sáng nhẹ ở chấm audio khi đang phát trên thanh điều hướng */
 .nav-ctrl-btn[aria-pressed="true"] .audio-dot {
-  animation: audioPulse 1.8s ease-in-out infinite;
+  animation: audioPulse 2.2s ease-in-out infinite;
 }
 
 @keyframes audioPulse {
   0%, 100% {
     transform: scale(1);
-    opacity: 0.85;
+    opacity: 0.8;
   }
   50% {
-    transform: scale(1.35);
+    transform: scale(1.3);
     opacity: 1;
   }
 }
 
 /* --------------------------------------------------------------------------
-   4. BỘ LỌC NOIR, DÂY NỐI PINBOARD & TOAST THÔNG BÁO
+   5. TỬ VỤ NOIR, DÂY NỐI PINBOARD & TOAST THÔNG BÁO
 -------------------------------------------------------------------------- */
 [data-noir="on"] .noir-overlay {
-  animation: noirBreath 7s ease-in-out infinite alternate;
+  animation: noirBreath 8s ease-in-out infinite alternate;
 }
 
 @keyframes noirBreath {
   from {
-    opacity: 0.88;
+    opacity: 0.86;
   }
   to {
     opacity: 1;
   }
 }
 
-/* Dòng chảy mờ cho các dây nối nét đứt (quá khứ / bạn tình cũ) khi được chọn */
 .pin-edge.is-dashed.is-highlighted {
-  animation: edgeFlow 1.6s linear infinite;
+  animation: edgeFlow 1.8s linear infinite;
 }
 
 @keyframes edgeFlow {
@@ -169,7 +198,6 @@
   }
 }
 
-/* Toast vào & ra mượt mà trên cả Desktop lẫn Mobile */
 .toast-item {
   animation: toastIn 240ms var(--ease-out) both;
 }
@@ -201,7 +229,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   5. TÔN TRỌNG CHẾ ĐỘ GIẢM CHUYỂN ĐỘNG (ACCESSIBILITY)
+   6. TÔN TRỌNG CHẾ ĐỘ GIẢM CHUYỂN ĐỘNG (ACCESSIBILITY & TIẾT KIỆM PIN)
 -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -209,6 +237,8 @@
   }
 
   .snowflake,
+  .tkh-bg-video,
+  .tkh-cinema-exit,
   .gate-hero,
   .gate-bento-card,
   .panel-enter,
