@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
   // 1. ĐƯỜNG DẪN WEBSITE CHÍNH & CHATBOT
   links: {
     // Link dẫn về website chính Báo Ứng (góc trên bên trái & chân trang)
-    baoUng: 'https://vennelwyn-del.github.io/Baoungdoinhau/',
+    baoUng: '',
 
     // Link dẫn đến chatbot trên Google AI Studio (nằm trên ảnh chân dung & mục Hướng dẫn)
     aiStudio: ''
@@ -16,38 +16,51 @@ window.SITE_CONFIG = {
   // 2. VIDEO NỀN (Dùng chung cho cả Gate và giao diện chính)
   media: {
     // Ví dụ: 'assets/Chars/ThamKhuynhHoa/video-nen.mp4' hoặc link .mp4 trực tiếp
-    bgVideo: 'assets/Chars/ThamKhuynhHoa/bg.mp4'
+    bgVideo: '',
+
+    // Âm lượng tiếng video nền ở Gate (từ 0.0 đến 1.0)
+    bgVideoVolume: 0.75,
+
+    // true: Chỉ phát tiếng video ở Gate, vào trang chính sẽ dịu dần rồi tắt để nhường Radio & Voice
+    // false: Giữ tiếng video cả khi vào trang chính (khi Radio không phát)
+    bgVideoGateOnly: true
   },
 
   // 3. ẢNH NHÂN VẬT THẨM KHUYNH HÒA & TRANG PHỤC
   characterImages: {
     // Ảnh tròn tại cổng Gate mở màn
-    gateAvatar: 'assets/Chars/ThamKhuynhHoa/chinh.png',
+    gateAvatar: '',
 
     // Ảnh chân dung chính tại phần Hero (có nút Google AI Studio phía dưới)
-    heroPortrait: 'assets/Chars/ThamKhuynhHoa/chinh.png',
+    heroPortrait: '',
 
     // Ảnh tròn nhỏ trang trí góc phần Hero
-    vignetteThumb: 'assets/Chars/ThamKhuynhHoa/chinh.png',
+    vignetteThumb: '',
 
     // Ảnh cho mục Trang phục (Sườn xám, Công sở, Đời thường)
-    lookSuonXamLam: 'assets/Chars/ThamKhuynhHoa/look-suon-xam-lam.png',
-    lookSuonXamDen: 'assets/Chars/ThamKhuynhHoa/look-suon-xam-den.png',
-    lookCongSo: 'assets/Chars/ThamKhuynhHoa/look-cong-so.png',
-    lookDoiThuong: 'assets/Chars/ThamKhuynhHoa/look-doi-thuong.png'
+    lookSuonXamLam: '',
+    lookSuonXamDen: '',
+    lookCongSo: '',
+    lookDoiThuong: ''
   },
 
   // 4. DANH SÁCH NHẠC RADIO (Điều khiển ở góc trên bên phải)
   radioTracks: [
     {
-      title: '选择失忆',
-      artist: '季彥霖',
-      src: 'assets/Chars/ThamKhuynhHoa/luachonmatdikyuc.mp3'
+      title: 'Đêm tuyết Quốc Mậu',
+      artist: 'Bắc Kinh FM',
+      // Ví dụ: 'assets/Chars/ThamKhuynhHoa/music-01.mp3'
+      src: ''
     },
     {
-      title: '为你而来',
-      artist: '萧泽',
-      src: 'assets/Chars/ThamKhuynhHoa/vinguoimaden.mp3'
+      title: 'Hồ Hậu Hải tĩnh lặng',
+      artist: 'Bắc Kinh FM',
+      src: ''
+    },
+    {
+      title: 'Hương hoa trà trắng',
+      artist: 'Bắc Kinh FM',
+      src: ''
     }
   ],
 
@@ -60,7 +73,7 @@ window.SITE_CONFIG = {
       context: 'Đời thường',
       title: 'Bữa tối ở Quốc Mậu',
       transcript: 'Chuyện bên ngoài của em chị không hỏi tới. Có điều tối nào không về ăn cơm thì nhắn cho chị một tiếng trước năm giờ chiều là được, đỡ mất công dì Tần nấu thừa.',
-      src: 'assets/Chars/ThamKhuynhHoa/voice-01.mp3'
+      src: ''
     },
     {
       id: 'voice-02',
@@ -68,7 +81,7 @@ window.SITE_CONFIG = {
       context: 'Cuối tuần',
       title: 'Mật khẩu tủ rượu',
       transcript: 'Tối thứ sáu này ban đầu chị có cái hẹn bên ngoài, nhưng hai đứa mới dọn về chung nên chị nhắn hủy rồi. Em ở nhà cần dùng gì cứ bảo dì Tần, mật khẩu tủ rượu dưới tầng chị để giống ngày sinh của em đấy.',
-      src: 'assets/Chars/ThamKhuynhHoa/voice-02.mp3'
+      src: ''
     },
     {
       id: 'voice-03',
@@ -76,7 +89,7 @@ window.SITE_CONFIG = {
       context: 'Trò chuyện',
       title: 'Khác với năm xưa',
       transcript: 'Hồi trước gặp chị câu dài nhất em nói được là "Em chào chị Hòa", lúc nào cũng đứng cách xa cả mét. Kết hôn xong lại đổi sang cái kiểu ăn nói dỗ người thế này, nghe chưa quen tai đâu.',
-      src: 'assets/Chars/ThamKhuynhHoa/voice-03.mp3'
+      src: ''
     },
     {
       id: 'voice-04',
@@ -84,7 +97,7 @@ window.SITE_CONFIG = {
       context: 'Đêm đông',
       title: 'Trước giờ nghỉ',
       transcript: 'Thôi đi, đừng có nhìn chị bằng cái ánh mắt đấy, chị qua cái tuổi nghe hai câu nói ngọt là tưởng thật rồi. Chị vào tắm trước đây, bình nước nóng bật sẵn rồi đấy.',
-      src: 'assets/Chars/ThamKhuynhHoa/voice-04.mp3'
+      src: ''
     },
     {
       id: 'voice-05',
@@ -92,7 +105,7 @@ window.SITE_CONFIG = {
       context: 'Xã giao',
       title: 'Trên bàn tiệc',
       transcript: 'Chuyện trong nhà, hai đứa tôi tự thu xếp với nhau được. Cảm ơn anh đã hỏi thăm, tôi xin phép qua bàn bên kia trước.',
-      src: 'assets/Chars/ThamKhuynhHoa/voice-05.mp3'
+      src: ''
     }
   ],
 
@@ -144,7 +157,7 @@ window.SITE_CONFIG = {
       hanzi: '梁文心 · 30 tuổi',
       monogram: '梁',
       role: 'Thư ký riêng · Quỹ Kinh Hoa',
-      image: 'assets/Chars/ThamKhuynhHoa/luongvantam.png',
+      image: '',
       description:
         'Người phụ trách lịch trình, văn bản hành chính và cũng là người trực tiếp soạn thảo bản thỏa thuận hôn nhân ba năm. Tác phong chuyên nghiệp, thực tế và rạch ròi giữa công việc với đời tư.'
     },
@@ -154,7 +167,7 @@ window.SITE_CONFIG = {
       hanzi: '秦姨 · 54 tuổi',
       monogram: '秦',
       role: 'Quản gia tại Quốc Mậu',
-      image: 'assets/Chars/ThamKhuynhHoa/ditan.png',
+      image: '',
       description:
         'Người Bắc Kinh gốc, tháo vát và tinh ý, chăm lo từng bữa cơm nóng cũng như nếp sinh hoạt hàng ngày trong căn hộ chung. Dì Tần biết rõ cả Khuynh Hòa lẫn đối phương từ thời còn nhỏ.'
     },
@@ -164,7 +177,7 @@ window.SITE_CONFIG = {
       hanzi: '温若水 · 24 tuổi',
       monogram: '温',
       role: 'Chuyên viên phục chế tranh',
-      image: 'assets/Chars/ThamKhuynhHoa/onnhuocthuy.png',
+      image: '',
       description:
         'Gương mặt hiền lành, ít nói làm việc tại xưởng phục chế tranh cổ. Gia cảnh bình thường nên trân trọng các cơ hội công việc và nguồn hỗ trợ trong giới nghệ thuật Bắc Kinh.'
     },
@@ -174,7 +187,7 @@ window.SITE_CONFIG = {
       hanzi: '许嘉意 · 23 tuổi',
       monogram: '许',
       role: 'Nhiếp ảnh gia tạp chí',
-      image: 'assets/Chars/ThamKhuynhHoa/huagiay.png',
+      image: '',
       description:
         'Sắc sảo, thực tế và quen thuộc với các buổi triển lãm lẫn sự kiện truyền thông nghệ thuật tại Bắc Kinh. Coi trọng những mối quan hệ mang lại tài nguyên trong nghề.'
     },
@@ -184,7 +197,7 @@ window.SITE_CONFIG = {
       hanzi: '赵岐山 · 28 tuổi',
       monogram: '赵',
       role: 'Thiếu gia nhà họ Triệu',
-      image: 'assets/Chars/ThamKhuynhHoa/trieukyson.png',
+      image: '',
       description:
         'Gương mặt thường xuất hiện trong các buổi tiệc tối đầu tư tại Bắc Kinh. Bề ngoài luôn giữ nụ cười lịch sự xã giao trên bàn tiệc, quan tâm đến các mối liên kết lợi ích giữa hai gia tộc.'
     },
@@ -194,7 +207,7 @@ window.SITE_CONFIG = {
       hanzi: '沈振华 · 陆思仪',
       monogram: '沈',
       role: 'Song thân Thẩm gia',
-      image: 'assets/Chars/ThamKhuynhHoa/thamgia.png',
+      image: '',
       description:
         'Cha mẹ của Thẩm Khuynh Hòa. Ông Thẩm đặt lợi ích của tập đoàn lên hàng đầu, còn bà Lục chú trọng thể diện gia tộc và sự ổn định lâu dài của mối thông gia.'
     }
