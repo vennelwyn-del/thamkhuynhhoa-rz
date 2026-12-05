@@ -1053,7 +1053,6 @@ img.is-loaded + .vignette-fallback {
   object-fit: cover;
 }
 
-/* Block kính mờ nhỏ dẫn link Google AI Studio nằm trực tiếp trên ảnh */
 .portrait-link-overlay {
   position: absolute;
   right: 14px;
@@ -1098,8 +1097,30 @@ img.is-loaded + .vignette-fallback {
 }
 
 /* ==========================================================================
-   2. HỒ SƠ CÁ NHÂN
+   2. BACKSTORY & HỒ SƠ NHÂN VẬT
    ========================================================================== */
+
+.backstory-card {
+  padding: 2.2rem 2.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.backstory-banner {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent-strong);
+  text-align: center;
+  margin-bottom: 1.45rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--divider-line);
+}
+
+.backstory-card .prose-stack {
+  max-width: 86ch;
+  margin-inline: auto;
+}
 
 .profile-grid {
   display: grid;
@@ -1153,7 +1174,7 @@ img.is-loaded + .vignette-fallback {
   gap: 1rem;
   font-size: 0.94rem;
   color: var(--text-secondary);
-  line-height: 1.78;
+  line-height: 1.8;
 }
 
 /* ==========================================================================
@@ -2020,8 +2041,14 @@ img.is-loaded + .vignette-fallback {
     width: auto;
   }
 
-  .hero-info {
-    padding: 1.65rem;
+  .hero-info,
+  .backstory-card {
+    padding: 1.65rem 1.45rem;
+  }
+
+  .backstory-banner {
+    font-size: 0.96rem;
+    letter-spacing: 0.04em;
   }
 
   .hero-quick-stats {

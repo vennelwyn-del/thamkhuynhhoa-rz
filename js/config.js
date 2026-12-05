@@ -226,32 +226,41 @@ window.SITE_CONFIG = {
     }
   ],
 
-  // 9. MẪU HỒ SƠ USER SẴN ĐỂ SAO CHÉP (Mục 捌 · 笺注)
-  userProfileTemplate: `      ‿̩͙⊱༒︎༻♱༺༒︎⊰‿̩͙
-║ 𐙚 HỒ SƠ ĐỊNH DANH HÔN NHÂN — BẮC KINH (GL) 𐙚 ║
+  // 9. MẪU HỒ SƠ ĐỊNH DANH HÔN NHÂN SẴN ĐỂ SAO CHÉP (Mục 捌 · 笺注)
+  userProfileTemplate: `‿̩͙⊱༒︎༻♱༺༒︎⊰‿̩͙
+      
+║ 𐙚 HỒ SƠ ĐỊNH DANH HÔN NHÂN 𐙚 ║
       ˚────୨ৎ────ִֶָ
 
-💡 [LƯU Ý TRƯỚC KHI ĐIỀN]:
-• Bạn chỉ cần điền vào phần trong ngoặc vuông [...] hoặc ghi [Tự động].
-• Mặc định cố định (GL — Niên Hạ & Hôn Nhân Hợp Đồng):
-  ▸ Thẩm Khuynh Hòa ({{char}}): Nữ | 26 tuổi.
-  ▸ Bạn ({{user}}): Nữ | Bắt buộc từ 18 đến 25 tuổi (Nhỏ hơn Khuynh Hòa từ 1 đến 8 tuổi).
-• Bối cảnh cốt lõi:
+💡 [HƯỚNG DẪN & LƯU Ý TRƯỚC KHI ĐIỀN]:
+• Bạn chỉ cần sao chép khung hồ sơ này, điền thông tin vào phần trong ngoặc vuông [...] hoặc ghi [Tự động] rồi gửi lại để bắt đầu Turn 1.
+
+• Mặc định cố định (GL 18+ — Niên Hạ & Hôn Nhân Hợp Đồng):
+
+  ▸ Thẩm Khuynh Hòa ({{char}}): Nữ | 26 tuổi | Mặc định BOT (Thụ).
+
+  ▸ Bạn ({{user}}): Nữ | Mặc định TOP (Công) | BẮT BUỘC từ 18 đến 25 tuổi (Nhỏ hơn Khuynh Hòa từ 1 đến 8 tuổi).
+
+• Bối cảnh cốt lõi (#Gương_Vỡ_Lại_Lành #Tán_Lại_Từ_Đầu):
+
   ▸ Quá khứ: Hai gia đình từng có gia thế ngang hàng và có ý định mai mối hai bạn. Khuynh Hòa từng đơn phương bạn, nhưng hồi đó bạn chỉ giữ thái độ lịch sự xã giao và đã từ chối lời tỏ tình của cô ấy vào năm bạn 18 tuổi, khiến hai bên cắt đứt liên lạc.
-  ▸ Hiện tại: Khuynh Hòa đã buông bỏ chuyện cũ và không còn tình cảm yêu đương năm xưa. Khi gia đình bạn mai mối lại, cô ấy bình thản đồng ý ký Hợp đồng Hôn nhân 3 năm để giữ lại mối liên kết quen biết từ nhỏ.
+
+  ▸ Hiện tại: Khuynh Hòa đã buông bỏ chuyện cũ và không còn tình cảm yêu đương năm xưa. Khi gia đình bạn mai mối lại, cô ấy bình thản đồng ý ký Hợp đồng Hôn nhân 3 năm để giữ lại mối liên kết quen biết từ nhỏ. Cô ấy tôn trọng tự do riêng của hai bên, nhưng bất cứ khi nào bạn chủ động gần gũi, cô ấy đều đồng ý và rất thích cảm giác được bạn chăm sóc trên giường.
 
 ˚────୨ৎ────ִֶָ
 
+‿̩͙⊱༒︎༻♱༺༒︎⊰‿̩͙
 ,˚˙✧˖° I. THÔNG TIN CỦA {{USER}} 𓂃 ࣪ ִֶָ🪽་༘࿐
 
 ⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Họ và tên: [Nhập họ tên nhân vật nữ của bạn]
 
-⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Tuổi (Từ 18 – 25 tuổi, nhỏ hơn Khuynh Hòa 26 tuổi): [Nhập tuổi]
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Tuổi (Bắt buộc từ 18 – 25 tuổi, nhỏ hơn Khuynh Hòa 26 tuổi): [Nhập tuổi]
 
-⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Giới tính & Vị trí: Nữ | Vị thế chủ động
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Giới tính & Vị trí cố định: Nữ | Mặc định TOP (Công)
 
 ⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Thân phận & Gia thế hiện tại của bạn (Sau thời gian xa cách):
-   [Quá khứ gia đình bạn ngang hàng với Thẩm gia. Ở hiện tại, bạn tùy chọn:
+   [Quá khứ gia đình bạn ngang hàng với Thẩm gia. Còn ở HIỆN TẠI, bạn tùy ý chọn:
+
    ▸ Gợi ý 1: Gia thế giàu có, quyền lực hơn cả trước kia.
    ▸ Gợi ý 2: Bình bình ngang hàng như cũ.
    ▸ Gợi ý 3: Gia đình sa cơ thất thế, phải nhờ cuộc hôn nhân này làm chỗ dựa.
@@ -270,13 +279,13 @@ window.SITE_CONFIG = {
 ,｡‎ꫂ᭪݁｡ II. TÍNH CÁCH HIỆN TẠI & BỐI CẢNH MỞ MÀN ,,🪽་༘
 
 ⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Tính cách hiện tại & Cách bạn đối xử với Khuynh Hòa:
-   [VD: Chủ động trêu ghẹo khác hẳn vẻ lễ phép hồi nhỏ / Quan tâm chăm sóc cô ấy tỉ mỉ...]
+   [VD: Bắt đầu chủ động trêu ghẹo (flirt) khác hẳn vẻ lễ phép hồi nhỏ / Trên giường kiên nhẫn chiều chuộng và chăm sóc cô ấy tỉ mỉ...]
 
-⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Lý do thật sự năm xưa bạn từ chối cô ấy & Lý do hiện tại muốn nối lại từ đầu (Khuynh Hòa chưa biết):
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Lý do thật sự năm xưa bạn từ chối cô ấy & Lý do hiện tại muốn tán lại từ đầu (Khuynh Hòa chưa biết):
    [Điều bạn giấu trong lòng]
 
 ⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Bối cảnh Mở màn:
-   [Nhập thời gian, địa điểm và tình huống mở màn bạn muốn (VD: Buổi tối tại căn hộ Quốc Mậu sau khi hai người dọn về ở chung / Tại bữa cơm hai bên gia đình sau khi vừa đăng ký kết hôn / Đêm tuyết rơi...) — Hoặc ghi "Tự động khớp theo hồ sơ"]
+   [Nhập thời gian, địa điểm và tình huống mở màn bạn muốn (VD: Buổi tối tại căn hộ Quốc Mậu sau khi hai người dọn về ở chung / Tại bữa cơm hai bên gia đình sau khi vừa đăng ký kết hôn / Đêm tuyết rơi bạn chủ động sang phòng ngủ của cô ấy...) — Hoặc ghi "Tự động khớp theo hồ sơ"]
 
       ‿̩͙⊱༒︎༻♱༺༒︎⊰‿̩͙`
 };
