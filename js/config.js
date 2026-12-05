@@ -1,189 +1,282 @@
 /* ==========================================================================
-   THẨM KHUYNH HÒA — TỆP CẤU HÌNH TRUNG TÂM
-   Mọi đường link (Video nền, Ảnh nhân vật, Ảnh NPC, Nhạc Radio, Báo Ứng,
-   Google AI Studio) đều tập trung tại đây để bạn dễ thay thế chỉ trong 1 file.
+   THẨM KHUYNH HÒA — TỆP CẤU HÌNH ĐƯỜNG DẪN & DỮ LIỆU TRANG WEB
+   Bạn chỉ cần dán link ảnh, video, nhạc, voice và đường dẫn web vào file này.
    ========================================================================== */
 
 window.SITE_CONFIG = {
-  // 1. ĐƯỜNG DẪN WEBSITE NGOÀI
+  // 1. ĐƯỜNG DẪN WEBSITE CHÍNH & CHATBOT
   links: {
-    // Dán link website chính Báo Ứng của bạn vào đây
-    baoUng: 'https://vennelwyn-del.github.io/',
+    // Link dẫn về website chính Báo Ứng (góc trên bên trái & chân trang)
+    baoUng: '',
 
-    // Dán link chatbot Google AI Studio dành cho Thẩm Khuynh Hòa vào đây
-    aiStudio: 'https://aistudio.google.com/'
+    // Link dẫn đến chatbot trên Google AI Studio (nằm trên ảnh chân dung & mục Hướng dẫn)
+    aiStudio: ''
   },
 
-  // 2. VIDEO NỀN CHUNG CHO CẢ GATE VÀ TRANG CHÍNH
+  // 2. VIDEO NỀN (Dùng chung cho cả Gate và giao diện chính)
   media: {
-    // Ví dụ đường dẫn nội bộ: 'assets/Chars/ThamKhuynhHoa/bg-beijing.mp4'
-    // Hoặc dán trực tiếp link file .mp4 từ nguồn lưu trữ của bạn
+    // Ví dụ: 'assets/Chars/ThamKhuynhHoa/video-nen.mp4' hoặc link .mp4 trực tiếp
     bgVideo: ''
   },
 
-  // 3. ẢNH NHÂN VẬT CHÍNH & TRANG PHỤC (BAO GỒM SƯỜN XÁM)
+  // 3. ẢNH NHÂN VẬT THẨM KHUYNH HÒA & TRANG PHỤC
   characterImages: {
-    // Ảnh tròn hiển thị ngay ở màn hình Gate
+    // Ảnh tròn tại cổng Gate mở màn
     gateAvatar: '',
 
-    // Ảnh chân dung lớn ở phần đầu trang (Hero)
+    // Ảnh chân dung chính tại phần Hero (có nút Google AI Studio phía dưới)
     heroPortrait: '',
 
-    // Ảnh tròn nhỏ trang trí góc chân dung (cảnh tuyết hoặc Tĩnh Viên)
+    // Ảnh tròn nhỏ trang trí góc phần Hero
     vignetteThumb: '',
 
-    // Ảnh tủ đồ / trang phục
-    lookSuonXamLam: '',   // Sườn xám lụa lam khói
-    lookSuonXamDen: '',   // Sườn xám nhung lụa đen
-    lookCongSo: '',       // Áo khoác dạ kem & quần âu công sở
-    lookDoiThuong: ''     // Áo len cashmere & váy ngủ lụa ở nhà
+    // Ảnh cho mục Trang phục (Sườn xám, Công sở, Đời thường)
+    lookSuonXamLam: '',
+    lookSuonXamDen: '',
+    lookCongSo: '',
+    lookDoiThuong: ''
   },
 
-  // 4. DANH SÁCH NHẠC CHO RADIO (THÊM HOẶC BỚT BÀI TÙY Ý)
+  // 4. DANH SÁCH NHẠC RADIO (Điều khiển ở góc trên bên phải)
   radioTracks: [
     {
-      title: 'Tuyết muộn Quốc Mậu',
-      artist: 'Bắc Kinh FM · Nhạc nền 01',
-      // Ví dụ: 'assets/Chars/ThamKhuynhHoa/audio/track-01.mp3'
+      title: 'Đêm tuyết Quốc Mậu',
+      artist: 'Bắc Kinh FM',
+      // Ví dụ: 'assets/Chars/ThamKhuynhHoa/music-01.mp3'
       src: ''
     },
     {
-      title: 'Đêm yên tĩnh ở Hậu Hải',
-      artist: 'Bắc Kinh FM · Nhạc nền 02',
+      title: 'Hồ Hậu Hải tĩnh lặng',
+      artist: 'Bắc Kinh FM',
       src: ''
     },
     {
-      title: 'Hương trà trắng cuối đông',
-      artist: 'Bắc Kinh FM · Nhạc nền 03',
+      title: 'Hương hoa trà trắng',
+      artist: 'Bắc Kinh FM',
       src: ''
     }
   ],
 
-  // 5. KHÔNG GIAN BẮC KINH (CÓ Ô CHÈN ẢNH RIÊNG CHO TỪNG ĐỊA ĐIỂM)
+  // 5. VOICE CỦA THẨM KHUYNH HÒA (Mục 柒 · 声韵)
+  // Dán link file .mp3 / .wav / .ogg vào trường src của từng câu thoại
+  voiceSamples: [
+    {
+      id: 'voice-01',
+      hanzi: '声 · 01',
+      context: 'Đời thường',
+      title: 'Bữa tối ở Quốc Mậu',
+      transcript: 'Chuyện bên ngoài của em chị không hỏi tới. Có điều tối nào không về ăn cơm thì nhắn cho chị một tiếng trước năm giờ chiều là được, đỡ mất công dì Tần nấu thừa.',
+      src: ''
+    },
+    {
+      id: 'voice-02',
+      hanzi: '声 · 02',
+      context: 'Cuối tuần',
+      title: 'Mật khẩu tủ rượu',
+      transcript: 'Tối thứ sáu này ban đầu chị có cái hẹn bên ngoài, nhưng hai đứa mới dọn về chung nên chị nhắn hủy rồi. Em ở nhà cần dùng gì cứ bảo dì Tần, mật khẩu tủ rượu dưới tầng chị để giống ngày sinh của em đấy.',
+      src: ''
+    },
+    {
+      id: 'voice-03',
+      hanzi: '声 · 03',
+      context: 'Trò chuyện',
+      title: 'Khác với năm xưa',
+      transcript: 'Hồi trước gặp chị câu dài nhất em nói được là Em chào chị Hòa, lúc nào cũng đứng cách xa cả mét. Kết hôn xong lại đổi sang cái kiểu ăn nói dỗ người thế này, nghe chưa quen tai đâu.',
+      src: ''
+    },
+    {
+      id: 'voice-04',
+      hanzi: '声 · 04',
+      context: 'Đêm đông',
+      title: 'Trước giờ nghỉ',
+      transcript: 'Thôi đi, đừng có nhìn chị bằng cái ánh mắt đấy, chị qua cái tuổi nghe hai câu nói ngọt là tưởng thật rồi. Chị vào tắm trước đây, bình nước nóng bật sẵn rồi đấy.',
+      src: ''
+    },
+    {
+      id: 'voice-05',
+      hanzi: '声 · 05',
+      context: 'Xã giao',
+      title: 'Trên bàn tiệc',
+      transcript: 'Chuyện trong nhà, hai đứa tôi tự thu xếp với nhau được. Cảm ơn anh đã hỏi thăm, tôi xin phép qua bàn bên kia trước.',
+      src: ''
+    }
+  ],
+
+  // 6. KHÔNG GIAN BẮC KINH
   locations: {
     guomao: {
-      id: 'guomao',
       hanzi: '国贸',
       name: 'Căn hộ Quốc Mậu CBD',
-      district: 'Quận Triều Dương · Bắc Kinh',
-      image: '', // Dán link ảnh căn hộ Quốc Mậu vào đây
+      district: 'Triều Dương · Bắc Kinh',
+      image: '',
       description:
-        'Căn hộ tầng cao nằm giữa khu thương mại sầm uất nhất Bắc Kinh, nơi hai người dọn về sống chung sau khi đăng ký kết hôn. Bên trong trang bị sưởi sàn ấm áp quanh mùa đông, phòng khách có khung kính rộng nhìn ra ánh đèn thành phố và tủ rượu đặt mật khẩu theo ngày sinh của đối phương.',
-      highlights: ['Sưởi sàn mùa đông', 'Phòng khách hướng phố', 'Tủ rượu tầng dưới']
+        'Căn hộ tầng cao ấm áp giữa trung tâm thương mại Quốc Mậu, nơi hai người dọn về ở chung sau khi đăng ký kết hôn. Không gian lắp hệ thống sưởi sàn giữ hơi ấm suốt mùa đông, có phòng khách nhìn xuống ánh đèn phố thị và tủ rượu đặt mật khẩu theo ngày sinh của người bạn đời.',
+      highlights: ['Hệ thống sưởi sàn', 'Bữa cơm nhà dì Tần', 'Tầm nhìn trung tâm']
     },
     jingyuan: {
-      id: 'jingyuan',
       hanzi: '静园',
       name: 'Tứ Hợp Viện Tĩnh Viên',
-      district: 'Hậu Hải · Quận Tây Thành',
-      image: '', // Dán link ảnh Tứ Hợp Viện Tĩnh Viên vào đây
+      district: 'Hậu Hải · Bắc Kinh',
+      image: '',
       description:
-        'Ngôi nhà sân vườn cổ tách biệt khỏi sự ồn ào của trung tâm tài chính, nằm lặng lẽ bên khu vực Hậu Hải. Mỗi khi tuyết tháng hai rơi phủ mái ngói xám, khoảng sân bên trong giữ nguyên sự tĩnh mịch cùng căn phòng làm việc lưu giữ những kỷ vật cũ từ thời niên thiếu.',
-      highlights: ['Khoảng sân Hậu Hải', 'Không gian riêng tư', 'Phòng làm việc cũ']
+        'Ngôi nhà sân vườn cổ yên tĩnh thuộc sở hữu riêng của Thẩm Khuynh Hòa nằm cạnh khu vực Hậu Hải. Sau hàng ngói xám phủ tuyết là khoảng sân tách biệt khỏi sự ồn ào đô thị và căn phòng làm việc riêng lưu giữ những kỷ vật cũ từ thời niên thiếu.',
+      highlights: ['Kiến trúc tứ hợp viện', 'Phòng làm việc riêng', 'Tĩnh lặng ven hồ']
     },
     jinghua: {
-      id: 'jinghua',
       hanzi: '京华',
       name: 'Quỹ Nghệ Thuật Kinh Hoa',
-      district: 'Trung tâm Văn hóa & Tài chính',
-      image: '', // Dán link ảnh văn phòng hoặc phòng tranh vào đây
+      district: 'Trung tâm Nghệ thuật · Bắc Kinh',
+      image: '',
       description:
-        'Nơi Thẩm Khuynh Hòa đảm nhiệm vai trò Giám đốc Điều hành song song với công việc tại Hội đồng Đầu tư Thẩm Thị Capital. Nhịp sống tại đây xoay quanh các dự án bảo trợ nghệ thuật, thẩm định tranh cổ và những buổi gặp gỡ kín đáo trong giới sưu tầm Bắc Kinh.',
-      highlights: ['Điều hành quỹ nghệ thuật', 'Thẩm định cổ vật', 'Họp hội đồng đầu tư']
+        'Nơi Thẩm Khuynh Hòa đảm nhiệm vai trò Giám đốc Điều hành song song với vị trí tại Hội đồng Đầu tư Thẩm Thị Capital. Không gian thường xuyên diễn ra các cuộc họp đầu tư, buổi giám định tranh cổ và những cuộc gặp gỡ trong giới mỹ thuật.',
+      highlights: ['Triển lãm tranh cổ', 'Thẩm định nghệ thuật', 'Nhịp làm việc chuẩn mực']
     },
     rosewood: {
-      id: 'rosewood',
       hanzi: '瑰丽',
       name: 'Khách sạn Rosewood Bắc Kinh',
-      district: 'Triều Dương · Giao điểm xã giao',
-      image: '', // Dán link ảnh khách sạn hoặc sảnh tiệc tối vào đây
+      district: 'Khu Triều Dương · Bắc Kinh',
+      image: '',
       description:
-        'Điểm hẹn quen thuộc của những buổi tiệc tối thương mại, triển lãm riêng và các cuộc gặp mặt xã giao sau giờ làm việc. Ở nơi đây, cô thường xuất hiện trong những thiết kế sườn xám tối giản khoác ngoài áo dạ dài để giữ chừng mực đúng chuẩn mực gia phong.',
-      highlights: ['Tiệc tối giới nghệ thuật', 'Gặp gỡ đối tác', 'Sảnh kính mùa đông']
+        'Địa điểm quen thuộc cho những buổi tiệc tối đầu tư, các cuộc gặp gỡ xã giao và những khoảng dừng chân kín đáo trước khi cuộc hôn nhân hợp đồng ba năm chính thức bắt đầu.',
+      highlights: ['Tiệc tối đầu tư', 'Phòng khách riêng tư', 'Giao thiệp thương mại']
     }
   },
 
-  // 6. DANH SÁCH NHÂN VẬT LIÊN QUAN (CHÈN LINK ẢNH NPC TẠI ĐÂY)
+  // 7. DANH SÁCH NHÂN VẬT LIÊN QUAN (NPC)
   npcs: [
     {
       id: 'luongVanTam',
       name: 'Lương Văn Tâm',
-      hanzi: '梁文心',
-      monogram: '心',
-      role: 'Thư ký riêng · 30 tuổi',
-      image: '', // Dán link ảnh Lương Văn Tâm vào đây
+      hanzi: '梁文心 · 30 tuổi',
+      monogram: '梁',
+      role: 'Thư ký riêng · Quỹ Kinh Hoa',
+      image: '',
       description:
-        'Thư ký trực tiếp của Thẩm Khuynh Hòa tại Quỹ Nghệ Thuật Kinh Hoa, đồng thời là người soạn thảo văn bản thỏa thuận hôn nhân ba năm. Tác phong chuyên nghiệp, rành mạch công tư và luôn tập trung hoàn thành tiến độ công việc.'
+        'Người phụ trách lịch trình, văn bản hành chính và cũng là người trực tiếp soạn thảo bản thỏa thuận hôn nhân ba năm. Tác phong chuyên nghiệp, thực tế và rạch ròi giữa công việc với đời tư.'
     },
     {
       id: 'diTan',
       name: 'Dì Tần',
-      hanzi: '秦姨',
+      hanzi: '秦姨 · 54 tuổi',
       monogram: '秦',
-      role: 'Quản gia Quốc Mậu · 54 tuổi',
-      image: '', // Dán link ảnh Dì Tần vào đây
+      role: 'Quản gia tại Quốc Mậu',
+      image: '',
       description:
-        'Người Bắc Kinh gốc tháo vát, gắn bó lâu năm và biết cả hai người từ thuở nhỏ. Bà chăm chút từng bữa cơm tối, để ý thời tiết trở lạnh và sắp xếp nếp sinh hoạt ngăn nắp trong căn hộ Quốc Mậu.'
+        'Người Bắc Kinh gốc, tháo vát và tinh ý, chăm lo từng bữa cơm nóng cũng như nếp sinh hoạt hàng ngày trong căn hộ chung. Dì Tần biết rõ cả Khuynh Hòa lẫn đối phương từ thời còn nhỏ.'
     },
     {
       id: 'onNhuocThuy',
       name: 'Ôn Nhược Thủy',
-      hanzi: '温若水',
+      hanzi: '温若水 · 24 tuổi',
       monogram: '温',
-      role: 'Chuyên viên phục chế tranh · 24 tuổi',
-      image: '', // Dán link ảnh Ôn Nhược Thủy vào đây
+      role: 'Chuyên viên phục chế tranh',
+      image: '',
       description:
-        'Làm việc tại xưởng phục chế tranh cổ dưới sự bảo trợ tài chính của Quỹ Kinh Hoa. Tính cách nhẹ nhàng, ít nói, giữ khoảng cách chừng mực trong các mối quan hệ tại Bắc Kinh.'
+        'Gương mặt hiền lành, ít nói làm việc tại xưởng phục chế tranh cổ. Gia cảnh bình thường nên trân trọng các cơ hội công việc và nguồn hỗ trợ trong giới nghệ thuật Bắc Kinh.'
     },
     {
       id: 'huaGiaY',
       name: 'Hứa Gia Ý',
-      hanzi: '许嘉意',
+      hanzi: '许嘉意 · 23 tuổi',
       monogram: '许',
-      role: 'Nhiếp ảnh gia tạp chí · 23 tuổi',
-      image: '', // Dán link ảnh Hứa Gia Ý vào đây
+      role: 'Nhiếp ảnh gia tạp chí',
+      image: '',
       description:
-        'Gương mặt trẻ năng động trong giới thời trang và nghệ thuật Bắc Kinh. Sắc sảo, thực tế và quen biết với Thẩm Khuynh Hòa qua những dự án triển lãm trước đây.'
+        'Sắc sảo, thực tế và quen thuộc với các buổi triển lãm lẫn sự kiện truyền thông nghệ thuật tại Bắc Kinh. Coi trọng những mối quan hệ mang lại tài nguyên trong nghề.'
     },
     {
       id: 'trieuKySon',
       name: 'Triệu Kỳ Sơn',
-      hanzi: '赵岐山',
+      hanzi: '赵岐山 · 28 tuổi',
       monogram: '赵',
-      role: 'Thiếu gia nhà họ Triệu · 28 tuổi',
-      image: '', // Dán link ảnh Triệu Kỳ Sơn vào đây
+      role: 'Thiếu gia nhà họ Triệu',
+      image: '',
       description:
-        'Người thừa kế thuộc một gia tộc thương mại tại Bắc Kinh. Thường xuất hiện trên các bàn tiệc đầu tư với vẻ ngoài lịch thiệp và luôn tò mò quan sát động tĩnh từ phía nhà họ Thẩm.'
+        'Gương mặt thường xuất hiện trong các buổi tiệc tối đầu tư tại Bắc Kinh. Bề ngoài luôn giữ nụ cười lịch sự xã giao trên bàn tiệc, quan tâm đến các mối liên kết lợi ích giữa hai gia tộc.'
     },
     {
-      id: 'songThanThamGia',
+      id: 'thamGia',
       name: 'Thẩm Chấn Hoa & Lục Tư Nghi',
       hanzi: '沈振华 · 陆思仪',
       monogram: '沈',
       role: 'Song thân Thẩm gia',
-      image: '', // Dán link ảnh đại diện Thẩm gia vào đây
+      image: '',
       description:
-        'Cha mẹ của Thẩm Khuynh Hòa. Ông Thẩm Chấn Hoa đặt trọng tâm vào sự ổn định và lợi ích của tập đoàn Thẩm Thị, còn bà Lục Tư Nghi coi trọng thể diện và nếp gia phong hai nhà.'
+        'Cha mẹ của Thẩm Khuynh Hòa. Ông Thẩm đặt lợi ích của tập đoàn lên hàng đầu, còn bà Lục chú trọng thể diện gia tộc và sự ổn định lâu dài của mối thông gia.'
     }
   ],
 
-  // 7. LỜI THOẠI TIÊU BIỂU (CHỈNH SỬA HOẶC THÊM MỚI TÙY Ý)
+  // 8. TRÍCH ĐOẠN LỜI THOẠI
   quotes: [
     {
       text: 'Chuyện bên ngoài của em chị không hỏi tới. Có điều tối nào không về ăn cơm thì nhắn cho chị một tiếng trước năm giờ chiều là được, đỡ mất công dì Tần nấu thừa.',
-      context: 'Cuộc trò chuyện thường ngày tại căn hộ Quốc Mậu'
+      context: 'Quốc Mậu · Nhịp sinh hoạt sau khi dọn về chung'
     },
     {
-      text: 'Hồi trước gặp chị câu dài nhất em nói được là em chào chị Hòa, lúc nào cũng đứng cách xa cả mét. Kết hôn xong lại đổi sang kiểu ăn nói dỗ người thế này, nghe chưa quen tai đâu.',
-      context: 'Khi đối phương bất ngờ buông lời trêu ghẹo khác hẳn vẻ lễ phép ngày trước'
+      text: 'Hồi trước gặp chị câu dài nhất em nói được là Em chào chị Hòa, lúc nào cũng đứng cách xa cả mét. Kết hôn xong lại đổi sang cái kiểu ăn nói dỗ người thế này, nghe chưa quen tai đâu.',
+      context: 'Phòng khách · Phản ứng trước sự thay đổi ở hiện tại'
     },
     {
-      text: 'Tối thứ sáu này ban đầu chị có cái hẹn bên ngoài, nhưng hai đứa mới dọn về chung nên chị nhắn hủy rồi. Em ở nhà cần dùng gì cứ bảo dì Tần, mật khẩu tủ rượu dưới tầng chị để giống ngày sinh của em đấy.',
-      context: 'Buổi tối mùa đông khi cả hai thu xếp lại lịch sinh hoạt chung'
+      text: 'Thôi đi, đừng có nhìn chị bằng cái ánh mắt đấy, chị qua cái tuổi nghe hai câu nói ngọt là tưởng thật rồi. Chị vào tắm trước đây, bình nước nóng bật sẵn rồi đấy.',
+      context: 'Buổi tối cuối đông · Căn hộ Quốc Mậu'
     },
     {
       text: 'Chuyện trong nhà, hai đứa tôi tự thu xếp với nhau được. Cảm ơn anh đã hỏi thăm, tôi xin phép qua bàn bên kia trước.',
-      context: 'Khi lịch sự khép lại câu chuyện tò mò của người ngoài tại tiệc tối'
+      context: 'Tiệc tối Bắc Kinh · Trước những câu hỏi dò từ bên ngoài'
     }
-  ]
+  ],
+
+  // 9. MẪU HỒ SƠ USER SẴN ĐỂ SAO CHÉP (Mục 捌 · 笺注)
+  userProfileTemplate: `      ‿̩͙⊱༒︎༻♱༺༒︎⊰‿̩͙
+║ 𐙚 HỒ SƠ ĐỊNH DANH HÔN NHÂN — BẮC KINH (GL) 𐙚 ║
+      ˚────୨ৎ────ִֶָ
+
+💡 [LƯU Ý TRƯỚC KHI ĐIỀN]:
+• Bạn chỉ cần điền vào phần trong ngoặc vuông [...] hoặc ghi [Tự động].
+• Mặc định cố định (GL — Niên Hạ & Hôn Nhân Hợp Đồng):
+  ▸ Thẩm Khuynh Hòa ({{char}}): Nữ | 26 tuổi.
+  ▸ Bạn ({{user}}): Nữ | Bắt buộc từ 18 đến 25 tuổi (Nhỏ hơn Khuynh Hòa từ 1 đến 8 tuổi).
+• Bối cảnh cốt lõi:
+  ▸ Quá khứ: Hai gia đình từng có gia thế ngang hàng và có ý định mai mối hai bạn. Khuynh Hòa từng đơn phương bạn, nhưng hồi đó bạn chỉ giữ thái độ lịch sự xã giao và đã từ chối lời tỏ tình của cô ấy vào năm bạn 18 tuổi, khiến hai bên cắt đứt liên lạc.
+  ▸ Hiện tại: Khuynh Hòa đã buông bỏ chuyện cũ và không còn tình cảm yêu đương năm xưa. Khi gia đình bạn mai mối lại, cô ấy bình thản đồng ý ký Hợp đồng Hôn nhân 3 năm để giữ lại mối liên kết quen biết từ nhỏ.
+
+˚────୨ৎ────ִֶָ
+
+,˚˙✧˖° I. THÔNG TIN CỦA {{USER}} 𓂃 ࣪ ִֶָ🪽་༘࿐
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Họ và tên: [Nhập họ tên nhân vật nữ của bạn]
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Tuổi (Từ 18 – 25 tuổi, nhỏ hơn Khuynh Hòa 26 tuổi): [Nhập tuổi]
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Giới tính & Vị trí: Nữ | Vị thế chủ động
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Thân phận & Gia thế hiện tại của bạn (Sau thời gian xa cách):
+   [Quá khứ gia đình bạn ngang hàng với Thẩm gia. Ở hiện tại, bạn tùy chọn:
+   ▸ Gợi ý 1: Gia thế giàu có, quyền lực hơn cả trước kia.
+   ▸ Gợi ý 2: Bình bình ngang hàng như cũ.
+   ▸ Gợi ý 3: Gia đình sa cơ thất thế, phải nhờ cuộc hôn nhân này làm chỗ dựa.
+   ▸ Gợi ý 4: Nghề nghiệp & hoàn cảnh tự chọn khác...]
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Ngoại hình & Mùi hương đặc trưng:
+
+   • Chiều cao & Vóc dáng: [VD: 1m75 cao ráo, ngón tay thon dài...]
+
+   • Đường nét gương mặt: [VD: Ngũ quan thanh tú, ánh mắt sắc sảo hoặc ôn hòa...]
+
+   • Mùi hương cơ thể: [VD: Hương gỗ ấm, bạc hà, nước hoa nhẹ...]
+
+˚────୨ৎ────ִֶָ
+
+,｡‎ꫂ᭪݁｡ II. TÍNH CÁCH HIỆN TẠI & BỐI CẢNH MỞ MÀN ,,🪽་༘
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Tính cách hiện tại & Cách bạn đối xử với Khuynh Hòa:
+   [VD: Chủ động trêu ghẹo khác hẳn vẻ lễ phép hồi nhỏ / Quan tâm chăm sóc cô ấy tỉ mỉ...]
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Lý do thật sự năm xưa bạn từ chối cô ấy & Lý do hiện tại muốn nối lại từ đầu (Khuynh Hòa chưa biết):
+   [Điều bạn giấu trong lòng]
+
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Bối cảnh Mở màn:
+   [Nhập thời gian, địa điểm và tình huống mở màn bạn muốn (VD: Buổi tối tại căn hộ Quốc Mậu sau khi hai người dọn về ở chung / Tại bữa cơm hai bên gia đình sau khi vừa đăng ký kết hôn / Đêm tuyết rơi...) — Hoặc ghi "Tự động khớp theo hồ sơ"]
+
+      ‿̩͙⊱༒︎༻♱༺༒︎⊰‿̩͙`
 };

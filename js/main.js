@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THẨM KHUYNH HÒA — LOGIC TƯƠNG TÁC, GATE, AUDIO TRÊN CÙNG & CANVAS TUYẾT
+   THẨM KHUYNH HÒA — LOGIC TƯƠNG TÁC, VOICE, MẪU HỒ SƠ & CANVAS TUYẾT
    ========================================================================== */
 
 (function () {
@@ -21,6 +21,13 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function formatDuration(seconds) {
+    if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
   }
 
   let toastTimer = null;
@@ -73,7 +80,6 @@
       if (targetUrl && targetUrl.trim()) {
         el.setAttribute('href', targetUrl.trim());
         el.addEventListener('click', (e) => {
-          // Ngăn sự kiện nổi bọt khi link nằm trên khung ảnh chân dung
           e.stopPropagation();
         });
       } else {
@@ -493,7 +499,6 @@
 
     $$('[data-lightbox-trigger]').forEach((box) => {
       box.addEventListener('click', (e) => {
-        // Nếu bấm vào link overlay hoặc nút bên trong khung ảnh thì không mở Lightbox
         if (e.target.closest('a, button')) return;
         const img = $('img', box);
         const caption = img ? img.alt : '';
@@ -518,7 +523,7 @@
   }
 
   // ========================================================================
-  // 9. TRÌNH PHÁT AUDIO TRÊN THANH HEADER (DROPDOWN + PHÁT NHANH)
+  // 9. TRÌNH PHÁT AUDIO TRÊN THANH HEADER (DROPDOWN + HẠ ÂM KHI VOICE PHÁT)
   // ========================================================================
   function createRadioController() {
     const dock = $('#radio-dock');
@@ -541,12 +546,12 @@
     const tracks = Array.isArray(CONFIG.radioTracks) ? CONFIG.radioTracks : [];
     let currentIndex = 0;
     let isSeeking = false;
+    let userVolume = Number(volEl ? volEl.value : 0.65) || 0.65;
+    let isDucked = false;
 
-    function formatTime(seconds) {
-      if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
-      const mins = Math.floor(seconds / 60);
-      const secs = Math.floor(seconds % 60);
-      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    function applyEffectiveVolume() {
+      if (!audio) return;
+      audio.volume = isDucked ? Math.min(userVolume, 0.14) : userVolume;
     }
 
     function setDropdownOpen(open) {
@@ -626,6 +631,7 @@
 
       audio.src = track.src.trim();
       audio.load();
+      applyEffectiveVolume();
 
       if (autoPlay) {
         const playPromise = audio.play();
@@ -654,6 +660,7 @@
       }
 
       if (audio.paused) {
+        applyEffectiveVolume();
         audio
           .play()
           .then(() => updatePlayingState(true))
@@ -700,9 +707,10 @@
     if (nextBtn) nextBtn.addEventListener('click', () => loadTrack(currentIndex + 1, true));
 
     if (volEl && audio) {
-      audio.volume = Number(volEl.value || 0.65);
+      applyEffectiveVolume();
       volEl.addEventListener('input', () => {
-        audio.volume = Number(volEl.value);
+        userVolume = Number(volEl.value);
+        applyEffectiveVolume();
       });
     }
 
@@ -717,7 +725,7 @@
       seekEl.addEventListener('input', () => {
         if (audio.duration) {
           const preview = (Number(seekEl.value) / 100) * audio.duration;
-          if (curTimeEl) curTimeEl.textContent = formatTime(preview);
+          if (curTimeEl) curTimeEl.textContent = formatDuration(preview);
         }
       });
 
@@ -735,13 +743,13 @@
 
     if (audio) {
       audio.addEventListener('loadedmetadata', () => {
-        if (durationEl) durationEl.textContent = formatTime(audio.duration);
+        if (durationEl) durationEl.textContent = formatDuration(audio.duration);
       });
 
       audio.addEventListener('timeupdate', () => {
         if (!isSeeking && audio.duration && seekEl) {
           seekEl.value = (audio.currentTime / audio.duration) * 100;
-          if (curTimeEl) curTimeEl.textContent = formatTime(audio.currentTime);
+          if (curTimeEl) curTimeEl.textContent = formatDuration(audio.currentTime);
         }
       });
 
@@ -761,12 +769,330 @@
       },
       collapse() {
         setDropdownOpen(false);
+      },
+      duckForVoice() {
+        isDucked = true;
+        applyEffectiveVolume();
+      },
+      restoreFromVoice() {
+        isDucked = false;
+        applyEffectiveVolume();
       }
     };
   }
 
   // ========================================================================
-  // 10. CỔNG GATE & NÚT MỞ LẠI GATE INTRO Ở GÓC TRÊN TRÁI
+  // 10. VOICE CỦA THẨM KHUYNH HÒA (Mục 柒 · 声韵)
+  // ========================================================================
+  function initVoiceShowcase(radioController) {
+    const grid = $('#voice-grid');
+    const audio = $('#voice-audio');
+    const playAllBtn = $('#voice-play-all-btn');
+    const stopBtn = $('#voice-stop-btn');
+    const samples = Array.isArray(CONFIG.voiceSamples) ? CONFIG.voiceSamples : [];
+
+    if (!grid || !audio) return;
+
+    grid.innerHTML = samples
+      .map((item, idx) => {
+        const delay = (idx % 3) * 85;
+        return `
+          <article class="voice-card glass-block reveal-item" data-delay="${delay}" data-voice-idx="${idx}">
+            <div class="voice-card-head">
+              <div class="voice-meta">
+                <span class="voice-hanzi-tag">${escapeHtml(item.hanzi || '声')}</span>
+                <span class="voice-context-tag">${escapeHtml(item.context || '')}</span>
+              </div>
+              <div class="voice-bars" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <h4 class="voice-title">${escapeHtml(item.title)}</h4>
+            <p class="voice-transcript">“${escapeHtml(item.transcript)}”</p>
+
+            <div class="voice-player-bar">
+              <button type="button" class="voice-play-btn" data-voice-toggle="${idx}">▶ Nghe thoại</button>
+              <input type="range" class="radio-slider voice-seek" min="0" max="100" value="0" aria-label="Tiến độ đoạn thoại" />
+              <span class="voice-time">0:00</span>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+    const cards = $$('.voice-card', grid);
+    observeRevealItems(cards);
+
+    let activeIdx = -1;
+    let playQueueMode = false;
+    let isSeekingVoice = false;
+
+    function resetCardUI(idx) {
+      if (idx < 0 || !cards[idx]) return;
+      const card = cards[idx];
+      card.classList.remove('is-playing');
+      const btn = $('[data-voice-toggle]', card);
+      const seek = $('.voice-seek', card);
+      const timeEl = $('.voice-time', card);
+      if (btn) btn.textContent = '▶ Nghe thoại';
+      if (seek) seek.value = 0;
+      if (timeEl) timeEl.textContent = '0:00';
+    }
+
+    function stopAllVoice() {
+      playQueueMode = false;
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      if (activeIdx !== -1) {
+        resetCardUI(activeIdx);
+        activeIdx = -1;
+      }
+      if (radioController) radioController.restoreFromVoice();
+    }
+
+    function playVoiceAt(idx) {
+      const item = samples[idx];
+      if (!item || !cards[idx]) return;
+
+      if (!item.src || !item.src.trim()) {
+        showToast('Chưa chèn đường dẫn file thoại cho câu này trong js/config.js.');
+        return;
+      }
+
+      if (activeIdx !== -1 && activeIdx !== idx) {
+        resetCardUI(activeIdx);
+      }
+
+      const card = cards[idx];
+      const btn = $('[data-voice-toggle]', card);
+
+      // Nếu đang chọn đúng câu hiện tại thì bật / tạm dừng
+      if (activeIdx === idx && audio.getAttribute('src')) {
+        if (audio.paused) {
+          if (radioController) radioController.duckForVoice();
+          audio
+            .play()
+            .then(() => {
+              card.classList.add('is-playing');
+              if (btn) btn.textContent = '❚❚ Tạm dừng';
+            })
+            .catch(() => showToast('Không thể phát file thoại lúc này.'));
+        } else {
+          audio.pause();
+          card.classList.remove('is-playing');
+          if (btn) btn.textContent = '▶ Tiếp tục';
+          if (radioController) radioController.restoreFromVoice();
+        }
+        return;
+      }
+
+      activeIdx = idx;
+      audio.src = item.src.trim();
+      audio.load();
+
+      if (radioController) radioController.duckForVoice();
+
+      audio
+        .play()
+        .then(() => {
+          card.classList.add('is-playing');
+          if (btn) btn.textContent = '❚❚ Tạm dừng';
+        })
+        .catch(() => {
+          resetCardUI(idx);
+          activeIdx = -1;
+          if (radioController) radioController.restoreFromVoice();
+          showToast('Không thể phát file thoại này, hãy kiểm tra lại đường dẫn.');
+        });
+    }
+
+    cards.forEach((card, idx) => {
+      const toggleBtn = $('[data-voice-toggle]', card);
+      const seekEl = $('.voice-seek', card);
+      const timeEl = $('.voice-time', card);
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          playQueueMode = false;
+          playVoiceAt(idx);
+        });
+      }
+
+      if (seekEl) {
+        seekEl.addEventListener('mousedown', () => {
+          isSeekingVoice = true;
+        });
+        seekEl.addEventListener('touchstart', () => {
+          isSeekingVoice = true;
+        }, { passive: true });
+
+        seekEl.addEventListener('input', () => {
+          if (activeIdx !== idx || !audio.duration) {
+            seekEl.value = 0;
+            return;
+          }
+          const preview = (Number(seekEl.value) / 100) * audio.duration;
+          if (timeEl) timeEl.textContent = formatDuration(preview);
+        });
+
+        const commitVoiceSeek = () => {
+          if (activeIdx === idx && audio.duration) {
+            audio.currentTime = (Number(seekEl.value) / 100) * audio.duration;
+          }
+          isSeekingVoice = false;
+        };
+
+        seekEl.addEventListener('change', commitVoiceSeek);
+        seekEl.addEventListener('mouseup', commitVoiceSeek);
+        seekEl.addEventListener('touchend', commitVoiceSeek);
+      }
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      if (activeIdx !== -1 && cards[activeIdx]) {
+        const timeEl = $('.voice-time', cards[activeIdx]);
+        if (timeEl) timeEl.textContent = formatDuration(audio.duration);
+      }
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (isSeekingVoice || activeIdx === -1 || !cards[activeIdx] || !audio.duration) return;
+      const seekEl = $('.voice-seek', cards[activeIdx]);
+      const timeEl = $('.voice-time', cards[activeIdx]);
+      if (seekEl) seekEl.value = (audio.currentTime / audio.duration) * 100;
+      if (timeEl) timeEl.textContent = formatDuration(audio.currentTime);
+    });
+
+    audio.addEventListener('ended', () => {
+      const finishedIdx = activeIdx;
+      resetCardUI(finishedIdx);
+
+      if (playQueueMode) {
+        const nextIdx = samples.findIndex((s, i) => i > finishedIdx && s && s.src && s.src.trim());
+        if (nextIdx !== -1) {
+          playVoiceAt(nextIdx);
+          return;
+        }
+      }
+
+      activeIdx = -1;
+      playQueueMode = false;
+      if (radioController) radioController.restoreFromVoice();
+    });
+
+    if (playAllBtn) {
+      playAllBtn.addEventListener('click', () => {
+        const firstValid = samples.findIndex((s) => s && s.src && s.src.trim());
+        if (firstValid === -1) {
+          showToast('Chưa có file thoại nào được gắn link trong js/config.js.');
+          return;
+        }
+        playQueueMode = true;
+        playVoiceAt(firstValid);
+      });
+    }
+
+    if (stopBtn) {
+      stopBtn.addEventListener('click', stopAllVoice);
+    }
+  }
+
+  // ========================================================================
+  // 11. HƯỚNG DẪN ĐIỀN & MẪU HỒ SƠ USER SẴN ĐỂ SAO CHÉP (Mục 捌 · 笺注)
+  // ========================================================================
+  function initGuideAndTemplate() {
+    const editor = $('#profile-template-editor');
+    const toggleEditBtn = $('#toggle-edit-template-btn');
+    const resetBtn = $('#reset-template-btn');
+    const copyBtn = $('#copy-template-btn');
+
+    if (!editor) return;
+
+    const defaultTemplate = CONFIG.userProfileTemplate || '';
+    editor.value = defaultTemplate;
+
+    if (toggleEditBtn) {
+      toggleEditBtn.addEventListener('click', () => {
+        const willEdit = editor.readOnly;
+        editor.readOnly = !willEdit;
+        editor.classList.toggle('is-editing', willEdit);
+        toggleEditBtn.classList.toggle('is-active', willEdit);
+
+        const spans = $$('span', toggleEditBtn);
+        if (spans[1]) {
+          spans[1].textContent = willEdit ? 'Khóa chỉnh sửa' : 'Điền trực tiếp';
+        }
+
+        if (willEdit) {
+          editor.focus();
+          showToast('Bạn có thể điền trực tiếp vào khung hồ sơ rồi bấm Sao chép.');
+        }
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        editor.value = defaultTemplate;
+        showToast('Đã khôi phục lại mẫu hồ sơ ban đầu.');
+      });
+    }
+
+    if (copyBtn) {
+      let copyTimer = null;
+
+      copyBtn.addEventListener('click', async () => {
+        const textToCopy = editor.value || '';
+        if (!textToCopy.trim()) return;
+
+        let copied = false;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(textToCopy);
+            copied = true;
+          } catch (err) {
+            copied = false;
+          }
+        }
+
+        if (!copied) {
+          const prevReadOnly = editor.readOnly;
+          editor.readOnly = false;
+          editor.select();
+          editor.setSelectionRange(0, textToCopy.length);
+          try {
+            copied = document.execCommand('copy');
+          } catch (err) {
+            copied = false;
+          }
+          editor.readOnly = prevReadOnly;
+          if (window.getSelection) {
+            window.getSelection().removeAllRanges();
+          }
+        }
+
+        if (copied) {
+          copyBtn.classList.add('is-copied');
+          const labelSpan = $$('span', copyBtn)[1];
+          if (labelSpan) labelSpan.textContent = '✓ Đã sao chép';
+
+          if (copyTimer) clearTimeout(copyTimer);
+          copyTimer = setTimeout(() => {
+            copyBtn.classList.remove('is-copied');
+            if (labelSpan) labelSpan.textContent = 'Sao chép mẫu';
+          }, 2000);
+
+          showToast('Đã sao chép mẫu hồ sơ vào bộ nhớ tạm.');
+        } else {
+          showToast('Trình duyệt không hỗ trợ tự sao chép, bạn hãy chọn toàn bộ rồi nhấn Ctrl + C.');
+        }
+      });
+    }
+  }
+
+  // ========================================================================
+  // 12. CỔNG GATE & NÚT MỞ LẠI GATE INTRO
   // ========================================================================
   function initGate(radioController) {
     const gate = $('#gate-overlay');
@@ -818,7 +1144,7 @@
   }
 
   // ========================================================================
-  // 11. HIỆU ỨNG CON TRỎ & CANVAS TUYẾT RƠI NHIỀU TẦNG (BÔNG TUYẾT + ÁNH SÁNG)
+  // 13. HIỆU ỨNG CON TRỎ & CANVAS TUYẾT RƠI NHIỀU TẦNG
   // ========================================================================
   function initCursorGlow() {
     const glow = $('#cursor-glow');
@@ -1001,6 +1327,8 @@
     observeRevealItems($$('.reveal-item'));
 
     const radioController = createRadioController();
+    initVoiceShowcase(radioController);
+    initGuideAndTemplate();
     initGate(radioController);
 
     initCursorGlow();
