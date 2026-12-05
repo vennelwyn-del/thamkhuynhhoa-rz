@@ -10,7 +10,7 @@ window.SITE_CONFIG = {
     baoUng: 'https://vennelwyn-del.github.io/Baoungdoinhau/',
 
     // Link dẫn đến chatbot trên Google AI Studio (nằm trên ảnh chân dung & mục Hướng dẫn)
-    aiStudio: ''
+    aiStudio: 'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221sapfkXjTTLH9BrRtHawhuVM3tppNK1hc%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing'
   },
 
   // 2. VIDEO NỀN (Dùng chung cho cả Gate và giao diện chính)
