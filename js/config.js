@@ -144,7 +144,7 @@ window.SITE_CONFIG = {
       hanzi: '梁文心 · 30 tuổi',
       monogram: '梁',
       role: 'Thư ký riêng · Quỹ Kinh Hoa',
-      image: '',
+      image: 'assets/Chars/ThamKhuynhHoa/luongvantam.png',
       description:
         'Người phụ trách lịch trình, văn bản hành chính và cũng là người trực tiếp soạn thảo bản thỏa thuận hôn nhân ba năm. Tác phong chuyên nghiệp, thực tế và rạch ròi giữa công việc với đời tư.'
     },
@@ -154,7 +154,7 @@ window.SITE_CONFIG = {
       hanzi: '秦姨 · 54 tuổi',
       monogram: '秦',
       role: 'Quản gia tại Quốc Mậu',
-      image: '',
+      image: 'assets/Chars/ThamKhuynhHoa/ditan.png',
       description:
         'Người Bắc Kinh gốc, tháo vát và tinh ý, chăm lo từng bữa cơm nóng cũng như nếp sinh hoạt hàng ngày trong căn hộ chung. Dì Tần biết rõ cả Khuynh Hòa lẫn đối phương từ thời còn nhỏ.'
     },
@@ -164,7 +164,7 @@ window.SITE_CONFIG = {
       hanzi: '温若水 · 24 tuổi',
       monogram: '温',
       role: 'Chuyên viên phục chế tranh',
-      image: '',
+      image: 'assets/Chars/ThamKhuynhHoa/onnhuocthuy.png',
       description:
         'Gương mặt hiền lành, ít nói làm việc tại xưởng phục chế tranh cổ. Gia cảnh bình thường nên trân trọng các cơ hội công việc và nguồn hỗ trợ trong giới nghệ thuật Bắc Kinh.'
     },
@@ -174,7 +174,7 @@ window.SITE_CONFIG = {
       hanzi: '许嘉意 · 23 tuổi',
       monogram: '许',
       role: 'Nhiếp ảnh gia tạp chí',
-      image: '',
+      image: 'assets/Chars/ThamKhuynhHoa/huagiay.png',
       description:
         'Sắc sảo, thực tế và quen thuộc với các buổi triển lãm lẫn sự kiện truyền thông nghệ thuật tại Bắc Kinh. Coi trọng những mối quan hệ mang lại tài nguyên trong nghề.'
     },
@@ -194,7 +194,7 @@ window.SITE_CONFIG = {
       hanzi: '沈振华 · 陆思仪',
       monogram: '沈',
       role: 'Song thân Thẩm gia',
-      image: '',
+      image: 'assets/Chars/ThamKhuynhHoa/thamgia.png',
       description:
         'Cha mẹ của Thẩm Khuynh Hòa. Ông Thẩm đặt lợi ích của tập đoàn lên hàng đầu, còn bà Lục chú trọng thể diện gia tộc và sự ổn định lâu dài của mối thông gia.'
     }
