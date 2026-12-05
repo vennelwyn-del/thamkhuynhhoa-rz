@@ -276,13 +276,27 @@ html.theme-transitioning *::after {
     opacity 0.65s var(--ease-silk);
 }
 
+/* Khối kính mờ cơ sở */
+.glass-block {
+  transition:
+    transform 0.45s var(--ease-silk),
+    background-color 0.45s var(--ease-silk),
+    border-color 0.45s var(--ease-silk),
+    box-shadow 0.45s var(--ease-silk);
+}
+
 /* Hiển thị thanh trên cùng & nội dung sau khi mở Gate (giữ nguyên căn giữa) */
 .main-header,
+.main-header.glass-block,
 .main-content,
-.site-footer {
+.site-footer,
+.site-footer.glass-block {
   transition:
     opacity 0.9s var(--ease-silk),
-    transform 0.9s var(--ease-silk);
+    transform 0.9s var(--ease-silk),
+    background-color 0.45s var(--ease-silk),
+    border-color 0.45s var(--ease-silk),
+    box-shadow 0.45s var(--ease-silk);
 }
 
 body.is-locked .main-header {
@@ -313,18 +327,23 @@ body:not(.is-locked) .site-footer {
    HIỆU ỨNG CUỘN TRANG & TƯƠNG TÁC
    ========================================================================== */
 
-.reveal-item {
+.reveal-item,
+.glass-block.reveal-item {
   opacity: 0;
   transform: translate3d(0, 26px, 0);
   filter: blur(6px);
   transition:
     opacity 0.85s var(--ease-silk),
     transform 0.85s var(--ease-silk),
-    filter 0.85s var(--ease-silk);
+    filter 0.85s var(--ease-silk),
+    background-color 0.45s var(--ease-silk),
+    border-color 0.45s var(--ease-silk),
+    box-shadow 0.45s var(--ease-silk);
   will-change: opacity, transform, filter;
 }
 
-.reveal-item.is-visible {
+.reveal-item.is-visible,
+.glass-block.reveal-item.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   filter: blur(0);
@@ -377,15 +396,7 @@ body:not(.is-locked) .site-footer {
   transform: scale(1.12);
 }
 
-/* Khối kính mờ & góc kiến trúc Trung Hoa */
-.glass-block {
-  transition:
-    transform 0.45s var(--ease-silk),
-    background-color 0.45s var(--ease-silk),
-    border-color 0.45s var(--ease-silk),
-    box-shadow 0.45s var(--ease-silk);
-}
-
+/* Góc kiến trúc Trung Hoa */
 .chinese-corner {
   transition:
     width 0.45s var(--ease-silk),
@@ -401,15 +412,19 @@ body:not(.is-locked) .site-footer {
 }
 
 /* Lọc trang phục */
-.wardrobe-card {
+.wardrobe-card,
+.glass-block.wardrobe-card {
   transition:
-    opacity 0.42s var(--ease-silk),
-    transform 0.45s var(--ease-silk),
-    box-shadow 0.45s var(--ease-silk),
-    border-color 0.45s var(--ease-silk);
+    opacity 0.45s var(--ease-silk),
+    transform 0.48s var(--ease-silk),
+    filter 0.7s var(--ease-silk),
+    background-color 0.45s var(--ease-silk),
+    border-color 0.45s var(--ease-silk),
+    box-shadow 0.45s var(--ease-silk);
 }
 
-.wardrobe-card.is-filtered-out {
+.wardrobe-card.is-filtered-out,
+.glass-block.wardrobe-card.is-filtered-out {
   opacity: 0;
   transform: scale(0.95) translate3d(0, 10px, 0);
   pointer-events: none;
@@ -464,7 +479,8 @@ body:not(.is-locked) .site-footer {
   animation-delay: 0.44s;
 }
 
-.radio-panel {
+.radio-panel,
+.radio-panel.glass-block {
   opacity: 0;
   visibility: hidden;
   transform: translate3d(0, -10px, 0) scale(0.97);
@@ -473,10 +489,13 @@ body:not(.is-locked) .site-footer {
   transition:
     opacity 0.34s var(--ease-silk),
     transform 0.38s var(--ease-silk),
-    visibility 0.34s var(--ease-silk);
+    visibility 0.34s var(--ease-silk),
+    background-color 0.45s var(--ease-silk),
+    border-color 0.45s var(--ease-silk);
 }
 
-.radio-dock:not(.is-collapsed) .radio-panel {
+.radio-dock:not(.is-collapsed) .radio-panel,
+.radio-dock:not(.is-collapsed) .radio-panel.glass-block {
   opacity: 1;
   visibility: visible;
   transform: translate3d(0, 0, 0) scale(1);

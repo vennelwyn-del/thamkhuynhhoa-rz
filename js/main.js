@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THẨM KHUYNH HÒA — LOGIC TƯƠNG TÁC, ANIMATION, RADIO & LIGHT/DARK MODE
+   THẨM KHUYNH HÒA — LOGIC TƯƠNG TÁC, GATE, AUDIO TRÊN CÙNG & CANVAS TUYẾT
    ========================================================================== */
 
 (function () {
@@ -62,7 +62,7 @@
   }
 
   // ========================================================================
-  // 1. KHỞI TẠO ĐƯỜNG DẪN NGOÀI, VIDEO NỀN & ẢNH NHÂN VẬT CHÍNH
+  // 1. ĐƯỜNG DẪN NGOÀI, VIDEO NỀN & ẢNH NHÂN VẬT CHÍNH
   // ========================================================================
   function hydrateLinks() {
     const links = CONFIG.links || {};
@@ -105,7 +105,7 @@
     const playPromise = video.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {
-        // Trình duyệt tạm chặn autoplay trước khi tương tác, sẽ phát lại khi vào Gate
+        // Trình duyệt có thể chờ người dùng tương tác ở Gate
       });
     }
   }
@@ -149,7 +149,7 @@
       try {
         localStorage.setItem('tkh_theme', theme);
       } catch (err) {
-        // Bỏ qua nếu trình duyệt khóa storage
+        // Bỏ qua nếu trình duyệt chặn localStorage
       }
       updateThemeButtons(theme);
       window.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
@@ -177,7 +177,7 @@
   }
 
   // ========================================================================
-  // 3. QUAN SÁT CUỘN TRANG (SCROLL REVEAL + THANH TIẾN TRÌNH + ACTIVE NAV)
+  // 3. SCROLL REVEAL, THANH TIẾN TRÌNH CUỘN & MENU MOBILE
   // ========================================================================
   let revealObserver = null;
 
@@ -245,11 +245,19 @@
   function initMobileMenu() {
     const btn = $('#mobile-menu-btn');
     const nav = $('#main-nav');
+    const radioDock = $('#radio-dock');
+    const togglePanelBtn = $('#radio-toggle-panel');
     if (!btn || !nav) return;
 
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      nav.classList.toggle('is-open');
+      const willOpen = !nav.classList.contains('is-open');
+      nav.classList.toggle('is-open', willOpen);
+
+      if (willOpen && radioDock && !radioDock.classList.contains('is-collapsed')) {
+        radioDock.classList.add('is-collapsed');
+        if (togglePanelBtn) togglePanelBtn.setAttribute('aria-expanded', 'false');
+      }
     });
 
     $$('.nav-link', nav).forEach((link) => {
@@ -259,7 +267,7 @@
     });
 
     document.addEventListener('click', (e) => {
-      if (nav.classList.contains('is-open') && !nav.contains(e.target) && e.target !== btn) {
+      if (nav.classList.contains('is-open') && !nav.contains(e.target) && e.target !== btn && !btn.contains(e.target)) {
         nav.classList.remove('is-open');
       }
     });
@@ -309,7 +317,7 @@
   }
 
   // ========================================================================
-  // 5. KHÔNG GIAN BẮC KINH (TAB CHUYỂN ĐỊA ĐIỂM)
+  // 5. KHÔNG GIAN BẮC KINH
   // ========================================================================
   function initLocations() {
     const tabs = $$('.loc-tab');
@@ -362,12 +370,11 @@
       tab.addEventListener('click', () => renderLocation(tab.dataset.loc));
     });
 
-    const firstKey = tabs[0].dataset.loc;
-    renderLocation(firstKey);
+    renderLocation(tabs[0].dataset.loc);
   }
 
   // ========================================================================
-  // 6. DANH SÁCH NHÂN VẬT LIÊN QUAN (NPC)
+  // 6. NHÂN VẬT LIÊN QUAN (NPC)
   // ========================================================================
   function renderNPCs() {
     const grid = $('#npc-grid');
@@ -412,7 +419,7 @@
   }
 
   // ========================================================================
-  // 7. LỜI THOẠI TIÊU BIỂU
+  // 7. LỜI THOẠI ĐỜI THƯỜNG
   // ========================================================================
   function initQuotes() {
     const tabs = $$('.quote-tab');
@@ -500,11 +507,12 @@
   }
 
   // ========================================================================
-  // 9. TRÌNH PHÁT NHẠC RADIO
+  // 9. TRÌNH PHÁT AUDIO TRÊN THANH HEADER (DROPDOWN + PHÁT NHANH)
   // ========================================================================
   function createRadioController() {
     const dock = $('#radio-dock');
-    const miniBtn = $('#radio-mini-btn');
+    const quickPlayBtn = $('#radio-quick-play');
+    const togglePanelBtn = $('#radio-toggle-panel');
     const collapseBtn = $('#radio-collapse-btn');
     const audio = $('#radio-audio');
     const titleEl = $('#radio-track-title');
@@ -517,6 +525,7 @@
     const prevBtn = $('#radio-prev-btn');
     const nextBtn = $('#radio-next-btn');
     const playlistEl = $('#radio-playlist');
+    const nav = $('#main-nav');
 
     const tracks = Array.isArray(CONFIG.radioTracks) ? CONFIG.radioTracks : [];
     let currentIndex = 0;
@@ -527,6 +536,17 @@
       const mins = Math.floor(seconds / 60);
       const secs = Math.floor(seconds % 60);
       return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function setDropdownOpen(open) {
+      if (!dock) return;
+      dock.classList.toggle('is-collapsed', !open);
+      if (togglePanelBtn) {
+        togglePanelBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      if (open && nav) {
+        nav.classList.remove('is-open');
+      }
     }
 
     function renderPlaylist() {
@@ -588,7 +608,7 @@
         audio.load();
         updatePlayingState(false);
         if (autoPlay) {
-          showToast('Bạn hãy chèn link .mp3 vào radioTracks trong js/config.js.');
+          showToast('Hãy chèn đường dẫn .mp3 vào radioTracks trong js/config.js.');
         }
         return;
       }
@@ -618,6 +638,7 @@
       const currentTrack = tracks[currentIndex];
       if (!currentTrack || !currentTrack.src || !currentTrack.src.trim()) {
         showToast('Chưa có đường dẫn nhạc trong js/config.js.');
+        setDropdownOpen(true);
         return;
       }
 
@@ -632,17 +653,37 @@
       }
     }
 
-    if (miniBtn && dock) {
-      miniBtn.addEventListener('click', () => {
-        dock.classList.remove('is-collapsed');
+    if (quickPlayBtn) {
+      quickPlayBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        togglePlay();
       });
     }
 
-    if (collapseBtn && dock) {
-      collapseBtn.addEventListener('click', () => {
-        dock.classList.add('is-collapsed');
+    if (togglePanelBtn && dock) {
+      togglePanelBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isClosed = dock.classList.contains('is-collapsed');
+        setDropdownOpen(isClosed);
       });
     }
+
+    if (collapseBtn) {
+      collapseBtn.addEventListener('click', () => setDropdownOpen(false));
+    }
+
+    // Đóng bảng Audio khi bấm ra ngoài hoặc nhấn Escape
+    document.addEventListener('click', (e) => {
+      if (dock && !dock.classList.contains('is-collapsed') && !dock.contains(e.target)) {
+        setDropdownOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dock && !dock.classList.contains('is-collapsed')) {
+        setDropdownOpen(false);
+      }
+    });
 
     if (playBtn) playBtn.addEventListener('click', togglePlay);
     if (prevBtn) prevBtn.addEventListener('click', () => loadTrack(currentIndex - 1, true));
@@ -706,31 +747,37 @@
         const validIdx = tracks.findIndex((t) => t && t.src && t.src.trim());
         if (validIdx !== -1) {
           loadTrack(validIdx, true);
-          if (dock) dock.classList.remove('is-collapsed');
         }
+      },
+      collapse() {
+        setDropdownOpen(false);
       }
     };
   }
 
   // ========================================================================
-  // 10. MỞ CỔNG GATE
+  // 10. CỔNG GATE & NÚT MỞ LẠI GATE INTRO Ở GÓC TRÊN TRÁI
   // ========================================================================
   function initGate(radioController) {
     const gate = $('#gate-overlay');
     const enterBtn = $('#enter-site-btn');
     const silentBtn = $('#enter-silent-btn');
+    const reopenBtn = $('#reopen-gate-btn');
     const video = $('#bg-video');
+    const nav = $('#main-nav');
 
     if (!gate) {
       document.body.classList.remove('is-locked');
       return;
     }
 
+    let hideTimer = null;
+
     function openGate(withMusic) {
+      if (hideTimer) clearTimeout(hideTimer);
       gate.classList.add('is-leaving');
       document.body.classList.remove('is-locked');
 
-      // Đảm bảo video nền phát nếu bị chặn lúc ban đầu
       if (video && video.paused && CONFIG.media && CONFIG.media.bgVideo) {
         video.play().catch(() => {});
       }
@@ -739,17 +786,30 @@
         radioController.playFirstValid();
       }
 
-      setTimeout(() => {
+      hideTimer = setTimeout(() => {
         gate.style.display = 'none';
-      }, 920);
+      }, 900);
+    }
+
+    function reopenGate() {
+      if (hideTimer) clearTimeout(hideTimer);
+      if (nav) nav.classList.remove('is-open');
+      if (radioController) radioController.collapse();
+
+      gate.style.display = 'flex';
+      // Ép trình duyệt cập nhật lại khung hình trước khi bỏ is-leaving để chuyển cảnh mượt
+      void gate.offsetWidth;
+      gate.classList.remove('is-leaving');
+      document.body.classList.add('is-locked');
     }
 
     if (enterBtn) enterBtn.addEventListener('click', () => openGate(true));
     if (silentBtn) silentBtn.addEventListener('click', () => openGate(false));
+    if (reopenBtn) reopenBtn.addEventListener('click', reopenGate);
   }
 
   // ========================================================================
-  // 11. HIỆU ỨNG CON TRỎ & CANVAS TUYẾT RƠI BẮC KINH
+  // 11. HIỆU ỨNG CON TRỎ & CANVAS TUYẾT RƠI NHIỀU TẦNG (BÔNG TUYẾT + ÁNH SÁNG)
   // ========================================================================
   function initCursorGlow() {
     const glow = $('#cursor-glow');
@@ -814,54 +874,91 @@
 
     window.addEventListener('resize', resize);
     window.addEventListener('themechange', () => {
-      setTimeout(readThemeColors, 50);
+      setTimeout(readThemeColors, 60);
     });
 
     window.addEventListener('mousemove', (e) => {
       const norm = (e.clientX / (width || 1)) - 0.5;
-      mouseDrift = norm * 0.55;
+      mouseDrift = norm * 0.65;
     }, { passive: true });
 
-    const count = Math.min(75, Math.max(35, Math.floor(window.innerWidth / 22)));
+    const count = Math.min(115, Math.max(55, Math.floor(window.innerWidth / 15)));
     const particles = Array.from({ length: count }, (_, idx) => {
-      const isGlowOrb = idx % 6 === 0;
+      const typeRoll = idx % 10;
+      const isOrb = typeRoll === 0;
+      const isCrystal = typeRoll === 3 || typeRoll === 7;
+      const depth = isOrb ? 0.55 : isCrystal ? 0.95 : 0.4 + Math.random() * 0.6;
+
       return {
         x: Math.random() * width,
         y: Math.random() * height,
-        r: isGlowOrb ? 2.4 + Math.random() * 2.4 : 0.9 + Math.random() * 1.9,
-        vy: isGlowOrb ? 0.18 + Math.random() * 0.3 : 0.35 + Math.random() * 0.65,
-        vx: (Math.random() - 0.5) * 0.28,
+        r: isOrb
+          ? 2.8 + Math.random() * 2.4
+          : isCrystal
+          ? 3.2 + Math.random() * 2.5
+          : 0.9 + depth * 1.9,
+        vy: (0.28 + depth * 0.58),
+        vx: (Math.random() - 0.5) * 0.3,
         phase: Math.random() * Math.PI * 2,
-        alpha: isGlowOrb ? 0.32 + Math.random() * 0.25 : 0.25 + Math.random() * 0.45,
-        isOrb: isGlowOrb
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.015,
+        alpha: isOrb
+          ? 0.28 + Math.random() * 0.24
+          : isCrystal
+          ? 0.35 + Math.random() * 0.32
+          : 0.22 + depth * 0.42,
+        depth,
+        isOrb,
+        isCrystal
       };
     });
+
+    function drawSnowCrystal(x, y, radius, rotation, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      ctx.strokeStyle = `rgba(${particleRgb}, ${alpha})`;
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      for (let arm = 0; arm < 3; arm++) {
+        const angle = (arm * Math.PI) / 3;
+        const dx = Math.cos(angle) * radius;
+        const dy = Math.sin(angle) * radius;
+        ctx.moveTo(-dx, -dy);
+        ctx.lineTo(dx, dy);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
 
     function draw() {
       ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        p.phase += 0.014;
+        p.phase += 0.015;
+        p.rot += p.rotSpeed;
         p.y += p.vy;
-        p.x += p.vx + Math.sin(p.phase) * 0.28 + mouseDrift;
+        p.x += p.vx + Math.sin(p.phase) * 0.32 + mouseDrift * p.depth;
 
-        if (p.y > height + 10) {
-          p.y = -10;
+        if (p.y > height + 14) {
+          p.y = -14;
           p.x = Math.random() * width;
         }
-        if (p.x > width + 10) p.x = -10;
-        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 14) p.x = -14;
+        if (p.x < -14) p.x = width + 14;
 
         if (p.isOrb) {
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.5);
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.6);
           grad.addColorStop(0, `rgba(${particleRgb}, ${p.alpha})`);
-          grad.addColorStop(0.5, `rgba(${glowRgb}, ${p.alpha * 0.45})`);
+          grad.addColorStop(0.5, `rgba(${glowRgb}, ${p.alpha * 0.42})`);
           grad.addColorStop(1, `rgba(${glowRgb}, 0)`);
           ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 3.5, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.r * 3.6, 0, Math.PI * 2);
           ctx.fill();
+        } else if (p.isCrystal) {
+          drawSnowCrystal(p.x, p.y, p.r, p.rot, p.alpha);
         } else {
           ctx.fillStyle = `rgba(${particleRgb}, ${p.alpha})`;
           ctx.beginPath();
@@ -877,7 +974,7 @@
   }
 
   // ========================================================================
-  // KHỞI CHẠY TOÀN BỘ ỨNG DỤNG
+  // KHỞI CHẠY ỨNG DỤNG
   // ========================================================================
   document.addEventListener('DOMContentLoaded', () => {
     initThemeSwitcher();
@@ -892,7 +989,6 @@
     initScrollIndicators();
     initMobileMenu();
 
-    // Quan sát tất cả block reveal tĩnh ban đầu
     observeRevealItems($$('.reveal-item'));
 
     const radioController = createRadioController();
