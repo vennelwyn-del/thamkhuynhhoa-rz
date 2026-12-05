@@ -1,386 +1,904 @@
-
-/* =========================================================
-   LOGIC CHÍNH: THEME DARK/LIGHT, GATE, RENDER DỮ LIỆU, MODAL
-   ========================================================= */
+/* ==========================================================================
+   THẨM KHUYNH HÒA — LOGIC TƯƠNG TÁC, ANIMATION, RADIO & LIGHT/DARK MODE
+   ========================================================================== */
 
 (function () {
-  const config = window.SITE_CONFIG;
-  if (!config) return;
+  'use strict';
 
-  // 1. TOAST HELPER
-  const toastEl = document.getElementById("toast");
+  const CONFIG = window.SITE_CONFIG || {};
+
+  // ========================================================================
+  // TIỆN ÍCH CHUNG
+  // ========================================================================
+  const $ = (selector, parent = document) => parent.querySelector(selector);
+  const $$ = (selector, parent = document) => Array.from(parent.querySelectorAll(selector));
+
+  function escapeHtml(str) {
+    if (typeof str !== 'string') return '';
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   let toastTimer = null;
   function showToast(message) {
-    if (!toastEl) return;
-    toastEl.textContent = message;
-    toastEl.hidden = false;
-    clearTimeout(toastTimer);
+    const toast = $('#toast-notify');
+    if (!toast || !message) return;
+
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+
+    if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
-      toastEl.hidden = true;
-    }, 3000);
-  }
-  window.SHOW_TOAST = showToast;
-
-  // 2. THEME DARK / LIGHT TOGGLE
-  const htmlEl = document.documentElement;
-  const savedTheme = localStorage.getItem("tkh-theme");
-  if (savedTheme === "light" || savedTheme === "dark") {
-    htmlEl.setAttribute("data-theme", savedTheme);
+      toast.classList.remove('is-visible');
+    }, 2800);
   }
 
-  function toggleTheme() {
-    const current = htmlEl.getAttribute("data-theme") || "dark";
-    const next = current === "dark" ? "light" : "dark";
-    htmlEl.setAttribute("data-theme", next);
-    localStorage.setItem("tkh-theme", next);
-    showToast(next === "dark" ? "Chế độ Đêm Tuyết Hậu Hải" : "Chế độ Bạch Trà Ban Mai");
-  }
+  function applyImageWithFallback(imgEl, src) {
+    if (!imgEl) return;
 
-  const themeBtn = document.getElementById("theme-toggle-btn");
-  const gateThemeBtn = document.getElementById("gate-theme-toggle");
-  if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
-  if (gateThemeBtn) gateThemeBtn.addEventListener("click", toggleTheme);
-
-  // 3. BACKGROUND VIDEO SETUP
-  const bgVideo = document.getElementById("bg-video");
-  if (bgVideo && config.media && config.media.bgVideoUrl) {
-    bgVideo.src = config.media.bgVideoUrl;
-    bgVideo.addEventListener("canplay", () => {
-      bgVideo.classList.add("is-ready");
-    });
-    bgVideo.addEventListener("error", () => {
-      bgVideo.classList.remove("is-ready");
-    });
-  }
-
-  // Làm dịu nền video để tăng độ rõ chữ
-  const dimBtn = document.getElementById("toggle-video-dim-btn");
-  let extraDim = false;
-  if (dimBtn) {
-    dimBtn.addEventListener("click", () => {
-      extraDim = !extraDim;
-      document.documentElement.style.setProperty("--video-dim", extraDim ? "0.68" : "0.42");
-      dimBtn.classList.toggle("is-active", extraDim);
-      showToast(extraDim ? "Đã tăng độ mờ bảo vệ chữ trên video" : "Đã khôi phục độ sáng video nền");
-    });
-  }
-
-  const snowBtn = document.getElementById("toggle-snow-btn");
-  if (snowBtn && window.WINTER_EFFECTS) {
-    snowBtn.classList.add("is-active");
-    snowBtn.addEventListener("click", () => {
-      const enabled = window.WINTER_EFFECTS.toggleSnow();
-      snowBtn.classList.toggle("is-active", enabled);
-      showToast(enabled ? "Đã bật hiệu ứng tuyết rơi" : "Đã tạm dừng tuyết rơi");
-    });
-  }
-
-  // 4. ĐỒNG HỒ BẮC KINH (UTC+8)
-  const clockEl = document.getElementById("beijing-clock");
-  function updateBeijingClock() {
-    if (!clockEl) return;
-    try {
-      const now = new Date();
-      const timeText = new Intl.DateTimeFormat("vi-VN", {
-        timeZone: "Asia/Shanghai",
-        hour: "2-digit",
-        minute: "2-digit"
-      }).format(now);
-      clockEl.textContent = `Bắc Kinh ${timeText}`;
-    } catch {
-      clockEl.textContent = "Bắc Kinh · Mùa Đông";
-    }
-  }
-  updateBeijingClock();
-  setInterval(updateBeijingClock, 30000);
-
-  // 5. GATE SCREEN TRANSITION
-  const gateScreen = document.getElementById("gate-screen");
-  const mainApp = document.getElementById("main-app");
-  const enterBtn = document.getElementById("enter-site-btn");
-  const enterMusicBtn = document.getElementById("enter-with-music-btn");
-
-  const gateEyebrow = document.getElementById("gate-eyebrow");
-  const gatePoem = document.getElementById("gate-poem");
-  if (gateEyebrow) gateEyebrow.textContent = config.gate.eyebrow;
-  if (gatePoem) gatePoem.textContent = config.gate.poem;
-
-  function openMainApp(startMusic = false) {
-    if (!gateScreen || !mainApp) return;
-    gateScreen.classList.add("is-leaving");
-    document.body.classList.remove("is-gated");
-
-    setTimeout(() => {
-      gateScreen.hidden = true;
-      mainApp.hidden = false;
-      mainApp.classList.add("is-entering");
-      if (window.WINTER_EFFECTS) {
-        window.WINTER_EFFECTS.refreshReveals();
-      }
-      if (startMusic && window.WINTER_RADIO) {
-        window.WINTER_RADIO.playFromGate();
-      }
-    }, 620);
-  }
-
-  if (enterBtn) enterBtn.addEventListener("click", () => openMainApp(false));
-  if (enterMusicBtn) enterMusicBtn.addEventListener("click", () => openMainApp(true));
-
-  // 6. GÁN TOÀN BỘ LINK BÁO ỨNG & GOOGLE AI STUDIO
-  const baoUngAnchors = [
-    "gate-bao-ung-link",
-    "nav-bao-ung-link",
-    "connect-baoung-link",
-    "footer-baoung-link"
-  ];
-  baoUngAnchors.forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.href = config.links.mainWebsiteBaoUng;
-  });
-
-  const aiAnchors = ["hero-ai-btn", "connect-ai-link", "footer-ai-link"];
-  aiAnchors.forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.href = config.links.aiStudioChatbot;
-  });
-
-  // 7. IMAGE FALLBACK HELPER
-  function bindImageWithFallback(imgEl, containerEl, src, onValidClick) {
-    if (!imgEl || !containerEl) return;
-    if (!src) {
-      containerEl.classList.remove("has-image");
-      imgEl.removeAttribute("src");
+    if (!src || !src.trim()) {
+      imgEl.classList.add('is-empty');
+      imgEl.classList.remove('is-loaded');
+      imgEl.setAttribute('src', '');
       return;
     }
 
-    containerEl.classList.remove("has-image");
     imgEl.onload = () => {
-      containerEl.classList.add("has-image");
+      imgEl.classList.remove('is-empty');
+      imgEl.classList.add('is-loaded');
     };
+
     imgEl.onerror = () => {
-      containerEl.classList.remove("has-image");
+      imgEl.classList.add('is-empty');
+      imgEl.classList.remove('is-loaded');
+      imgEl.setAttribute('src', '');
     };
-    imgEl.src = src;
 
-    if (onValidClick) {
-      containerEl.onclick = () => {
-        if (containerEl.classList.contains("has-image")) {
-          onValidClick();
-        }
-      };
-    }
+    imgEl.src = src.trim();
   }
 
-  // 8. RENDER HERO & PROFILE
-  document.getElementById("hero-name").textContent = config.character.name;
-  document.getElementById("hero-role").textContent = config.character.role;
-  document.getElementById("hero-lead").textContent = config.character.lead;
+  // ========================================================================
+  // 1. KHỞI TẠO ĐƯỜNG DẪN NGOÀI, VIDEO NỀN & ẢNH NHÂN VẬT CHÍNH
+  // ========================================================================
+  function hydrateLinks() {
+    const links = CONFIG.links || {};
+    $$('[data-link]').forEach((el) => {
+      const key = el.dataset.link;
+      const targetUrl = links[key];
 
-  const factsWrap = document.getElementById("hero-facts");
-  factsWrap.innerHTML = config.character.facts
-    .map((item) => `<span class="fact-pill">${item}</span>`)
-    .join("");
-
-  const heroPortraitFrame = document.querySelector("#hero-portrait-frame .portrait-box");
-  const heroPortraitImg = document.getElementById("hero-portrait-img");
-  bindImageWithFallback(heroPortraitImg, heroPortraitFrame, config.media.heroPortrait, () => {
-    openLightbox(config.media.heroPortrait, `${config.character.name} · ${config.character.hanzi}`);
-  });
-
-  const proseContainer = document.getElementById("profile-paragraphs");
-  proseContainer.innerHTML = config.character.paragraphs
-    .map((p) => `<p>${p}</p>`)
-    .join("");
-
-  const specsContainer = document.getElementById("profile-specs");
-  specsContainer.innerHTML = config.character.specs
-    .map(
-      (s) => `
-      <div class="spec-row">
-        <dt>${s.label}</dt>
-        <dd>${s.value}</dd>
-      </div>`
-    )
-    .join("");
-
-  // 9. RENDER WARDROBE & SƯỜN XÁM SWITCHER
-  const tabsWrap = document.getElementById("wardrobe-tabs");
-  const wardrobeWrap = document.getElementById("wardrobe-image-wrap");
-  const wardrobeImg = document.getElementById("wardrobe-img");
-  const wardrobeZh = document.getElementById("wardrobe-fallback-zh");
-  const wardrobeNote = document.getElementById("wardrobe-fallback-note");
-  const wardrobeTag = document.getElementById("wardrobe-tag");
-  const wardrobeTitle = document.getElementById("wardrobe-title");
-  const wardrobeDesc = document.getElementById("wardrobe-desc");
-  const wardrobeSwatches = document.getElementById("wardrobe-swatches");
-  const wardrobeMeta = document.getElementById("wardrobe-meta");
-
-  function selectWardrobe(idx) {
-    const item = config.wardrobe[idx];
-    if (!item) return;
-
-    tabsWrap.querySelectorAll(".tab-btn").forEach((btn, i) => {
-      btn.classList.toggle("is-active", i === idx);
+      if (targetUrl && targetUrl.trim()) {
+        el.setAttribute('href', targetUrl.trim());
+      } else {
+        el.setAttribute('href', '#');
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          showToast('Chưa điền đường dẫn trong tệp js/config.js.');
+        });
+      }
     });
-
-    wardrobeTag.textContent = item.tag;
-    wardrobeTitle.textContent = item.title;
-    wardrobeDesc.textContent = item.desc;
-    wardrobeZh.textContent = item.fallbackHanzi;
-    wardrobeNote.textContent = item.tabLabel;
-
-    wardrobeSwatches.innerHTML = item.colors
-      .map((c) => `<span class="swatch-dot" style="background:${c}" title="${c}"></span>`)
-      .join("");
-
-    wardrobeMeta.innerHTML = item.tags
-      .map((t) => `<span class="fact-pill">${t}</span>`)
-      .join("");
-
-    bindImageWithFallback(wardrobeImg, wardrobeWrap, item.image, () => {
-      openLightbox(item.image, `${item.tabLabel} · ${item.title}`);
-    });
-
-    const stage = document.querySelector(".wardrobe-stage");
-    if (stage) {
-      stage.classList.remove("swap-anim");
-      void stage.offsetWidth;
-      stage.classList.add("swap-anim");
-    }
   }
 
-  tabsWrap.innerHTML = "";
-  config.wardrobe.forEach((item, idx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "tab-btn";
-    btn.textContent = item.tabLabel;
-    btn.addEventListener("click", () => selectWardrobe(idx));
-    tabsWrap.appendChild(btn);
-  });
-  selectWardrobe(0);
+  function initBackgroundVideo() {
+    const video = $('#bg-video');
+    const source = $('#bg-video-source');
+    const videoUrl = CONFIG.media && CONFIG.media.bgVideo ? CONFIG.media.bgVideo.trim() : '';
 
-  // 10. RENDER LOCATIONS (MOON MEDALLIONS)
-  const locationsGrid = document.getElementById("locations-grid");
-  locationsGrid.innerHTML = "";
-  config.locations.forEach((loc) => {
-    const card = document.createElement("article");
-    card.className = "location-card glass-panel spotlight-card stagger-item";
-    card.innerHTML = `
-      <div class="location-medallion">
-        <img alt="${loc.name}" loading="lazy" />
-        <div class="portrait-fallback">
-          <span class="fallback-hanzi">${loc.hanzi}</span>
-        </div>
-      </div>
-      <div>
-        <p class="location-district">${loc.district}</p>
-        <h3 class="location-name">${loc.name}</h3>
-        <p class="location-desc">${loc.desc}</p>
-      </div>
-    `;
-    const imgEl = card.querySelector("img");
-    const boxEl = card.querySelector(".location-medallion");
-    bindImageWithFallback(imgEl, boxEl, loc.image, () => {
-      openLightbox(loc.image, `${loc.name} · ${loc.district}`);
+    if (!video || !source || !videoUrl) return;
+
+    source.src = videoUrl;
+    video.load();
+
+    const markReady = () => {
+      video.classList.add('is-ready');
+    };
+
+    video.addEventListener('canplay', markReady, { once: true });
+    video.addEventListener('loadeddata', markReady, { once: true });
+    video.addEventListener('error', () => {
+      video.classList.remove('is-ready');
     });
-    locationsGrid.appendChild(card);
-  });
 
-  // 11. RENDER NPC DIRECTORY & FILTER
-  const npcFilters = document.getElementById("npc-filters");
-  const npcGrid = document.getElementById("npc-grid");
-  const filterOptions = [
-    { id: "all", label: "Tất Cả" },
-    { id: "family-work", label: "Thân Cận & Công Việc" },
-    { id: "art-social", label: "Nghệ Thuật & Giao Tế" }
-  ];
-  let activeNpcFilter = "all";
-
-  function renderNpcFilters() {
-    npcFilters.innerHTML = "";
-    filterOptions.forEach((opt) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `tab-btn ${activeNpcFilter === opt.id ? "is-active" : ""}`;
-      btn.textContent = opt.label;
-      btn.addEventListener("click", () => {
-        activeNpcFilter = opt.id;
-        renderNpcFilters();
-        renderNpcs();
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Trình duyệt tạm chặn autoplay trước khi tương tác, sẽ phát lại khi vào Gate
       });
-      npcFilters.appendChild(btn);
+    }
+  }
+
+  function hydrateCharacterImages() {
+    const charImages = CONFIG.characterImages || {};
+    $$('[data-char-img]').forEach((img) => {
+      const key = img.dataset.charImg;
+      applyImageWithFallback(img, charImages[key] || '');
     });
   }
 
-  function renderNpcs() {
-    npcGrid.innerHTML = "";
-    const list =
-      activeNpcFilter === "all"
-        ? config.npcs
-        : config.npcs.filter((n) => n.group === activeNpcFilter);
+  // ========================================================================
+  // 2. CHẾ ĐỘ SÁNG / TỐI (LIGHT & DARK MODE)
+  // ========================================================================
+  function initThemeSwitcher() {
+    const root = document.documentElement;
+    const gateThemeBtn = $('#gate-theme-toggle');
+    const headerThemeBtn = $('#theme-toggle');
 
-    list.forEach((npc) => {
-      const card = document.createElement("article");
-      card.className = "npc-card glass-panel spotlight-card stagger-item";
-      card.innerHTML = `
-        <div class="npc-top">
-          <div class="npc-avatar-wrap">
-            <img alt="${npc.name}" loading="lazy" />
-            <div class="portrait-fallback">
-              <span class="fallback-hanzi">${npc.hanzi}</span>
+    function updateThemeButtons(theme) {
+      const isDark = theme === 'dark';
+      if (gateThemeBtn) {
+        const label = $('.theme-label', gateThemeBtn);
+        if (label) label.textContent = isDark ? 'Chế độ Sáng' : 'Chế độ Tối';
+      }
+      if (headerThemeBtn) {
+        headerThemeBtn.setAttribute(
+          'title',
+          isDark ? 'Chuyển sang chế độ Sáng' : 'Chuyển sang chế độ Tối'
+        );
+      }
+    }
+
+    function setTheme(theme, withTransition = true) {
+      if (withTransition) {
+        root.classList.add('theme-transitioning');
+        setTimeout(() => root.classList.remove('theme-transitioning'), 620);
+      }
+      root.setAttribute('data-theme', theme);
+      try {
+        localStorage.setItem('tkh_theme', theme);
+      } catch (err) {
+        // Bỏ qua nếu trình duyệt khóa storage
+      }
+      updateThemeButtons(theme);
+      window.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
+    }
+
+    let savedTheme = 'dark';
+    try {
+      const stored = localStorage.getItem('tkh_theme');
+      if (stored === 'light' || stored === 'dark') savedTheme = stored;
+    } catch (err) {
+      savedTheme = 'dark';
+    }
+
+    setTheme(savedTheme, false);
+
+    const toggleTheme = () => {
+      const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      setTheme(next, true);
+      showToast(next === 'light' ? 'Đã chuyển sang chế độ Sáng.' : 'Đã chuyển sang chế độ Tối.');
+    };
+
+    if (gateThemeBtn) gateThemeBtn.addEventListener('click', toggleTheme);
+    if (headerThemeBtn) headerThemeBtn.addEventListener('click', toggleTheme);
+  }
+
+  // ========================================================================
+  // 3. QUAN SÁT CUỘN TRANG (SCROLL REVEAL + THANH TIẾN TRÌNH + ACTIVE NAV)
+  // ========================================================================
+  let revealObserver = null;
+
+  function observeRevealItems(items) {
+    if (!items || !items.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const delay = Number(entry.target.dataset.delay || 0);
+              if (delay > 0) {
+                entry.target.style.transitionDelay = `${delay}ms`;
+              }
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+    }
+
+    items.forEach((el) => revealObserver.observe(el));
+  }
+
+  function initScrollIndicators() {
+    const progressEl = $('#scroll-progress');
+    const sections = $$('main section[id]');
+    const navLinks = $$('.main-nav .nav-link');
+
+    function onScroll() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+
+      if (progressEl) {
+        progressEl.style.width = `${percent.toFixed(2)}%`;
+      }
+
+      let currentId = '';
+      const offsetTop = scrollTop + 160;
+      sections.forEach((sec) => {
+        if (sec.offsetTop <= offsetTop) {
+          currentId = sec.id;
+        }
+      });
+
+      navLinks.forEach((link) => {
+        const href = link.getAttribute('href') || '';
+        link.classList.toggle('is-active', href === `#${currentId}`);
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  function initMobileMenu() {
+    const btn = $('#mobile-menu-btn');
+    const nav = $('#main-nav');
+    if (!btn || !nav) return;
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      nav.classList.toggle('is-open');
+    });
+
+    $$('.nav-link', nav).forEach((link) => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('is-open');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('is-open') && !nav.contains(e.target) && e.target !== btn) {
+        nav.classList.remove('is-open');
+      }
+    });
+  }
+
+  // ========================================================================
+  // 4. BỘ LỌC TỦ ĐỒ & SƯỜN XÁM
+  // ========================================================================
+  function initWardrobeFilter() {
+    const filterButtons = $$('[data-wardrobe-filter]');
+    const cards = $$('.wardrobe-card');
+    if (!filterButtons.length || !cards.length) return;
+
+    let filterTimer = null;
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const category = btn.dataset.wardrobeFilter;
+
+        filterButtons.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+
+        if (filterTimer) clearTimeout(filterTimer);
+
+        cards.forEach((card) => {
+          const match = category === 'all' || card.dataset.category === category;
+          if (!match) {
+            card.classList.add('is-filtered-out');
+          } else {
+            card.classList.remove('is-hidden-slot');
+            requestAnimationFrame(() => {
+              card.classList.remove('is-filtered-out');
+            });
+          }
+        });
+
+        filterTimer = setTimeout(() => {
+          cards.forEach((card) => {
+            const match = category === 'all' || card.dataset.category === category;
+            if (!match) {
+              card.classList.add('is-hidden-slot');
+            }
+          });
+        }, 320);
+      });
+    });
+  }
+
+  // ========================================================================
+  // 5. KHÔNG GIAN BẮC KINH (TAB CHUYỂN ĐỊA ĐIỂM)
+  // ========================================================================
+  function initLocations() {
+    const tabs = $$('.loc-tab');
+    const stage = $('#location-stage');
+    const locations = CONFIG.locations || {};
+    if (!tabs.length || !stage) return;
+
+    function renderLocation(key) {
+      const loc = locations[key];
+      if (!loc) return;
+
+      tabs.forEach((tab) => {
+        tab.classList.toggle('is-active', tab.dataset.loc === key);
+      });
+
+      const highlightsHtml = (loc.highlights || [])
+        .map((item) => `<span>${escapeHtml(item)}</span>`)
+        .join('');
+
+      stage.innerHTML = `
+        <div class="loc-stage-card location-panel-anim">
+          <div class="loc-media" data-loc-lightbox="true">
+            <img src="" alt="${escapeHtml(loc.name)}" />
+            <div class="img-monogram-fallback" aria-hidden="true">
+              <span>${escapeHtml(loc.hanzi)}</span>
+              <small>${escapeHtml(loc.name)}</small>
             </div>
           </div>
-          <div>
-            <h3 class="npc-name">${npc.name}</h3>
-            <p class="npc-role">${npc.role} · ${npc.age}</p>
+          <div class="loc-details">
+            <span class="loc-district">${escapeHtml(loc.district)}</span>
+            <h4>${escapeHtml(loc.name)}</h4>
+            <p>${escapeHtml(loc.description)}</p>
+            <div class="loc-highlights">${highlightsHtml}</div>
           </div>
-        </div>
-        <p class="npc-summary">${npc.summary}</p>
-        <div class="npc-footer">
-          <span>${npc.groupLabel}</span>
-          <span>Xem chi tiết →</span>
         </div>
       `;
 
-      const imgEl = card.querySelector("img");
-      const wrapEl = card.querySelector(".npc-avatar-wrap");
-      bindImageWithFallback(imgEl, wrapEl, npc.avatar);
+      const locImg = $('img', stage);
+      applyImageWithFallback(locImg, loc.image || '');
 
-      card.addEventListener("click", () => openNpcModal(npc));
-      npcGrid.appendChild(card);
+      const mediaBox = $('.loc-media', stage);
+      if (mediaBox) {
+        mediaBox.addEventListener('click', () => {
+          openLightboxFromImage(locImg, `${loc.name} · ${loc.district}`);
+        });
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => renderLocation(tab.dataset.loc));
     });
 
-    if (window.WINTER_EFFECTS) {
-      window.WINTER_EFFECTS.refreshReveals();
-    }
+    const firstKey = tabs[0].dataset.loc;
+    renderLocation(firstKey);
   }
 
-  renderNpcFilters();
-  renderNpcs();
+  // ========================================================================
+  // 6. DANH SÁCH NHÂN VẬT LIÊN QUAN (NPC)
+  // ========================================================================
+  function renderNPCs() {
+    const grid = $('#npc-grid');
+    const npcs = Array.isArray(CONFIG.npcs) ? CONFIG.npcs : [];
+    if (!grid) return;
 
-  // 12. RENDER GALLERY
-  const galleryGrid = document.getElementById("gallery-grid");
-  galleryGrid.innerHTML = "";
-  config.gallery.forEach((item) => {
-    const card = document.createElement("figure");
-    card.className = "gallery-card glass-panel spotlight-card stagger-item";
-    card.innerHTML = `
-      <img alt="${item.title}" loading="lazy" />
-      <div class="portrait-fallback">
-        <span class="fallback-hanzi">${item.hanzi}</span>
-        <span class="fallback-note">${item.title}</span>
-      </div>
-      <figcaption class="gallery-caption">
-        <strong>${item.title}</strong>
-        <span>${item.caption}</span>
-      </figcaption>
-    `;
-    const imgEl = card.querySelector("img");
-    bindImageWithFallback(imgEl, card, item.image, () => {
-      openLightbox(item.image, `${item.title} — ${item.caption}`);
+    grid.innerHTML = npcs
+      .map((npc, idx) => {
+        const delay = (idx % 3) * 90;
+        return `
+          <article class="npc-card glass-block reveal-item" data-delay="${delay}">
+            <div class="npc-head">
+              <div class="npc-avatar" data-npc-id="${escapeHtml(npc.id)}">
+                <img src="" alt="${escapeHtml(npc.name)}" />
+                <div class="img-monogram-fallback" aria-hidden="true">
+                  <span>${escapeHtml(npc.monogram || '人')}</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="npc-name">${escapeHtml(npc.name)}</h4>
+                <span class="npc-hanzi">${escapeHtml(npc.hanzi)}</span>
+                <span class="npc-role">${escapeHtml(npc.role)}</span>
+              </div>
+            </div>
+            <p class="npc-desc">${escapeHtml(npc.description)}</p>
+          </article>
+        `;
+      })
+      .join('');
+
+    npcs.forEach((npc) => {
+      const avatarBox = $(`.npc-avatar[data-npc-id="${npc.id}"]`, grid);
+      if (!avatarBox) return;
+      const img = $('img', avatarBox);
+      applyImageWithFallback(img, npc.image || '');
+      avatarBox.addEventListener('click', () => {
+        openLightboxFromImage(img, `${npc.name} — ${npc.role}`);
+      });
     });
-    galleryGrid.appendChild(card);
-  });
 
+    observeRevealItems($$('.reveal-item', grid));
+  }
+
+  // ========================================================================
+  // 7. LỜI THOẠI TIÊU BIỂU
+  // ========================================================================
+  function initQuotes() {
+    const tabs = $$('.quote-tab');
+    const quoteDisplay = $('#quote-display');
+    const quoteText = $('#quote-text');
+    const quoteContext = $('#quote-context');
+    const quotes = Array.isArray(CONFIG.quotes) ? CONFIG.quotes : [];
+
+    if (!tabs.length || !quoteDisplay || !quoteText || !quoteContext || !quotes.length) return;
+
+    function showQuote(index) {
+      const q = quotes[index];
+      if (!q) return;
+
+      tabs.forEach((tab) => {
+        tab.classList.toggle('is-active', Number(tab.dataset.quoteIdx) === index);
+      });
+
+      quoteDisplay.classList.remove('quote-fade-anim');
+      void quoteDisplay.offsetWidth;
+      quoteText.textContent = `“${q.text}”`;
+      quoteContext.textContent = q.context;
+      quoteDisplay.classList.add('quote-fade-anim');
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        showQuote(Number(tab.dataset.quoteIdx || 0));
+      });
+    });
+
+    showQuote(0);
+  }
+
+  // ========================================================================
+  // 8. LIGHTBOX PHÓNG TO ẢNH
+  // ========================================================================
+  function openLightboxFromImage(imgEl, captionText) {
+    const modal = $('#lightbox-modal');
+    const modalImg = $('#lightbox-img');
+    const modalCaption = $('#lightbox-caption');
+    if (!modal || !modalImg) return;
+
+    const src = imgEl ? imgEl.getAttribute('src') : '';
+    if (!src || imgEl.classList.contains('is-empty')) {
+      showToast('Chưa chèn đường dẫn ảnh cho mục này trong js/config.js.');
+      return;
+    }
+
+    modalImg.src = src;
+    modalImg.alt = captionText || imgEl.alt || '';
+    if (modalCaption) modalCaption.textContent = captionText || imgEl.alt || '';
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+
+  function initLightbox() {
+    const modal = $('#lightbox-modal');
+    const closeBtn = $('#lightbox-close');
+    if (!modal) return;
+
+    $$('[data-lightbox-trigger]').forEach((box) => {
+      box.addEventListener('click', () => {
+        const img = $('img', box);
+        const caption = img ? img.alt : '';
+        openLightboxFromImage(img, caption);
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+        closeModal();
+      }
+    });
+  }
+
+  // ========================================================================
+  // 9. TRÌNH PHÁT NHẠC RADIO
+  // ========================================================================
+  function createRadioController() {
+    const dock = $('#radio-dock');
+    const miniBtn = $('#radio-mini-btn');
+    const collapseBtn = $('#radio-collapse-btn');
+    const audio = $('#radio-audio');
+    const titleEl = $('#radio-track-title');
+    const artistEl = $('#radio-track-artist');
+    const curTimeEl = $('#radio-current-time');
+    const durationEl = $('#radio-duration');
+    const seekEl = $('#radio-seek');
+    const volEl = $('#radio-volume');
+    const playBtn = $('#radio-play-btn');
+    const prevBtn = $('#radio-prev-btn');
+    const nextBtn = $('#radio-next-btn');
+    const playlistEl = $('#radio-playlist');
+
+    const tracks = Array.isArray(CONFIG.radioTracks) ? CONFIG.radioTracks : [];
+    let currentIndex = 0;
+    let isSeeking = false;
+
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function renderPlaylist() {
+      if (!playlistEl) return;
+      if (!tracks.length) {
+        playlistEl.innerHTML = '<li class="playlist-item">Chưa có bài nhạc nào.</li>';
+        return;
+      }
+
+      playlistEl.innerHTML = tracks
+        .map((track, idx) => {
+          const activeClass = idx === currentIndex ? ' is-active' : '';
+          return `
+            <li>
+              <button type="button" class="playlist-item${activeClass}" data-track-idx="${idx}">
+                <span>${idx + 1}. ${escapeHtml(track.title)}</span>
+                <small>${track.src ? '♪' : 'Trống'}</small>
+              </button>
+            </li>
+          `;
+        })
+        .join('');
+
+      $$('.playlist-item[data-track-idx]', playlistEl).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.trackIdx || 0);
+          loadTrack(idx, true);
+        });
+      });
+    }
+
+    function updatePlayingState(playing) {
+      if (!dock || !playBtn) return;
+      dock.classList.toggle('is-playing', playing);
+      playBtn.textContent = playing ? '❚❚' : '▶';
+    }
+
+    function loadTrack(index, autoPlay = false) {
+      if (!tracks.length || !audio) return;
+
+      currentIndex = (index + tracks.length) % tracks.length;
+      const track = tracks[currentIndex];
+
+      if (titleEl) titleEl.textContent = track.title || 'Không rõ tên bài';
+      if (artistEl) {
+        artistEl.textContent = track.src
+          ? (track.artist || 'Bắc Kinh FM')
+          : 'Chưa chèn đường dẫn nhạc trong js/config.js';
+      }
+
+      renderPlaylist();
+
+      if (seekEl) seekEl.value = 0;
+      if (curTimeEl) curTimeEl.textContent = '0:00';
+      if (durationEl) durationEl.textContent = '0:00';
+
+      if (!track.src || !track.src.trim()) {
+        audio.removeAttribute('src');
+        audio.load();
+        updatePlayingState(false);
+        if (autoPlay) {
+          showToast('Bạn hãy chèn link .mp3 vào radioTracks trong js/config.js.');
+        }
+        return;
+      }
+
+      audio.src = track.src.trim();
+      audio.load();
+
+      if (autoPlay) {
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise
+            .then(() => updatePlayingState(true))
+            .catch(() => {
+              updatePlayingState(false);
+              showToast('Không thể phát bài nhạc này, kiểm tra lại đường dẫn.');
+            });
+        } else {
+          updatePlayingState(true);
+        }
+      } else {
+        updatePlayingState(false);
+      }
+    }
+
+    function togglePlay() {
+      if (!audio || !tracks.length) return;
+      const currentTrack = tracks[currentIndex];
+      if (!currentTrack || !currentTrack.src || !currentTrack.src.trim()) {
+        showToast('Chưa có đường dẫn nhạc trong js/config.js.');
+        return;
+      }
+
+      if (audio.paused) {
+        audio
+          .play()
+          .then(() => updatePlayingState(true))
+          .catch(() => showToast('Không thể phát nhạc lúc này.'));
+      } else {
+        audio.pause();
+        updatePlayingState(false);
+      }
+    }
+
+    if (miniBtn && dock) {
+      miniBtn.addEventListener('click', () => {
+        dock.classList.remove('is-collapsed');
+      });
+    }
+
+    if (collapseBtn && dock) {
+      collapseBtn.addEventListener('click', () => {
+        dock.classList.add('is-collapsed');
+      });
+    }
+
+    if (playBtn) playBtn.addEventListener('click', togglePlay);
+    if (prevBtn) prevBtn.addEventListener('click', () => loadTrack(currentIndex - 1, true));
+    if (nextBtn) nextBtn.addEventListener('click', () => loadTrack(currentIndex + 1, true));
+
+    if (volEl && audio) {
+      audio.volume = Number(volEl.value || 0.65);
+      volEl.addEventListener('input', () => {
+        audio.volume = Number(volEl.value);
+      });
+    }
+
+    if (seekEl && audio) {
+      seekEl.addEventListener('mousedown', () => {
+        isSeeking = true;
+      });
+      seekEl.addEventListener('touchstart', () => {
+        isSeeking = true;
+      }, { passive: true });
+
+      seekEl.addEventListener('input', () => {
+        if (audio.duration) {
+          const preview = (Number(seekEl.value) / 100) * audio.duration;
+          if (curTimeEl) curTimeEl.textContent = formatTime(preview);
+        }
+      });
+
+      const commitSeek = () => {
+        if (audio.duration) {
+          audio.currentTime = (Number(seekEl.value) / 100) * audio.duration;
+        }
+        isSeeking = false;
+      };
+
+      seekEl.addEventListener('change', commitSeek);
+      seekEl.addEventListener('mouseup', commitSeek);
+      seekEl.addEventListener('touchend', commitSeek);
+    }
+
+    if (audio) {
+      audio.addEventListener('loadedmetadata', () => {
+        if (durationEl) durationEl.textContent = formatTime(audio.duration);
+      });
+
+      audio.addEventListener('timeupdate', () => {
+        if (!isSeeking && audio.duration && seekEl) {
+          seekEl.value = (audio.currentTime / audio.duration) * 100;
+          if (curTimeEl) curTimeEl.textContent = formatTime(audio.currentTime);
+        }
+      });
+
+      audio.addEventListener('ended', () => {
+        loadTrack(currentIndex + 1, true);
+      });
+    }
+
+    loadTrack(0, false);
+
+    return {
+      playFirstValid() {
+        const validIdx = tracks.findIndex((t) => t && t.src && t.src.trim());
+        if (validIdx !== -1) {
+          loadTrack(validIdx, true);
+          if (dock) dock.classList.remove('is-collapsed');
+        }
+      }
+    };
+  }
+
+  // ========================================================================
+  // 10. MỞ CỔNG GATE
+  // ========================================================================
+  function initGate(radioController) {
+    const gate = $('#gate-overlay');
+    const enterBtn = $('#enter-site-btn');
+    const silentBtn = $('#enter-silent-btn');
+    const video = $('#bg-video');
+
+    if (!gate) {
+      document.body.classList.remove('is-locked');
+      return;
+    }
+
+    function openGate(withMusic) {
+      gate.classList.add('is-leaving');
+      document.body.classList.remove('is-locked');
+
+      // Đảm bảo video nền phát nếu bị chặn lúc ban đầu
+      if (video && video.paused && CONFIG.media && CONFIG.media.bgVideo) {
+        video.play().catch(() => {});
+      }
+
+      if (withMusic && radioController) {
+        radioController.playFirstValid();
+      }
+
+      setTimeout(() => {
+        gate.style.display = 'none';
+      }, 920);
+    }
+
+    if (enterBtn) enterBtn.addEventListener('click', () => openGate(true));
+    if (silentBtn) silentBtn.addEventListener('click', () => openGate(false));
+  }
+
+  // ========================================================================
+  // 11. HIỆU ỨNG CON TRỎ & CANVAS TUYẾT RƠI BẮC KINH
+  // ========================================================================
+  function initCursorGlow() {
+    const glow = $('#cursor-glow');
+    if (!glow || window.matchMedia('(hover: none)').matches) return;
+
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+    let currentX = targetX;
+    let currentY = targetY;
+    let active = false;
+
+    document.addEventListener('mousemove', (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!active) {
+        active = true;
+        glow.style.opacity = '1';
+      }
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      active = false;
+      glow.style.opacity = '0';
+    });
+
+    function animateCursor() {
+      currentX += (targetX - currentX) * 0.12;
+      currentY += (targetY - currentY) * 0.12;
+      glow.style.left = `${currentX}px`;
+      glow.style.top = `${currentY}px`;
+      requestAnimationFrame(animateCursor);
+    }
+
+    requestAnimationFrame(animateCursor);
+  }
+
+  function initSnowCanvas() {
+    const canvas = $('#snow-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let particleRgb = '224, 244, 255';
+    let glowRgb = '138, 210, 248';
+    let mouseDrift = 0;
+
+    function readThemeColors() {
+      const styles = getComputedStyle(document.documentElement);
+      particleRgb = styles.getPropertyValue('--particle-color').trim() || '224, 244, 255';
+      glowRgb = styles.getPropertyValue('--particle-glow').trim() || '138, 210, 248';
+    }
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    readThemeColors();
+    resize();
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('themechange', () => {
+      setTimeout(readThemeColors, 50);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      const norm = (e.clientX / (width || 1)) - 0.5;
+      mouseDrift = norm * 0.55;
+    }, { passive: true });
+
+    const count = Math.min(75, Math.max(35, Math.floor(window.innerWidth / 22)));
+    const particles = Array.from({ length: count }, (_, idx) => {
+      const isGlowOrb = idx % 6 === 0;
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: isGlowOrb ? 2.4 + Math.random() * 2.4 : 0.9 + Math.random() * 1.9,
+        vy: isGlowOrb ? 0.18 + Math.random() * 0.3 : 0.35 + Math.random() * 0.65,
+        vx: (Math.random() - 0.5) * 0.28,
+        phase: Math.random() * Math.PI * 2,
+        alpha: isGlowOrb ? 0.32 + Math.random() * 0.25 : 0.25 + Math.random() * 0.45,
+        isOrb: isGlowOrb
+      };
+    });
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.phase += 0.014;
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(p.phase) * 0.28 + mouseDrift;
+
+        if (p.y > height + 10) {
+          p.y = -10;
+          p.x = Math.random() * width;
+        }
+        if (p.x > width + 10) p.x = -10;
+        if (p.x < -10) p.x = width + 10;
+
+        if (p.isOrb) {
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.5);
+          grad.addColorStop(0, `rgba(${particleRgb}, ${p.alpha})`);
+          grad.addColorStop(0.5, `rgba(${glowRgb}, ${p.alpha * 0.45})`);
+          grad.addColorStop(1, `rgba(${glowRgb}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = `rgba(${particleRgb}, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  // ========================================================================
+  // KHỞI CHẠY TOÀN BỘ ỨNG DỤNG
+  // ========================================================================
+  document.addEventListener('DOMContentLoaded', () => {
+    initThemeSwitcher();
+    hydrateLinks();
+    initBackgroundVideo();
+    hydrateCharacterImages();
+    initWardrobeFilter();
+    initLocations();
+    renderNPCs();
+    initQuotes();
+    initLightbox();
+    initScrollIndicators();
+    initMobileMenu();
+
+    // Quan sát tất cả block reveal tĩnh ban đầu
+    observeRevealItems($$('.reveal-item'));
+
+    const radioController = createRadioController();
+    initGate(radioController);
+
+    initCursorGlow();
+    initSnowCanvas();
+  });
 })();
