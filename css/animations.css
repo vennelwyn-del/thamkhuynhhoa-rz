@@ -1,5 +1,6 @@
 /* ==========================================================================
    THẨM KHUYNH HÒA — HIỆU ỨNG CHUYỂN ĐỘNG, TUYẾT RƠI ĐA TẦNG & SÓNG ÂM VOICE
+   (Đã tối ưu GPU & cảm ứng cho cả Android lẫn iOS)
    ========================================================================== */
 
 /* Chuyển mượt khi đổi chế độ Light / Dark */
@@ -133,17 +134,26 @@ html.theme-transitioning *::after {
   }
 }
 
+@keyframes gateCardAppearMobile {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 /* Chuyển cảnh nội dung Tab (Địa điểm & Lời thoại) */
 @keyframes tabFadeSlide {
   0% {
     opacity: 0;
     transform: translate3d(0, 12px, 0);
-    filter: blur(4px);
   }
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-    filter: blur(0);
   }
 }
 
@@ -213,6 +223,7 @@ html.theme-transitioning *::after {
   right: -40px;
   bottom: 0;
   pointer-events: none;
+  will-change: transform;
   background-image:
     radial-gradient(1.4px 1.4px at 28px 42px, rgba(255, 255, 255, 0.55), transparent),
     radial-gradient(1.1px 1.1px at 96px 118px, rgba(215, 240, 255, 0.45), transparent),
@@ -233,6 +244,7 @@ html.theme-transitioning *::after {
   right: -50px;
   bottom: 0;
   pointer-events: none;
+  will-change: transform;
   background-image:
     radial-gradient(2.4px 2.4px at 44px 72px, rgba(255, 255, 255, 0.42), transparent),
     radial-gradient(2px 2px at 152px 180px, rgba(196, 232, 255, 0.36), transparent),
@@ -241,6 +253,13 @@ html.theme-transitioning *::after {
     radial-gradient(2.3px 2.3px at 298px 250px, rgba(255, 255, 255, 0.35), transparent);
   background-size: 340px 340px;
   animation: snowLayerFallNear 10.5s linear infinite;
+}
+
+.moon-ring-outer,
+.moon-ring-inner,
+.radio-dock .vinyl-disc {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .moon-ring-outer {
@@ -351,7 +370,7 @@ body:not(.is-locked) .site-footer {
     background-color 0.45s var(--ease-silk),
     border-color 0.45s var(--ease-silk),
     box-shadow 0.45s var(--ease-silk);
-  will-change: opacity, transform, filter;
+  will-change: opacity, transform;
 }
 
 .reveal-item.is-visible,
@@ -384,28 +403,11 @@ body:not(.is-locked) .site-footer {
   pointer-events: none;
 }
 
-.frosted-cta-pill:hover::after {
-  animation: silkSweep 0.85s var(--ease-silk);
-}
-
-.frosted-cta-pill .btn-arrow {
-  display: inline-block;
-  transition: transform 0.35s var(--ease-silk);
-}
-
-.frosted-cta-pill:hover .btn-arrow {
-  transform: translate3d(3px, -1px, 0);
-}
-
+.frosted-cta-pill .btn-arrow,
 .frosted-link-pill .pill-glyph,
 .frosted-cta-pill .pill-glyph {
   display: inline-block;
   transition: transform 0.35s var(--ease-silk), opacity 0.35s ease;
-}
-
-.frosted-link-pill:hover .pill-glyph,
-.frosted-cta-pill:hover .pill-glyph {
-  transform: scale(1.12);
 }
 
 /* Góc kiến trúc Trung Hoa */
@@ -417,19 +419,12 @@ body:not(.is-locked) .site-footer {
     opacity 0.45s var(--ease-silk);
 }
 
-.glass-block:hover > .chinese-corner {
-  width: 24px;
-  height: 24px;
-  opacity: 0.95;
-}
-
 /* Lọc trang phục */
 .wardrobe-card,
 .glass-block.wardrobe-card {
   transition:
     opacity 0.45s var(--ease-silk),
     transform 0.48s var(--ease-silk),
-    filter 0.7s var(--ease-silk),
     background-color 0.45s var(--ease-silk),
     border-color 0.45s var(--ease-silk),
     box-shadow 0.45s var(--ease-silk);
@@ -446,19 +441,41 @@ body:not(.is-locked) .site-footer {
 .hero-portrait-box img,
 .npc-avatar img,
 .loc-media img {
-  transition: transform 0.75s var(--ease-silk), filter 0.6s var(--ease-silk);
+  transition: transform 0.75s var(--ease-silk);
 }
 
-.wardrobe-card:hover .wardrobe-media img,
-.hero-portrait-box:hover img,
-.npc-card:hover .npc-avatar img {
-  transform: scale(1.045);
+/* Chỉ kích hoạt hiệu ứng hover trên thiết bị dùng chuột để không bị dính khi chạm */
+@media (hover: hover) and (pointer: fine) {
+  .frosted-cta-pill:hover::after {
+    animation: silkSweep 0.85s var(--ease-silk);
+  }
+
+  .frosted-cta-pill:hover .btn-arrow {
+    transform: translate3d(3px, -1px, 0);
+  }
+
+  .frosted-link-pill:hover .pill-glyph,
+  .frosted-cta-pill:hover .pill-glyph {
+    transform: scale(1.12);
+  }
+
+  .glass-block:hover > .chinese-corner {
+    width: 24px;
+    height: 24px;
+    opacity: 0.95;
+  }
+
+  .wardrobe-card:hover .wardrobe-media img,
+  .hero-portrait-box:hover img,
+  .npc-card:hover .npc-avatar img {
+    transform: scale(1.045);
+  }
 }
 
 /* Chuyển Tab Địa điểm & Lời thoại */
 .location-panel-anim,
 .quote-fade-anim {
-  animation: tabFadeSlide 0.55s var(--ease-silk) both;
+  animation: tabFadeSlide 0.52s var(--ease-silk) both;
 }
 
 /* ==========================================================================
@@ -569,6 +586,58 @@ body:not(.is-locked) .site-footer {
 
 .glass-modal.is-open .lightbox-content {
   animation: modalPopIn 0.42s var(--ease-silk) both;
+}
+
+/* ==========================================================================
+   TỐI ƯU HIỆU NĂNG CHO ANDROID & iOS SAFARI / WEBKIT
+   ========================================================================== */
+
+@media (max-width: 960px), (hover: none), (pointer: coarse) {
+  /* Bỏ filter: blur trên phần tử đã dùng backdrop-filter để tránh chớp khung kính trên iOS */
+  .gate-card {
+    animation-name: gateCardAppearMobile;
+    animation-duration: 0.75s;
+  }
+
+  .gate-overlay.is-leaving .gate-card {
+    filter: none;
+    transform: translate3d(0, -12px, 0) scale(0.98);
+  }
+
+  .reveal-item,
+  .glass-block.reveal-item {
+    filter: none;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 0.65s var(--ease-silk),
+      transform 0.65s var(--ease-silk),
+      background-color 0.35s var(--ease-silk),
+      border-color 0.35s var(--ease-silk);
+  }
+
+  .reveal-item.is-visible,
+  .glass-block.reveal-item.is-visible {
+    filter: none;
+  }
+
+  .water-caustics-layer {
+    animation: none;
+    opacity: 0.62;
+  }
+
+  .fallback-atmosphere {
+    animation: none;
+  }
+
+  html.theme-transitioning,
+  html.theme-transitioning *,
+  html.theme-transitioning *::before,
+  html.theme-transitioning *::after {
+    transition:
+      background-color 0.35s ease,
+      color 0.3s ease,
+      border-color 0.3s ease !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

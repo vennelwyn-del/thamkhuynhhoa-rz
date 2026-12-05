@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
   // 1. ĐƯỜNG DẪN WEBSITE CHÍNH & CHATBOT
   links: {
     // Link dẫn về website chính Báo Ứng (góc trên bên trái & chân trang)
-    baoUng: '',
+    baoUng: 'https://vennelwyn-del.github.io/Baoungdoinhau/',
 
     // Link dẫn đến chatbot trên Google AI Studio (nằm trên ảnh chân dung & mục Hướng dẫn)
     aiStudio: ''
@@ -15,10 +15,10 @@ window.SITE_CONFIG = {
 
   // 2. VIDEO NỀN (Dùng chung cho cả Gate và giao diện chính)
   media: {
-    // Ví dụ: 'assets/Chars/ThamKhuynhHoa/video-nen.mp4' hoặc link .mp4 trực tiếp
-    bgVideo: '',
+    // Ví dụ: 'assets/Chars/ThamKhuynhHoa/bg.mp4' hoặc link .mp4 trực tiếp (nên dùng H.264/AAC để chạy mượt trên cả iOS lẫn Android)
+    bgVideo: 'assets/Chars/ThamKhuynhHoa/bg.mp4',
 
-    // Âm lượng tiếng video nền ở Gate (từ 0.0 đến 1.0)
+    // Âm lượng tiếng video nền ở Gate (từ 0.0 đến 1.0 - áp dụng trên thiết bị cho phép chỉnh volume bằng JS)
     bgVideoVolume: 0.75,
 
     // true: Chỉ phát tiếng video ở Gate, vào trang chính sẽ dịu dần rồi tắt để nhường Radio & Voice
@@ -29,19 +29,19 @@ window.SITE_CONFIG = {
   // 3. ẢNH NHÂN VẬT THẨM KHUYNH HÒA & TRANG PHỤC
   characterImages: {
     // Ảnh tròn tại cổng Gate mở màn
-    gateAvatar: '',
+    gateAvatar: 'assets/Chars/ThamKhuynhHoa/chinh.png',
 
     // Ảnh chân dung chính tại phần Hero (có nút Google AI Studio phía dưới)
-    heroPortrait: '',
+    heroPortrait: 'assets/Chars/ThamKhuynhHoa/chinh.png',
 
     // Ảnh tròn nhỏ trang trí góc phần Hero
-    vignetteThumb: '',
+    vignetteThumb: 'assets/Chars/ThamKhuynhHoa/chinh.png',
 
     // Ảnh cho mục Trang phục (Sườn xám, Công sở, Đời thường)
-    lookSuonXamLam: '',
-    lookSuonXamDen: '',
-    lookCongSo: '',
-    lookDoiThuong: ''
+    lookSuonXamLam: 'assets/Chars/ThamKhuynhHoa/03.png',
+    lookSuonXamDen: 'assets/Chars/ThamKhuynhHoa/04.png',
+    lookCongSo: 'assets/Chars/ThamKhuynhHoa/01.jpg',
+    lookDoiThuong: 'assets/Chars/ThamKhuynhHoa/02.png'
   },
 
   // 4. DANH SÁCH NHẠC RADIO (Điều khiển ở góc trên bên phải)
@@ -88,7 +88,7 @@ window.SITE_CONFIG = {
       hanzi: '声 · 03',
       context: 'Trò chuyện',
       title: 'Khác với năm xưa',
-      transcript: 'Hồi trước gặp chị câu dài nhất em nói được là Em chào chị Hòa", lúc nào cũng đứng cách xa cả mét. Kết hôn xong lại đổi sang cái kiểu ăn nói dỗ người thế này, nghe chưa quen tai đâu.',
+      transcript: 'Hồi trước gặp chị câu dài nhất em nói được là "Em chào chị Hòa", lúc nào cũng đứng cách xa cả mét. Kết hôn xong lại đổi sang cái kiểu ăn nói dỗ người thế này, nghe chưa quen tai đâu.',
       src: 'assets/Chars/ThamKhuynhHoa/voice03.mp3'
     },
     {
@@ -115,7 +115,7 @@ window.SITE_CONFIG = {
       hanzi: '国贸',
       name: 'Căn hộ Quốc Mậu CBD',
       district: 'Triều Dương · Bắc Kinh',
-      image: '',
+      image: 'assets/Chars/ThamKhuynhHoa/06.jpg',
       description:
         'Căn hộ tầng cao ấm áp giữa trung tâm thương mại Quốc Mậu, nơi hai người dọn về ở chung sau khi đăng ký kết hôn. Không gian lắp hệ thống sưởi sàn giữ hơi ấm suốt mùa đông, có phòng khách nhìn xuống ánh đèn phố thị và tủ rượu đặt mật khẩu theo ngày sinh của người bạn đời.',
       highlights: ['Hệ thống sưởi sàn', 'Bữa cơm nhà dì Tần', 'Tầm nhìn trung tâm']
@@ -124,7 +124,7 @@ window.SITE_CONFIG = {
       hanzi: '静园',
       name: 'Tứ Hợp Viện Tĩnh Viên',
       district: 'Hậu Hải · Bắc Kinh',
-      image: '',
+      image: 'assets/Chars/ThamKhuynhHoa/05.jpg',
       description:
         'Ngôi nhà sân vườn cổ yên tĩnh thuộc sở hữu riêng của Thẩm Khuynh Hòa nằm cạnh khu vực Hậu Hải. Sau hàng ngói xám phủ tuyết là khoảng sân tách biệt khỏi sự ồn ào đô thị và căn phòng làm việc riêng lưu giữ những kỷ vật cũ từ thời niên thiếu.',
       highlights: ['Kiến trúc tứ hợp viện', 'Phòng làm việc riêng', 'Tĩnh lặng ven hồ']
@@ -133,7 +133,7 @@ window.SITE_CONFIG = {
       hanzi: '京华',
       name: 'Quỹ Nghệ Thuật Kinh Hoa',
       district: 'Trung tâm Nghệ thuật · Bắc Kinh',
-      image: '',
+      image: 'assets/Chars/ThamKhuynhHoa/07.jpg',
       description:
         'Nơi Thẩm Khuynh Hòa đảm nhiệm vai trò Giám đốc Điều hành song song với vị trí tại Hội đồng Đầu tư Thẩm Thị Capital. Không gian thường xuyên diễn ra các cuộc họp đầu tư, buổi giám định tranh cổ và những cuộc gặp gỡ trong giới mỹ thuật.',
       highlights: ['Triển lãm tranh cổ', 'Thẩm định nghệ thuật', 'Nhịp làm việc chuẩn mực']
@@ -142,7 +142,7 @@ window.SITE_CONFIG = {
       hanzi: '瑰丽',
       name: 'Khách sạn Rosewood Bắc Kinh',
       district: 'Khu Triều Dương · Bắc Kinh',
-      image: '',
+      image: 'assets/Chars/ThamKhuynhHoa/08.jpg',
       description:
         'Địa điểm quen thuộc cho những buổi tiệc tối đầu tư, các cuộc gặp gỡ xã giao và những khoảng dừng chân kín đáo trước khi cuộc hôn nhân hợp đồng ba năm chính thức bắt đầu.',
       highlights: ['Tiệc tối đầu tư', 'Phòng khách riêng tư', 'Giao thiệp thương mại']

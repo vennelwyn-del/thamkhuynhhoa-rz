@@ -1,16 +1,20 @@
 /* ==========================================================================
    THẨM KHUYNH HÒA — GIAO DIỆN CHÍNH, KÍNH MỜ & THẨM MỸ BẮC KINH
+   (Đã tối ưu hiển thị & cảm ứng cho cả Android lẫn iOS)
    ========================================================================== */
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -28,6 +32,7 @@ body {
 body.is-locked {
   overflow: hidden;
   height: 100vh;
+  height: 100dvh;
 }
 
 img {
@@ -38,6 +43,7 @@ img {
 a {
   color: inherit;
   text-decoration: none;
+  touch-action: manipulation;
 }
 
 button {
@@ -47,6 +53,7 @@ button {
   border: none;
   padding: 0;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 h1, h2, h3, h4, p, ul, ol, dl, dd, dt, blockquote {
@@ -84,6 +91,9 @@ ul, ol {
 .ambient-backdrop {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   z-index: var(--z-backdrop);
   pointer-events: none;
   overflow: hidden;
@@ -264,12 +274,6 @@ ul, ol {
     box-shadow var(--dur-fast);
 }
 
-.frosted-link-pill:hover {
-  transform: translateY(-1.5px);
-  border-color: var(--glass-border-strong);
-  background: var(--glass-bg-hover);
-}
-
 .frosted-link-pill.is-active {
   background: var(--accent-soft);
   border-color: var(--glass-border-strong);
@@ -318,12 +322,6 @@ ul, ol {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12), var(--glass-inset);
 }
 
-.frosted-cta-pill:hover {
-  transform: translateY(-2px);
-  background: var(--glass-bg-hover);
-  box-shadow: 0 12px 28px var(--accent-glow), var(--glass-inset);
-}
-
 .icon-glass-btn {
   display: inline-flex;
   align-items: center;
@@ -334,6 +332,7 @@ ul, ol {
   background: var(--pill-bg);
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   font-size: 0.94rem;
   flex-shrink: 0;
   transition: transform var(--dur-fast) var(--ease-silk), border-color var(--dur-fast), background-color var(--dur-fast);
@@ -345,10 +344,11 @@ ul, ol {
   font-size: 0.84rem;
 }
 
-.icon-glass-btn:hover {
-  transform: translateY(-1.5px);
-  border-color: var(--glass-border-strong);
-  background: var(--glass-bg-hover);
+.frosted-link-pill:active,
+.frosted-cta-pill:active,
+.icon-glass-btn:active,
+.voice-play-btn:active {
+  transform: scale(0.97);
 }
 
 /* Fallback khi chưa điền ảnh vào config.js */
@@ -404,25 +404,32 @@ img.is-loaded + .vignette-fallback {
 .gate-overlay {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100dvh;
   z-index: var(--z-gate);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 4.5rem 1.25rem 2rem;
+  padding:
+    calc(4.5rem + var(--safe-top))
+    max(1.1rem, var(--safe-right))
+    calc(2rem + var(--safe-bottom))
+    max(1.1rem, var(--safe-left));
   background: var(--gate-backdrop);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .gate-top-controls {
   position: fixed;
-  top: 1.15rem;
-  left: 1.25rem;
-  right: 1.25rem;
+  top: max(1rem, var(--safe-top));
+  left: max(1rem, var(--safe-left));
+  right: max(1rem, var(--safe-right));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.55rem;
   z-index: 5;
   pointer-events: none;
 }
@@ -431,12 +438,13 @@ img.is-loaded + .vignette-fallback {
 .gate-top-right {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   pointer-events: auto;
 }
 
 .gate-card {
   width: min(520px, 100%);
+  margin: auto;
   padding: 3.1rem 2.4rem 2.5rem;
   text-align: center;
   background: var(--glass-bg-elevated);
@@ -573,11 +581,11 @@ img.is-loaded + .vignette-fallback {
 
 .main-header {
   position: fixed;
-  top: 14px;
+  top: calc(10px + var(--safe-top));
   left: 0;
   right: 0;
   margin-inline: auto;
-  width: min(1240px, calc(100% - 2rem));
+  width: min(1240px, calc(100% - 1.5rem - var(--safe-left) - var(--safe-right)));
   z-index: var(--z-header);
   border-radius: var(--radius-pill);
   padding: 0.48rem 0.75rem;
@@ -588,7 +596,7 @@ img.is-loaded + .vignette-fallback {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.7rem;
+  gap: 0.65rem;
 }
 
 .header-left,
@@ -661,11 +669,6 @@ img.is-loaded + .vignette-fallback {
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-inset);
   transition: border-color var(--dur-fast), background-color var(--dur-fast);
-}
-
-.radio-top-pill:hover {
-  border-color: var(--glass-border-strong);
-  background: var(--glass-bg-hover);
 }
 
 .radio-quick-play {
@@ -795,8 +798,8 @@ img.is-loaded + .vignette-fallback {
 .radio-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 12px;
-  height: 12px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   background: var(--accent-strong);
   border: 2px solid var(--bg-base);
@@ -829,6 +832,11 @@ img.is-loaded + .vignette-fallback {
   width: 92px;
 }
 
+/* Ẩn thanh âm lượng trên iOS (do Apple khóa chỉnh volume bằng JS) */
+.is-volume-locked .volume-wrap {
+  display: none;
+}
+
 .vol-icon {
   font-size: 0.82rem;
   color: var(--text-muted);
@@ -837,6 +845,7 @@ img.is-loaded + .vignette-fallback {
 .radio-playlist {
   max-height: 132px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -871,14 +880,14 @@ img.is-loaded + .vignette-fallback {
 .main-content {
   position: relative;
   z-index: var(--z-main);
-  padding-top: calc(var(--header-height) + 2.8rem);
-  padding-bottom: 3rem;
+  padding-top: calc(var(--header-height) + var(--safe-top) + 2.4rem);
+  padding-bottom: 2.5rem;
 }
 
 .section-wrap {
-  width: min(var(--container-max), calc(100% - 2rem));
+  width: min(var(--container-max), calc(100% - 1.5rem - var(--safe-left) - var(--safe-right)));
   margin: 0 auto var(--section-gap);
-  scroll-margin-top: calc(var(--header-height) + 1.8rem);
+  scroll-margin-top: calc(var(--header-height) + var(--safe-top) + 1.4rem);
 }
 
 .section-heading {
@@ -896,6 +905,7 @@ img.is-loaded + .vignette-fallback {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   font-family: var(--font-hanzi);
   font-size: 0.92rem;
   letter-spacing: 0.12em;
@@ -911,7 +921,7 @@ img.is-loaded + .vignette-fallback {
 
 .section-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
   font-weight: 500;
   line-height: 1.18;
 }
@@ -960,7 +970,7 @@ img.is-loaded + .vignette-fallback {
 
 .hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 4.8vw, 3.55rem);
+  font-size: clamp(2.25rem, 4.8vw, 3.55rem);
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: 0.01em;
@@ -1065,10 +1075,6 @@ img.is-loaded + .vignette-fallback {
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), var(--glass-inset);
   padding: 0.42rem 0.92rem;
   font-size: 0.9rem;
-}
-
-.portrait-link-overlay:hover {
-  box-shadow: 0 12px 30px var(--accent-glow), var(--glass-inset);
 }
 
 .floating-circular-vignette {
@@ -1198,10 +1204,6 @@ img.is-loaded + .vignette-fallback {
   transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
 }
 
-.filter-btn:hover {
-  color: var(--text-primary);
-}
-
 .filter-btn.is-active {
   background: var(--accent-soft);
   border: 1px solid var(--glass-border-strong);
@@ -1211,7 +1213,7 @@ img.is-loaded + .vignette-fallback {
 
 .wardrobe-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr));
   gap: 1.35rem;
 }
 
@@ -1223,11 +1225,6 @@ img.is-loaded + .vignette-fallback {
 
 .wardrobe-card.is-hidden-slot {
   display: none;
-}
-
-.wardrobe-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--glass-border-strong);
 }
 
 .wardrobe-media {
@@ -1253,6 +1250,7 @@ img.is-loaded + .vignette-fallback {
   background: var(--glass-bg-elevated);
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   font-size: 0.76rem;
   color: var(--text-primary);
 }
@@ -1301,11 +1299,6 @@ img.is-loaded + .vignette-fallback {
   border: 1px solid var(--glass-border);
   text-align: left;
   transition: transform var(--dur-fast) var(--ease-silk), border-color var(--dur-fast), background-color var(--dur-fast);
-}
-
-.loc-tab:hover {
-  transform: translateX(4px);
-  border-color: var(--glass-border-strong);
 }
 
 .loc-tab.is-active {
@@ -1416,11 +1409,6 @@ img.is-loaded + .vignette-fallback {
   transition: transform var(--dur-fast) var(--ease-silk), border-color var(--dur-fast);
 }
 
-.timeline-node:hover {
-  transform: translateY(-2px);
-  border-color: var(--glass-border-strong);
-}
-
 .node-marker {
   display: inline-grid;
   place-items: center;
@@ -1453,7 +1441,7 @@ img.is-loaded + .vignette-fallback {
 
 .npc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 1.35rem;
 }
 
@@ -1462,11 +1450,6 @@ img.is-loaded + .vignette-fallback {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-}
-
-.npc-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--glass-border-strong);
 }
 
 .npc-head {
@@ -1569,7 +1552,7 @@ img.is-loaded + .vignette-fallback {
 
 .quote-display p {
   font-family: var(--font-serif);
-  font-size: clamp(1.28rem, 2.4vw, 1.72rem);
+  font-size: clamp(1.24rem, 2.4vw, 1.72rem);
   font-weight: 400;
   line-height: 1.55;
   color: var(--text-primary);
@@ -1613,7 +1596,7 @@ img.is-loaded + .vignette-fallback {
 
 .voice-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 1.25rem;
 }
 
@@ -1622,11 +1605,6 @@ img.is-loaded + .vignette-fallback {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-}
-
-.voice-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--glass-border-strong);
 }
 
 .voice-card-head {
@@ -1711,11 +1689,6 @@ img.is-loaded + .vignette-fallback {
   color: var(--text-primary);
   white-space: nowrap;
   transition: background-color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast);
-}
-
-.voice-play-btn:hover {
-  border-color: var(--glass-border-strong);
-  background: var(--glass-bg-hover);
 }
 
 .voice-card.is-playing .voice-play-btn {
@@ -1826,9 +1799,10 @@ img.is-loaded + .vignette-fallback {
   border: 1px solid var(--glass-border);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   line-height: 1.68;
   outline: none;
+  -webkit-overflow-scrolling: touch;
   transition: border-color var(--dur-fast), background-color var(--dur-fast), box-shadow var(--dur-fast);
 }
 
@@ -1843,8 +1817,8 @@ img.is-loaded + .vignette-fallback {
    ========================================================================== */
 
 .site-footer {
-  width: min(var(--container-max), calc(100% - 2rem));
-  margin: 0 auto 2.5rem;
+  width: min(var(--container-max), calc(100% - 1.5rem - var(--safe-left) - var(--safe-right)));
+  margin: 0 auto calc(2rem + var(--safe-bottom));
   border-radius: var(--radius-pill);
   padding: 0.88rem 1.35rem;
 }
@@ -1891,6 +1865,8 @@ img.is-loaded + .vignette-fallback {
 .glass-modal {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100dvh;
   z-index: var(--z-modal);
   display: flex;
   align-items: center;
@@ -1898,6 +1874,7 @@ img.is-loaded + .vignette-fallback {
   padding: 1.5rem;
   background: rgba(4, 10, 20, 0.72);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -1911,14 +1888,14 @@ img.is-loaded + .vignette-fallback {
 
 .modal-close-btn {
   position: fixed;
-  top: 1.25rem;
-  right: 1.25rem;
+  top: calc(1rem + var(--safe-top));
+  right: calc(1rem + var(--safe-right));
   z-index: 2;
 }
 
 .lightbox-content {
   max-width: min(820px, 92vw);
-  max-height: 88vh;
+  max-height: 86dvh;
   padding: 1rem;
   display: flex;
   flex-direction: column;
@@ -1928,7 +1905,7 @@ img.is-loaded + .vignette-fallback {
 }
 
 .lightbox-content img {
-  max-height: 72vh;
+  max-height: 70dvh;
   width: auto;
   border-radius: var(--radius-md);
   object-fit: contain;
@@ -1943,8 +1920,10 @@ img.is-loaded + .vignette-fallback {
 .toast-notify {
   position: fixed;
   left: 50%;
-  bottom: 1.5rem;
+  bottom: calc(1.25rem + var(--safe-bottom));
   transform: translate(-50%, 16px);
+  max-width: calc(100vw - 2rem);
+  text-align: center;
   z-index: var(--z-toast);
   padding: 0.68rem 1.25rem;
   border-radius: var(--radius-pill);
@@ -1963,15 +1942,93 @@ img.is-loaded + .vignette-fallback {
 }
 
 /* ==========================================================================
+   CHỈ BẬT HOVER TRÊN THIẾT BỊ DÙNG CHUỘT (TRÁNH DÍNH HOVER TRÊN ANDROID/iOS)
+   ========================================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .frosted-link-pill:hover {
+    transform: translateY(-1.5px);
+    border-color: var(--glass-border-strong);
+    background: var(--glass-bg-hover);
+  }
+
+  .frosted-cta-pill:hover {
+    transform: translateY(-2px);
+    background: var(--glass-bg-hover);
+    box-shadow: 0 12px 28px var(--accent-glow), var(--glass-inset);
+  }
+
+  .icon-glass-btn:hover {
+    transform: translateY(-1.5px);
+    border-color: var(--glass-border-strong);
+    background: var(--glass-bg-hover);
+  }
+
+  .radio-top-pill:hover {
+    border-color: var(--glass-border-strong);
+    background: var(--glass-bg-hover);
+  }
+
+  .portrait-link-overlay:hover {
+    box-shadow: 0 12px 30px var(--accent-glow), var(--glass-inset);
+  }
+
+  .filter-btn:hover {
+    color: var(--text-primary);
+  }
+
+  .wardrobe-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--glass-border-strong);
+  }
+
+  .loc-tab:hover {
+    transform: translateX(4px);
+    border-color: var(--glass-border-strong);
+  }
+
+  .timeline-node:hover {
+    transform: translateY(-2px);
+    border-color: var(--glass-border-strong);
+  }
+
+  .npc-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--glass-border-strong);
+  }
+
+  .voice-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--glass-border-strong);
+  }
+
+  .voice-play-btn:hover {
+    border-color: var(--glass-border-strong);
+    background: var(--glass-bg-hover);
+  }
+}
+
+/* Tăng vùng chạm thanh trượt trên màn hình cảm ứng */
+@media (pointer: coarse) {
+  .radio-slider::-webkit-slider-thumb {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+/* ==========================================================================
    RESPONSIVE MOBILE & TABLET
    ========================================================================== */
 
 @media (max-width: 1160px) {
   .main-nav {
     position: fixed;
-    top: calc(var(--header-height) + 8px);
-    left: 1rem;
-    right: 1rem;
+    top: calc(var(--header-height) + var(--safe-top) + 14px);
+    left: max(1rem, var(--safe-left));
+    right: max(1rem, var(--safe-right));
+    max-height: calc(100dvh - var(--header-height) - var(--safe-top) - 2rem);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     flex-direction: column;
     align-items: stretch;
     gap: 0.35rem;
@@ -1979,6 +2036,7 @@ img.is-loaded + .vignette-fallback {
     border-radius: var(--radius-lg);
     background: var(--glass-bg-elevated);
     backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
     border: 1px solid var(--glass-border-strong);
     box-shadow: var(--glass-shadow);
     opacity: 0;
@@ -1994,8 +2052,9 @@ img.is-loaded + .vignette-fallback {
   }
 
   .nav-link {
-    padding: 0.6rem 0.75rem;
+    padding: 0.65rem 0.75rem;
     border-radius: var(--radius-sm);
+    font-size: 0.94rem;
   }
 
   .mobile-only {
@@ -2014,7 +2073,7 @@ img.is-loaded + .vignette-fallback {
   }
 
   .hero-visual {
-    min-height: 380px;
+    min-height: 360px;
   }
 
   .location-tabs {
@@ -2024,6 +2083,12 @@ img.is-loaded + .vignette-fallback {
 
   .loc-tab {
     flex: 1 1 200px;
+  }
+
+  /* Ngăn iOS Safari tự zoom cận cảnh khi bấm chỉnh sửa ô nhập liệu */
+  .template-textarea {
+    font-size: 16px;
+    line-height: 1.62;
   }
 }
 
@@ -2035,15 +2100,20 @@ img.is-loaded + .vignette-fallback {
 
   .radio-panel {
     position: fixed;
-    top: calc(var(--header-height) + 12px);
-    left: 1rem;
-    right: 1rem;
+    top: calc(var(--header-height) + var(--safe-top) + 14px);
+    left: max(1rem, var(--safe-left));
+    right: max(1rem, var(--safe-right));
     width: auto;
+    max-height: calc(100dvh - var(--header-height) - var(--safe-top) - 2rem);
+    overflow-y: auto;
   }
 
   .hero-info,
-  .backstory-card {
-    padding: 1.65rem 1.45rem;
+  .backstory-card,
+  .profile-card,
+  .template-card,
+  .guide-card {
+    padding: 1.5rem 1.25rem;
   }
 
   .backstory-banner {
@@ -2079,7 +2149,7 @@ img.is-loaded + .vignette-fallback {
   }
 
   .gate-card {
-    padding: 2.8rem 1.4rem 2rem;
+    padding: 2.8rem 1.35rem 1.9rem;
   }
 
   .gate-ribbon {
@@ -2091,22 +2161,61 @@ img.is-loaded + .vignette-fallback {
   }
 
   .template-textarea {
-    min-height: 340px;
+    min-height: 320px;
+  }
+
+  .site-footer {
+    border-radius: var(--radius-lg);
   }
 }
 
-@media (max-width: 460px) {
+/* Chống tràn thanh trên cùng & Gate trên Android màn 360px và iPhone SE */
+@media (max-width: 440px) {
   .main-header {
-    padding: 0.42rem 0.55rem;
+    padding: 0.38rem 0.48rem;
   }
 
-  .frosted-link-pill {
-    padding: 0.32rem 0.58rem;
-    font-size: 0.78rem;
+  .header-inner {
+    gap: 0.35rem;
+  }
+
+  .header-left,
+  .header-right {
     gap: 0.28rem;
   }
 
+  .frosted-link-pill {
+    padding: 0.3rem 0.54rem;
+    font-size: 0.76rem;
+    gap: 0.24rem;
+  }
+
+  .pill-glyph {
+    font-size: 0.72rem;
+  }
+
+  .radio-top-pill {
+    padding: 0.2rem 0.48rem 0.2rem 0.24rem;
+    gap: 0.26rem;
+  }
+
+  .vinyl-disc.is-small {
+    width: 18px;
+    height: 18px;
+  }
+
   .radio-toggle-panel {
-    font-size: 0.8rem;
+    font-size: 0.76rem;
+    gap: 0.25rem;
+  }
+
+  .mini-eq {
+    display: none;
+  }
+
+  .icon-glass-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 0.84rem;
   }
 }

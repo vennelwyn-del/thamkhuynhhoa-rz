@@ -12,7 +12,13 @@
   /* Kích thước & Bố cục */
   --container-max: 1180px;
   --header-height: 70px;
-  --section-gap: clamp(4.2rem, 8vw, 7rem);
+  --section-gap: clamp(3.6rem, 7.5vw, 6.8rem);
+
+  /* Vùng an toàn cho tai thỏ & thanh cử chỉ Android/iOS */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
 
   /* Bo góc */
   --radius-sm: 10px;
@@ -43,6 +49,15 @@
   --z-gate: 500;
   --z-modal: 700;
   --z-toast: 900;
+}
+
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+  :root {
+    --header-height: 62px;
+    --glass-blur: 14px;
+    --glass-blur-heavy: 18px;
+    --glass-saturate: 125%;
+  }
 }
 
 /* ==========================================================================
@@ -80,9 +95,9 @@
   --seal-text: #fdf4f2;
 
   /* Block kính mờ (độ tương phản cao tránh chìm chữ trên video) */
-  --glass-bg: rgba(8, 22, 42, 0.68);
-  --glass-bg-hover: rgba(12, 30, 56, 0.78);
-  --glass-bg-elevated: rgba(10, 26, 48, 0.84);
+  --glass-bg: rgba(8, 22, 42, 0.72);
+  --glass-bg-hover: rgba(12, 30, 56, 0.80);
+  --glass-bg-elevated: rgba(10, 26, 48, 0.86);
   --glass-border: rgba(176, 220, 246, 0.22);
   --glass-border-strong: rgba(196, 232, 252, 0.38);
   --glass-inset: inset 0 1px 0 rgba(226, 244, 255, 0.14);
@@ -91,7 +106,7 @@
   /* Khung ảnh & Thành phần phụ */
   --media-placeholder-bg: linear-gradient(145deg, rgba(16, 44, 78, 0.72), rgba(7, 20, 38, 0.88));
   --divider-line: rgba(166, 212, 240, 0.16);
-  --pill-bg: rgba(15, 36, 64, 0.68);
+  --pill-bg: rgba(15, 36, 64, 0.72);
   --btn-primary-bg: linear-gradient(135deg, rgba(164, 218, 246, 0.92), rgba(114, 184, 224, 0.88));
   --btn-primary-text: #061628;
 
@@ -140,9 +155,9 @@
   --seal-text: #fff9f7;
 
   /* Block kính mờ sáng trong trẻo nhưng giữ nền đủ đục để đọc chữ rõ trên video */
-  --glass-bg: rgba(246, 251, 255, 0.78);
-  --glass-bg-hover: rgba(252, 254, 255, 0.88);
-  --glass-bg-elevated: rgba(250, 253, 255, 0.90);
+  --glass-bg: rgba(246, 251, 255, 0.80);
+  --glass-bg-hover: rgba(252, 254, 255, 0.90);
+  --glass-bg-elevated: rgba(250, 253, 255, 0.92);
   --glass-border: rgba(54, 108, 145, 0.20);
   --glass-border-strong: rgba(47, 111, 150, 0.36);
   --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.86);
@@ -151,7 +166,7 @@
   /* Khung ảnh & Thành phần phụ */
   --media-placeholder-bg: linear-gradient(145deg, rgba(226, 239, 248, 0.86), rgba(206, 226, 240, 0.92));
   --divider-line: rgba(47, 111, 150, 0.16);
-  --pill-bg: rgba(255, 255, 255, 0.72);
+  --pill-bg: rgba(255, 255, 255, 0.76);
   --btn-primary-bg: linear-gradient(135deg, #275f85, #3c7ea8);
   --btn-primary-text: #f7fbff;
 
