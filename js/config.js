@@ -40,20 +40,14 @@ window.SITE_CONFIG = {
   // 4. DANH SÁCH NHẠC RADIO (Điều khiển ở góc trên bên phải)
   radioTracks: [
     {
-      title: '八方來財 · 因果',
-      artist: '揽佬',
-      // Ví dụ: 'assets/Chars/ThamKhuynhHoa/music-01.mp3'
-      src: 'assets/Chars/ThamKhuynhHoa/batphuong.mp3'
-    },
-    {
       title: '选择失忆',
       artist: '季彥霖',
       src: 'assets/Chars/ThamKhuynhHoa/luachonmatdikyuc.mp3'
     },
     {
-      title: 'Hương hoa trà trắng',
-      artist: 'Bắc Kinh FM',
-      src: 'assets/Chars/ThamKhuynhHoa/huonghoatraibai.mp3'
+      title: '为你而来',
+      artist: '萧泽',
+      src: 'assets/Chars/ThamKhuynhHoa/vinguoimaden.mp3'
     }
   ],
 
