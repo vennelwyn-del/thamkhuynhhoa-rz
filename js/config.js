@@ -22,19 +22,19 @@ window.SITE_CONFIG = {
   // 3. ẢNH NHÂN VẬT THẨM KHUYNH HÒA & TRANG PHỤC
   characterImages: {
     // Ảnh tròn tại cổng Gate mở màn
-    gateAvatar: '',
+    gateAvatar: 'assets/Chars/ThamKhuynhHoa/chinh.png',
 
     // Ảnh chân dung chính tại phần Hero (có nút Google AI Studio phía dưới)
-    heroPortrait: '',
+    heroPortrait: 'assets/Chars/ThamKhuynhHoa/hero-portrait.png',
 
     // Ảnh tròn nhỏ trang trí góc phần Hero
-    vignetteThumb: '',
+    vignetteThumb: 'assets/Chars/ThamKhuynhHoa/vignette-thumb.png',
 
     // Ảnh cho mục Trang phục (Sườn xám, Công sở, Đời thường)
-    lookSuonXamLam: '',
-    lookSuonXamDen: '',
-    lookCongSo: '',
-    lookDoiThuong: ''
+    lookSuonXamLam: 'assets/Chars/ThamKhuynhHoa/look-suon-xam-lam.png',
+    lookSuonXamDen: 'assets/Chars/ThamKhuynhHoa/look-suon-xam-den.png',
+    lookCongSo: 'assets/Chars/ThamKhuynhHoa/look-cong-so.png',
+    lookDoiThuong: 'assets/Chars/ThamKhuynhHoa/look-doi-thuong.png'
   },
 
   // 4. DANH SÁCH NHẠC RADIO (Điều khiển ở góc trên bên phải)
@@ -184,7 +184,7 @@ window.SITE_CONFIG = {
       hanzi: '赵岐山 · 28 tuổi',
       monogram: '赵',
       role: 'Thiếu gia nhà họ Triệu',
-      image: '',
+      image: 'assets/Chars/ThamKhuynhHoa/trieukyson.png',
       description:
         'Gương mặt thường xuất hiện trong các buổi tiệc tối đầu tư tại Bắc Kinh. Bề ngoài luôn giữ nụ cười lịch sự xã giao trên bàn tiệc, quan tâm đến các mối liên kết lợi ích giữa hai gia tộc.'
     },
