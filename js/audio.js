@@ -1,6 +1,6 @@
 /* ==========================================================================
-   FILE 8/11 · js/audio.js
-   Thẩm Khuynh Hòa (沈倾禾) · Web Audio API Lounge Quốc Mậu & Soundboard
+   FILE 3/6 (JS) · js/audio.js
+   Thẩm Khuynh Hòa (沈倾禾) · Không Gian Âm Thanh Lounge Quốc Mậu
    ========================================================================== */
 
 (function () {
@@ -33,7 +33,7 @@
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) {
       if (window.TKH_UI) {
-        window.TKH_UI.showToast("Trình duyệt hiện tại không hỗ trợ Web Audio API.");
+        window.TKH_UI.showToast("Trình duyệt hiện tại chưa hỗ trợ phát âm thanh trực tiếp.");
       }
       return null;
     }
@@ -73,7 +73,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. CẬP NHẬT GIAO DIỆN TRẠNG THÁI SOUNDBOARD & NAVBAR
+     2. CẬP NHẬT TRẠNG THÁI GIAO DIỆN
   ------------------------------------------------------------------------ */
   function updateAudioUI(playing, statusMessage) {
     const miniBtn = document.getElementById("mini-audio-toggle");
@@ -92,7 +92,7 @@
 
     if (sbBtn) sbBtn.setAttribute("aria-pressed", String(playing));
     if (sbIcon) sbIcon.textContent = playing ? "⏸" : "▶";
-    if (sbLabel) sbLabel.textContent = playing ? "Tạm Dừng Nền" : "Bật Nhạc Nền";
+    if (sbLabel) sbLabel.textContent = playing ? "Tạm Dừng" : "Bật Âm Thanh";
     if (sbPanel) sbPanel.classList.toggle("is-playing", playing);
 
     if (vizStatus && statusMessage) {
@@ -112,14 +112,14 @@
       if (!isAmbientPlaying) {
         sbPanel.classList.remove("is-playing");
         if (vizStatus) {
-          vizStatus.textContent = "Sẵn sàng · Chạm nút bên dưới để kích hoạt âm thanh";
+          vizStatus.textContent = "Tĩnh lặng · Chạm để mở âm thanh căn hộ đêm";
         }
       }
     }, durationMs || 1400);
   }
 
   /* ------------------------------------------------------------------------
-     3. CÁC BỘ TỔNG HỢP ÂM SẮC CHI TIẾT
+     3. CÁC ÂM SẮC ĐÊM QUỐC MẬU
   ------------------------------------------------------------------------ */
   function playPadChord(notes, durationSec, gainAmount) {
     const ctx = ensureContext();
@@ -128,12 +128,12 @@
     const now = ctx.currentTime;
     const filter = ctx.createBiquadFilter();
     filter.type = "lowpass";
-    filter.frequency.setValueAtTime(1150, now);
+    filter.frequency.setValueAtTime(1100, now);
     filter.Q.value = 0.7;
 
     const chordGain = ctx.createGain();
     chordGain.gain.setValueAtTime(0.0001, now);
-    chordGain.gain.linearRampToValueAtTime(gainAmount || 0.16, now + 0.32);
+    chordGain.gain.linearRampToValueAtTime(gainAmount || 0.16, now + 0.35);
     chordGain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec);
 
     filter.connect(chordGain);
@@ -183,7 +183,7 @@
 
     triggerHit(0, 1);
     triggerHit(0.085, 0.72);
-    pulseVisualizerOnce("🍸 Đá lạnh chạm nhẹ thành ly thủy tinh Quốc Mậu", 1200);
+    pulseVisualizerOnce("🍸 Tiếng đá lạnh chạm thành ly thủy tinh", 1200);
   }
 
   function playVoiceChime() {
@@ -199,7 +199,7 @@
       osc.frequency.setValueAtTime(freq, now + i * 0.05);
 
       g.gain.setValueAtTime(0.0001, now + i * 0.05);
-      g.gain.linearRampToValueAtTime(0.06, now + i * 0.05 + 0.01);
+      g.gain.linearRampToValueAtTime(0.055, now + i * 0.05 + 0.01);
       g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.05 + 0.35);
 
       osc.connect(g);
@@ -227,7 +227,7 @@
 
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.28, now + 1.1);
+    gain.gain.linearRampToValueAtTime(0.26, now + 1.1);
     gain.gain.exponentialRampToValueAtTime(0.0005, now + 4.3);
 
     src.connect(filter);
@@ -236,7 +236,7 @@
     src.start(now);
     src.stop(now + 4.4);
 
-    pulseVisualizerOnce("❄ Gió tuyết cuối đông lướt qua cửa kính tầng cao", 4200);
+    pulseVisualizerOnce("❄ Gió tuyết lướt qua khung kính tầng cao", 4200);
   }
 
   function playWarmRoomHum() {
@@ -254,7 +254,7 @@
 
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.32, now + 0.7);
+    gain.gain.linearRampToValueAtTime(0.3, now + 0.7);
     gain.gain.exponentialRampToValueAtTime(0.0005, now + 3.9);
 
     src.connect(filter);
@@ -263,7 +263,7 @@
     src.start(now);
     src.stop(now + 4.0);
 
-    pulseVisualizerOnce("🕯 Tiếng sưởi sàn & nước nóng trong căn hộ kín gió", 3800);
+    pulseVisualizerOnce("🕯 Hơi ấm sưởi sàn trong căn hộ kín gió", 3800);
   }
 
   function playChordByRoot(rootFreq, label) {
@@ -275,11 +275,11 @@
       rootFreq * 2.2449
     ];
     playPadChord(notes, 2.5, 0.24);
-    pulseVisualizerOnce(`🎹 Hợp âm Lounge: ${label || "Đêm Quốc Mậu"}`, 2200);
+    pulseVisualizerOnce(`🎹 ${label || "Hợp âm đêm"}`, 2200);
   }
 
   /* ------------------------------------------------------------------------
-     4. NHẠC NỀN LOUNGE LIÊN TỤC (AMBIENT LOOP)
+     4. NHẠC NỀN LOUNGE LIÊN TỤC
   ------------------------------------------------------------------------ */
   function startAmbient() {
     const ctx = ensureContext();
@@ -289,7 +289,6 @@
     isAmbientPlaying = true;
     chordStep = 0;
 
-    // Lớp gió tuyết rất khẽ làm nền
     if (noiseBuffer) {
       const now = ctx.currentTime;
       ambientWindSrc = ctx.createBufferSource();
@@ -302,7 +301,7 @@
 
       ambientWindGain = ctx.createGain();
       ambientWindGain.gain.setValueAtTime(0.0001, now);
-      ambientWindGain.gain.linearRampToValueAtTime(0.08, now + 1.2);
+      ambientWindGain.gain.linearRampToValueAtTime(0.075, now + 1.2);
 
       ambientWindSrc.connect(windFilter);
       windFilter.connect(ambientWindGain);
@@ -314,7 +313,7 @@
       if (!isAmbientPlaying) return;
       const chord = LOUNGE_PROGRESSION[chordStep % LOUNGE_PROGRESSION.length];
       playPadChord(chord.notes, 3.6, 0.16);
-      updateAudioUI(true, `Đang phát · Hợp âm ${chord.name} · Lounge Quốc Mậu`);
+      updateAudioUI(true, `Đang phát · ${chord.name} · Đêm Quốc Mậu`);
       chordStep += 1;
     };
 
@@ -340,7 +339,7 @@
     ambientWindSrc = null;
     ambientWindGain = null;
 
-    updateAudioUI(false, "Đã tạm dừng · Chạm nút để bật lại không gian Lounge");
+    updateAudioUI(false, "Tĩnh lặng · Chạm để mở âm thanh căn hộ đêm");
   }
 
   function toggleAmbient() {
@@ -352,7 +351,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. GẮN SỰ KIỆN CHO NÚT BẤM, SLIDER & PHÍM HỢP ÂM
+     5. GẮN SỰ KIỆN
   ------------------------------------------------------------------------ */
   function bindEvents() {
     const miniToggle = document.getElementById("mini-audio-toggle");
@@ -387,7 +386,7 @@
           const chord = LOUNGE_PROGRESSION[chordStep % LOUNGE_PROGRESSION.length];
           chordStep += 1;
           playPadChord(chord.notes, 3.2, 0.22);
-          pulseVisualizerOnce(`🎹 Hợp âm đêm muộn: ${chord.name}`, 2800);
+          pulseVisualizerOnce(`🎹 Hợp âm: ${chord.name}`, 2800);
         }
       });
     });
@@ -407,7 +406,7 @@
     if (initialized) return;
     initialized = true;
     bindEvents();
-    updateAudioUI(false, "Sẵn sàng · Chạm nút bên dưới để kích hoạt âm thanh");
+    updateAudioUI(false, "Tĩnh lặng · Chạm để mở âm thanh căn hộ đêm");
   }
 
   window.TKH_AUDIO = {
