@@ -40,10 +40,10 @@ window.SITE_CONFIG = {
   // 4. DANH SÁCH NHẠC RADIO (Điều khiển ở góc trên bên phải)
   radioTracks: [
     {
-      title: 'Đêm tuyết Quốc Mậu',
-      artist: 'Bắc Kinh FM',
+      title: '八方來財 · 因果',
+      artist: '揽佬',
       // Ví dụ: 'assets/Chars/ThamKhuynhHoa/music-01.mp3'
-      src: ''
+      src: 'assets/Chars/ThamKhuynhHoa/batphuong.mp3'
     },
     {
       title: 'Hồ Hậu Hải tĩnh lặng',
