@@ -25,10 +25,10 @@ window.SITE_CONFIG = {
     gateAvatar: 'assets/Chars/ThamKhuynhHoa/chinh.png',
 
     // Ảnh chân dung chính tại phần Hero (có nút Google AI Studio phía dưới)
-    heroPortrait: 'assets/Chars/ThamKhuynhHoa/hero-portrait.png',
+    heroPortrait: 'assets/Chars/ThamKhuynhHoa/chinh.png',
 
     // Ảnh tròn nhỏ trang trí góc phần Hero
-    vignetteThumb: 'assets/Chars/ThamKhuynhHoa/vignette-thumb.png',
+    vignetteThumb: 'assets/Chars/ThamKhuynhHoa/chinh.png',
 
     // Ảnh cho mục Trang phục (Sườn xám, Công sở, Đời thường)
     lookSuonXamLam: 'assets/Chars/ThamKhuynhHoa/look-suon-xam-lam.png',
