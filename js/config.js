@@ -38,29 +38,23 @@ window.SITE_CONFIG = {
     vignetteThumb: 'assets/Chars/ThamKhuynhHoa/chinh.png',
 
     // Ảnh cho mục Trang phục (Sườn xám, Công sở, Đời thường)
-    lookSuonXamLam: 'assets/Chars/ThamKhuynhHoa/03.png',
-    lookSuonXamDen: 'assets/Chars/ThamKhuynhHoa/04.png',
+    lookSuonXamLam: 'assets/Chars/ThamKhuynhHoa/03.jpg',
+    lookSuonXamDen: 'assets/Chars/ThamKhuynhHoa/04.jpg',
     lookCongSo: 'assets/Chars/ThamKhuynhHoa/01.jpg',
-    lookDoiThuong: 'assets/Chars/ThamKhuynhHoa/02.png'
+    lookDoiThuong: 'assets/Chars/ThamKhuynhHoa/02.jpg'
   },
 
   // 4. DANH SÁCH NHẠC RADIO (Điều khiển ở góc trên bên phải)
   radioTracks: [
     {
-      title: 'Đêm tuyết Quốc Mậu',
-      artist: 'Bắc Kinh FM',
-      // Ví dụ: 'assets/Chars/ThamKhuynhHoa/music-01.mp3'
-      src: ''
+      title: '选择失忆',
+      artist: '季彥霖',
+      src: 'assets/Chars/ThamKhuynhHoa/luachonmatdikyuc.mp3'
     },
     {
-      title: 'Hồ Hậu Hải tĩnh lặng',
-      artist: 'Bắc Kinh FM',
-      src: ''
-    },
-    {
-      title: 'Hương hoa trà trắng',
-      artist: 'Bắc Kinh FM',
-      src: ''
+      title: '为你而来',
+      artist: '萧泽',
+      src: 'assets/Chars/ThamKhuynhHoa/vinguoimaden.mp3'
     }
   ],
 
