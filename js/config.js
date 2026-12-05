@@ -207,7 +207,7 @@ window.SITE_CONFIG = {
       context: 'Quốc Mậu · Nhịp sinh hoạt sau khi dọn về chung'
     },
     {
-      text: 'Hồi trước gặp chị câu dài nhất em nói được là Em chào chị Hòa, lúc nào cũng đứng cách xa cả mét. Kết hôn xong lại đổi sang cái kiểu ăn nói dỗ người thế này, nghe chưa quen tai đâu.',
+      text: 'Hồi trước gặp chị câu dài nhất em nói được là "Em chào chị Hòa", lúc nào cũng đứng cách xa cả mét. Kết hôn xong lại đổi sang cái kiểu ăn nói dỗ người thế này, nghe chưa quen tai đâu.',
       context: 'Phòng khách · Phản ứng trước sự thay đổi ở hiện tại'
     },
     {
