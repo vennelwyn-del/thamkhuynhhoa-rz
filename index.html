@@ -129,9 +129,11 @@
         <a href="#profile" class="nav-link">Hồ sơ</a>
         <a href="#wardrobe" class="nav-link">Trang phục</a>
         <a href="#locations" class="nav-link">Không gian</a>
-        <a href="#chronicle" class="nav-link">Dòng thời gian</a>
+        <a href="#chronicle" class="nav-link">Thời gian</a>
         <a href="#npcs" class="nav-link">Nhân vật</a>
         <a href="#quotes" class="nav-link">Lời thoại</a>
+        <a href="#voice" class="nav-link">Voice</a>
+        <a href="#guide" class="nav-link">Mẫu hồ sơ</a>
       </nav>
 
       <div class="header-right">
@@ -544,6 +546,109 @@
           <p id="quote-text"></p>
           <footer id="quote-context"></footer>
         </blockquote>
+      </div>
+    </section>
+
+    <!-- 8. VOICE CỦA THẨM KHUYNH HÒA -->
+    <section id="voice" class="section-wrap">
+      <div class="section-heading reveal-item">
+        <span class="section-hanzi" aria-hidden="true">柒 · 声韵</span>
+        <div>
+          <p class="section-kicker">༺ Âm thanh nhân vật ༻</p>
+          <h3 class="section-title">Giọng nói Thẩm Khuynh Hòa</h3>
+        </div>
+      </div>
+
+      <div class="voice-toolbar glass-block reveal-item">
+        <div class="voice-toolbar-info">
+          <span class="gothic-ornament" aria-hidden="true">♱</span>
+          <span>Chất giọng điềm tĩnh, chừng mực của Thẩm Khuynh Hòa qua các lát cắt sinh hoạt tại Bắc Kinh.</span>
+        </div>
+        <div class="voice-toolbar-actions">
+          <button id="voice-play-all-btn" class="frosted-link-pill compact" type="button">
+            <span class="pill-glyph" aria-hidden="true">✦</span>
+            <span>Nghe lần lượt</span>
+          </button>
+          <button id="voice-stop-btn" class="frosted-link-pill compact" type="button">
+            <span class="pill-glyph" aria-hidden="true">✧</span>
+            <span>Dừng</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="voice-grid" id="voice-grid">
+        <!-- Render tự động từ js/config.js -->
+      </div>
+      <audio id="voice-audio" preload="metadata"></audio>
+    </section>
+
+    <!-- 9. HƯỚNG DẪN ĐIỀN & MẪU HỒ SƠ SẴN ĐỂ COPY -->
+    <section id="guide" class="section-wrap">
+      <div class="section-heading reveal-item">
+        <span class="section-hanzi" aria-hidden="true">捌 · 笺注</span>
+        <div>
+          <p class="section-kicker">༺ Thiết lập mở màn ༻</p>
+          <h3 class="section-title">Hướng dẫn điền &amp; Mẫu hồ sơ</h3>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <article class="glass-block guide-card reveal-item">
+          <h4 class="card-heading">♱ Hướng dẫn điền nhanh</h4>
+          <ol class="guide-steps">
+            <li>
+              <span class="step-num">01</span>
+              <p>Sao chép nguyên mẫu hồ sơ ở khung bên cạnh bằng nút sao chép, hoặc nhấn nút chỉnh sửa để điền trực tiếp ngay trên trang.</p>
+            </li>
+            <li>
+              <span class="step-num">02</span>
+              <p>Thay nội dung nằm trong dấu ngoặc vuông bằng thông tin nhân vật của bạn; nếu muốn máy tự thiết lập phần nào, giữ nguyên chữ Tự động.</p>
+            </li>
+            <li>
+              <span class="step-num">03</span>
+              <p>Nhân vật của bạn được đặt cố định là nữ trong khoảng 18 đến 25 tuổi, nhỏ hơn Thẩm Khuynh Hòa từ một đến tám tuổi, giữ vị thế chủ động trong mối quan hệ.</p>
+            </li>
+            <li>
+              <span class="step-num">04</span>
+              <p>Về gia thế hiện tại và bối cảnh mở màn, bạn có thể chọn gia đình phát triển hơn trước, giữ mức ngang hàng hoặc đang gặp biến cố tài chính.</p>
+            </li>
+          </ol>
+
+          <div class="gothic-divider" aria-hidden="true">
+            <span>─── ⋆⋅✦⋅⋆ ───</span>
+          </div>
+
+          <div class="guide-footer-note">
+            <p>Sau khi hoàn tất hồ sơ, bạn mở liên kết Google AI Studio đặt trên ảnh chân dung đầu trang rồi dán toàn bộ nội dung vừa sao chép để bắt đầu.</p>
+            <a class="frosted-link-pill compact" data-link="aiStudio" href="#" target="_blank" rel="noopener noreferrer">
+              <span class="pill-glyph" aria-hidden="true">✦</span>
+              <span>Mở Google AI Studio</span>
+              <span class="pill-glyph" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="glass-block template-card reveal-item" data-delay="120">
+          <div class="template-header">
+            <h4 class="card-heading">✦ Mẫu hồ sơ sẵn</h4>
+            <div class="template-actions">
+              <button id="toggle-edit-template-btn" class="frosted-link-pill compact" type="button">
+                <span class="pill-glyph" aria-hidden="true">✎</span>
+                <span>Điền trực tiếp</span>
+              </button>
+              <button id="reset-template-btn" class="frosted-link-pill compact" type="button">
+                <span class="pill-glyph" aria-hidden="true">↺</span>
+                <span>Khôi phục</span>
+              </button>
+              <button id="copy-template-btn" class="frosted-cta-pill compact" type="button">
+                <span class="pill-glyph" aria-hidden="true">༺✦</span>
+                <span>Sao chép mẫu</span>
+              </button>
+            </div>
+          </div>
+
+          <textarea id="profile-template-editor" class="template-textarea" readonly spellcheck="false" aria-label="Mẫu hồ sơ nhân vật để sao chép"></textarea>
+        </article>
       </div>
     </section>
   </main>

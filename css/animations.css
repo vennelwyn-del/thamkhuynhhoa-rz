@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THẨM KHUYNH HÒA — HIỆU ỨNG CHUYỂN ĐỘNG, TUYẾT RƠI ĐA TẦNG & KHUNG HÌNH
+   THẨM KHUYNH HÒA — HIỆU ỨNG CHUYỂN ĐỘNG, TUYẾT RƠI ĐA TẦNG & SÓNG ÂM VOICE
    ========================================================================== */
 
 /* Chuyển mượt khi đổi chế độ Light / Dark */
@@ -16,7 +16,7 @@ html.theme-transitioning *::after {
 }
 
 /* ==========================================================================
-   KEYFRAMES NỀN & TUYẾT RƠI ĐA TẦNG
+   KEYFRAMES NỀN, TUYẾT RƠI & SÓNG ÂM
    ========================================================================== */
 
 @keyframes causticWave {
@@ -168,6 +168,18 @@ html.theme-transitioning *::after {
   }
 }
 
+/* Sóng âm thanh cho từng thẻ Voice */
+@keyframes voiceWave {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
 /* Modal Lightbox */
 @keyframes modalPopIn {
   0% {
@@ -285,7 +297,7 @@ html.theme-transitioning *::after {
     box-shadow 0.45s var(--ease-silk);
 }
 
-/* Hiển thị thanh trên cùng & nội dung sau khi mở Gate (giữ nguyên căn giữa) */
+/* Thanh trên cùng & nội dung sau khi mở Gate */
 .main-header,
 .main-header.glass-block,
 .main-content,
@@ -450,7 +462,7 @@ body:not(.is-locked) .site-footer {
 }
 
 /* ==========================================================================
-   TRÌNH PHÁT AUDIO PHÍA TRÊN (DROPDOWN & ĐĨA XOAY)
+   TRÌNH PHÁT AUDIO PHÍA TRÊN & VOICE NHÂN VẬT
    ========================================================================== */
 
 .radio-dock .vinyl-disc {
@@ -509,6 +521,45 @@ body:not(.is-locked) .site-footer {
 
 .radio-dock:not(.is-collapsed) .radio-toggle-panel .caret {
   transform: rotate(180deg);
+}
+
+/* Sóng âm thẻ Voice */
+.voice-bars i {
+  transform-origin: center;
+  transform: scaleY(0.35);
+  animation: voiceWave 0.95s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.voice-card.is-playing .voice-bars i {
+  animation-play-state: running;
+}
+
+.voice-card.is-playing .voice-bars i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.voice-card.is-playing .voice-bars i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.voice-card.is-playing .voice-bars i:nth-child(4) {
+  animation-delay: 0.12s;
+}
+
+.voice-card.is-playing .voice-bars i:nth-child(5) {
+  animation-delay: 0.26s;
+}
+
+.voice-card.is-playing {
+  border-color: var(--glass-border-strong);
+  box-shadow: 0 14px 36px var(--accent-glow), var(--glass-inset);
+}
+
+/* Nút sao chép hồ sơ */
+.frosted-cta-pill.is-copied {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 24px var(--accent-glow), var(--glass-inset);
 }
 
 /* Modal Lightbox */
