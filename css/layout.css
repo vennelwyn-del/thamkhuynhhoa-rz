@@ -314,7 +314,7 @@
 }
 
 .nav-container {
-  max-width: var(--container-max);
+  max-width: 1320px; /* mở rộng từ 1220px lên 1320px */
   height: var(--nav-height);
   margin: 0 auto;
   padding-inline: max(16px, var(--safe-left)) max(16px, var(--safe-right));
@@ -329,6 +329,7 @@
   align-items: center;
   gap: 10px;
   min-width: 0;
+  flex-shrink: 0; /* không cho ép co tên nhân vật */
 }
 
 .nav-gate-btn {
@@ -393,6 +394,7 @@
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--text-muted);
+  white-space: nowrap; /* không cho 'Bắc Kinh' rớt xuống dòng */
 }
 
 .nav-links {
