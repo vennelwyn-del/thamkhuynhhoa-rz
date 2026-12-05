@@ -1,43 +1,42 @@
 /* ==========================================================================
    FILE 2/11 · css/theme.css
-   Thẩm Khuynh Hòa (沈倾禾) · Hệ Thống Biến Màu, Light/Dark & Typography
+   Thẩm Khuynh Hòa (沈倾禾) · Vật Liệu Kính Bóng Mờ Cao Cấp & 8 Màu Gốc
    ========================================================================== */
 
 :root {
   /* ------------------------------------------------------------------
      1. BẢNG 8 MÀU GỐC (TỪ PALETTE TỬ VỤ / COCKTAIL QUỐC MẬU)
   ------------------------------------------------------------------ */
-  --swatch-frost: #F5F5F7;     /* Trắng sương kính */
-  --swatch-mist: #C1C0D3;      /* Tím oải hương nhạt */
-  --swatch-amethyst: #7C769D;  /* Tím khói thạch anh */
-  --swatch-plum: #524A77;      /* Tím mận đậm */
-  --swatch-midnight: #2F2B49;  /* Chàm tím đêm */
-  --swatch-silver: #DCDCE0;    /* Bạc lạnh */
-  --swatch-ash: #828287;       /* Xám tro */
-  --swatch-obsidian: #131316;  /* Đen obsidian */
+  --swatch-frost: #F5F5F7;
+  --swatch-mist: #C1C0D3;
+  --swatch-amethyst: #7C769D;
+  --swatch-plum: #524A77;
+  --swatch-midnight: #2F2B49;
+  --swatch-silver: #DCDCE0;
+  --swatch-ash: #828287;
+  --swatch-obsidian: #131316;
 
   /* ------------------------------------------------------------------
-     2. TYPOGRAPHY (TỐI ƯU TIẾNG VIỆT & CHỮ HÁN TRÊN MỌI HỆ ĐIỀU HÀNH)
+     2. TYPOGRAPHY TỐI GIẢN · SANG TRỌNG · DỄ ĐỌC ĐA THIẾT BỊ
   ------------------------------------------------------------------ */
-  --font-display: "Cormorant Garamond", "Noto Serif", Georgia, "Times New Roman", serif;
-  --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: "Cormorant Garamond", "Noto Serif", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Fluid Type Scale cho Desktop, Tablet, Android & iOS */
-  --text-xs: clamp(0.75rem, 0.71rem + 0.16vw, 0.8125rem);
-  --text-sm: clamp(0.84rem, 0.80rem + 0.18vw, 0.92rem);
-  --text-base: clamp(0.95rem, 0.92rem + 0.18vw, 1.02rem);
-  --text-lg: clamp(1.08rem, 1.02rem + 0.30vw, 1.24rem);
-  --text-xl: clamp(1.32rem, 1.18rem + 0.70vw, 1.75rem);
-  --text-2xl: clamp(1.75rem, 1.45rem + 1.45vw, 2.65rem);
-  --text-hero: clamp(2.35rem, 1.85rem + 2.5vw, 4.1rem);
+  --text-xs: clamp(0.74rem, 0.71rem + 0.14vw, 0.81rem);
+  --text-sm: clamp(0.84rem, 0.80rem + 0.16vw, 0.91rem);
+  --text-base: clamp(0.94rem, 0.91rem + 0.16vw, 1.01rem);
+  --text-lg: clamp(1.06rem, 1.00rem + 0.28vw, 1.22rem);
+  --text-xl: clamp(1.30rem, 1.15rem + 0.65vw, 1.70rem);
+  --text-2xl: clamp(1.68rem, 1.42rem + 1.30vw, 2.45rem);
+  --text-hero: clamp(2.25rem, 1.80rem + 2.30vw, 3.85rem);
 
   /* ------------------------------------------------------------------
-     3. KÍCH THƯỚC KHUNG, KHOẢNG CÁCH & SAFE AREA (IPHONE / ANDROID)
+     3. KÍCH THƯỚC KHUNG & SAFE AREA (LAP/PC, ANDROID, IOS)
   ------------------------------------------------------------------ */
-  --container-max: 1220px;
-  --nav-height: 68px;
-  --bottom-nav-height: 64px;
+  --container-max: 1200px;
+  --nav-height: 64px;
+  --bottom-nav-height: 62px;
   --tap-min: 44px;
 
   --safe-top: env(safe-area-inset-top, 0px);
@@ -45,13 +44,16 @@
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
 
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-xl: 28px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 30px;
   --radius-pill: 9999px;
 
-  /* Tốc độ chuyển động */
+  /* Thông số kính bóng mờ */
+  --glass-blur: blur(28px) saturate(145%);
+  --glass-blur-soft: blur(20px) saturate(135%);
+
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --trans-fast: 180ms var(--ease-out);
   --trans-base: 280ms var(--ease-out);
@@ -59,138 +61,140 @@
 }
 
 /* ==========================================================================
-   CHẾ ĐỘ TỐI MẶC ĐỊNH · ĐÊM QUỐC MẬU (DARK MODE)
-   ========================================================================== */
+   CHẾ ĐỘ TỐI · ĐÊM CĂN HỘ QUỐC MẬU (DARK FROSTED GLASS)
+========================================================================== */
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
 
   --bg-page: #131316;
-  --bg-alt: #18171E;
-  --bg-elevated: #1D1B28;
-  --bg-surface: rgba(47, 43, 73, 0.26);
-  --bg-surface-strong: rgba(31, 29, 44, 0.88);
-  --bg-glass: rgba(24, 23, 33, 0.72);
-  --bg-glass-hover: rgba(47, 43, 73, 0.48);
-  --bg-nav: rgba(19, 19, 22, 0.84);
-  --bg-gate: radial-gradient(circle at 75% 18%, rgba(82, 74, 119, 0.38) 0%, rgba(47, 43, 73, 0.24) 36%, #131316 82%);
+  --bg-fallback-gradient:
+    radial-gradient(circle at 78% 18%, rgba(82, 74, 119, 0.42) 0%, transparent 48%),
+    radial-gradient(circle at 18% 72%, rgba(47, 43, 73, 0.48) 0%, transparent 52%),
+    linear-gradient(160deg, #131316 0%, #1B1927 52%, #131316 100%);
+  --video-scrim: rgba(19, 19, 22, 0.42);
+  --gate-scrim: rgba(19, 19, 22, 0.50);
+
+  /* Kính bóng mờ bán trong suốt để nền video xuyên nhẹ qua */
+  --bg-glass: rgba(27, 25, 38, 0.36);
+  --bg-glass-strong: rgba(24, 22, 34, 0.52);
+  --bg-glass-hover: rgba(47, 43, 73, 0.46);
+  --bg-glass-inner: rgba(255, 255, 255, 0.05);
+  --bg-nav: rgba(19, 19, 22, 0.44);
+  --bg-drawer: rgba(22, 21, 31, 0.78);
 
   --text-primary: #F5F5F7;
-  --text-secondary: #C1C0D3;
-  --text-muted: #9D9CA8;
+  --text-secondary: #DCDCE0;
+  --text-muted: #B6B5C6;
   --text-ash: #828287;
-  --text-silver: #DCDCE0;
   --text-on-accent: #F5F5F7;
 
   --accent-primary: #7C769D;
   --accent-strong: #C1C0D3;
   --accent-deep: #524A77;
   --accent-midnight: #2F2B49;
-  --accent-soft: rgba(124, 118, 157, 0.18);
-  --accent-soft-strong: rgba(82, 74, 119, 0.36);
+  --accent-soft: rgba(193, 192, 211, 0.14);
+  --accent-soft-strong: rgba(124, 118, 157, 0.32);
 
-  --border-subtle: rgba(193, 192, 211, 0.14);
-  --border-medium: rgba(193, 192, 211, 0.24);
-  --border-strong: rgba(124, 118, 157, 0.52);
+  /* Viền kính sáng mảnh & ánh phản quang trên mép kính */
+  --glass-border: rgba(245, 245, 247, 0.22);
+  --glass-border-subtle: rgba(245, 245, 247, 0.14);
+  --glass-border-strong: rgba(193, 192, 211, 0.46);
+  --glass-highlight: inset 0 1px 0 rgba(245, 245, 247, 0.22);
 
-  --input-bg: rgba(19, 19, 22, 0.68);
-  --input-border: rgba(193, 192, 211, 0.22);
+  --input-bg: rgba(19, 19, 22, 0.34);
+  --input-border: rgba(245, 245, 247, 0.20);
   --input-focus: #C1C0D3;
 
-  --btn-primary-bg: linear-gradient(135deg, #524A77 0%, #7C769D 100%);
-  --btn-primary-hover: linear-gradient(135deg, #62598C 0%, #8E88AF 100%);
+  --btn-primary-bg: linear-gradient(135deg, rgba(82, 74, 119, 0.86) 0%, rgba(124, 118, 157, 0.82) 100%);
+  --btn-primary-hover: linear-gradient(135deg, rgba(98, 89, 140, 0.94) 0%, rgba(142, 136, 175, 0.90) 100%);
   --btn-primary-text: #F5F5F7;
 
-  --btn-secondary-bg: rgba(47, 43, 73, 0.42);
-  --btn-secondary-hover: rgba(82, 74, 119, 0.52);
+  --btn-secondary-bg: rgba(245, 245, 247, 0.08);
+  --btn-secondary-hover: rgba(245, 245, 247, 0.16);
   --btn-secondary-text: #F5F5F7;
 
-  --hud-bg: rgba(19, 19, 24, 0.85);
-  --hud-border: rgba(124, 118, 157, 0.34);
+  --pin-edge: rgba(220, 220, 224, 0.34);
+  --pin-edge-active: #F5F5F7;
+  --pin-node-bg: rgba(28, 26, 40, 0.56);
 
-  --pin-edge: rgba(193, 192, 211, 0.26);
-  --pin-edge-active: #C1C0D3;
-  --pin-node-bg: rgba(29, 27, 40, 0.92);
+  --snow-color: rgba(245, 245, 247, 0.52);
 
-  --snow-color: rgba(245, 245, 247, 0.55);
-
-  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.58);
-  --shadow-glow: 0 0 28px rgba(124, 118, 157, 0.25);
+  --shadow-glass: 0 14px 38px rgba(0, 0, 0, 0.34);
+  --shadow-glass-sm: 0 6px 20px rgba(0, 0, 0, 0.24);
+  --shadow-glow: 0 0 26px rgba(124, 118, 157, 0.26);
 }
 
 /* ==========================================================================
-   CHẾ ĐỘ SÁNG · TUYẾT BAN NGÀY BẮC KINH (LIGHT MODE)
-   ========================================================================== */
+   CHẾ ĐỘ SÁNG · SÁNG SƯƠNG KÍNH CĂN HỘ (LIGHT FROSTED GLASS)
+========================================================================== */
 [data-theme="light"] {
   color-scheme: light;
 
-  --bg-page: #F5F5F7;
-  --bg-alt: #ECECF1;
-  --bg-elevated: #FFFFFF;
-  --bg-surface: rgba(220, 220, 224, 0.42);
-  --bg-surface-strong: rgba(255, 255, 255, 0.92);
-  --bg-glass: rgba(255, 255, 255, 0.78);
-  --bg-glass-hover: rgba(220, 220, 224, 0.72);
-  --bg-nav: rgba(245, 245, 247, 0.88);
-  --bg-gate: radial-gradient(circle at 75% 18%, rgba(193, 192, 211, 0.55) 0%, rgba(220, 220, 224, 0.48) 38%, #F5F5F7 85%);
+  --bg-page: #ECECF1;
+  --bg-fallback-gradient:
+    radial-gradient(circle at 80% 18%, rgba(193, 192, 211, 0.65) 0%, transparent 48%),
+    radial-gradient(circle at 18% 72%, rgba(220, 220, 224, 0.72) 0%, transparent 52%),
+    linear-gradient(160deg, #F5F5F7 0%, #DCDCE0 55%, #F5F5F7 100%);
+  --video-scrim: rgba(245, 245, 247, 0.34);
+  --gate-scrim: rgba(245, 245, 247, 0.42);
+
+  /* Kính sương trắng trong trẻo kiểu căn hộ ban ngày */
+  --bg-glass: rgba(245, 245, 247, 0.44);
+  --bg-glass-strong: rgba(255, 255, 255, 0.62);
+  --bg-glass-hover: rgba(255, 255, 255, 0.66);
+  --bg-glass-inner: rgba(255, 255, 255, 0.36);
+  --bg-nav: rgba(245, 245, 247, 0.52);
+  --bg-drawer: rgba(245, 245, 247, 0.84);
 
   --text-primary: #131316;
   --text-secondary: #2F2B49;
   --text-muted: #524A77;
-  --text-ash: #64646B;
-  --text-silver: #2F2B49;
+  --text-ash: #6A6A72;
   --text-on-accent: #F5F5F7;
 
   --accent-primary: #524A77;
   --accent-strong: #2F2B49;
   --accent-deep: #2F2B49;
   --accent-midnight: #2F2B49;
-  --accent-soft: rgba(82, 74, 119, 0.11);
-  --accent-soft-strong: rgba(82, 74, 119, 0.19);
+  --accent-soft: rgba(82, 74, 119, 0.12);
+  --accent-soft-strong: rgba(82, 74, 119, 0.20);
 
-  --border-subtle: rgba(47, 43, 73, 0.13);
-  --border-medium: rgba(47, 43, 73, 0.22);
-  --border-strong: rgba(82, 74, 119, 0.46);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-border-subtle: rgba(47, 43, 73, 0.14);
+  --glass-border-strong: rgba(82, 74, 119, 0.42);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 
-  --input-bg: rgba(255, 255, 255, 0.94);
-  --input-border: rgba(82, 74, 119, 0.24);
+  --input-bg: rgba(255, 255, 255, 0.52);
+  --input-border: rgba(47, 43, 73, 0.18);
   --input-focus: #524A77;
 
-  --btn-primary-bg: linear-gradient(135deg, #2F2B49 0%, #524A77 100%);
-  --btn-primary-hover: linear-gradient(135deg, #3C375D 0%, #655C90 100%);
+  --btn-primary-bg: linear-gradient(135deg, rgba(47, 43, 73, 0.90) 0%, rgba(82, 74, 119, 0.88) 100%);
+  --btn-primary-hover: linear-gradient(135deg, rgba(60, 55, 93, 0.95) 0%, rgba(101, 92, 144, 0.94) 100%);
   --btn-primary-text: #F5F5F7;
 
-  --btn-secondary-bg: rgba(220, 220, 224, 0.65);
-  --btn-secondary-hover: rgba(193, 192, 211, 0.65);
+  --btn-secondary-bg: rgba(255, 255, 255, 0.44);
+  --btn-secondary-hover: rgba(255, 255, 255, 0.70);
   --btn-secondary-text: #131316;
 
-  --hud-bg: rgba(255, 255, 255, 0.9);
-  --hud-border: rgba(82, 74, 119, 0.25);
-
-  --pin-edge: rgba(82, 74, 119, 0.28);
+  --pin-edge: rgba(47, 43, 73, 0.34);
   --pin-edge-active: #2F2B49;
-  --pin-node-bg: rgba(255, 255, 255, 0.95);
+  --pin-node-bg: rgba(255, 255, 255, 0.62);
 
-  --snow-color: rgba(124, 118, 157, 0.42);
+  --snow-color: rgba(124, 118, 157, 0.38);
 
-  --shadow-sm: 0 4px 14px rgba(47, 43, 73, 0.08);
-  --shadow-md: 0 12px 30px rgba(47, 43, 73, 0.11);
-  --shadow-lg: 0 22px 52px rgba(47, 43, 73, 0.15);
-  --shadow-glow: 0 0 24px rgba(82, 74, 119, 0.16);
+  --shadow-glass: 0 12px 34px rgba(47, 43, 73, 0.12);
+  --shadow-glass-sm: 0 6px 18px rgba(47, 43, 73, 0.08);
+  --shadow-glow: 0 0 22px rgba(82, 74, 119, 0.16);
 }
 
-/* ==========================================================================
-   CHẾ ĐỘ TỬ VỤ NOIR (TÔN VINH BỘ LỌC ẢNH LY MARTINI TÍM)
-   ========================================================================== */
 [data-noir="on"] body {
-  filter: contrast(1.06) saturate(0.86);
+  filter: contrast(1.06) saturate(0.84);
 }
 
 /* ==========================================================================
-   BASE RESET & CHUẨN HIỂN THỊ LAP/PC, ANDROID, IOS
-   ========================================================================== */
+   BASE RESET & CHUẨN ĐA THIẾT BỊ (LAP/PC, ANDROID, IOS)
+========================================================================== */
 *,
 *::before,
 *::after {
@@ -202,7 +206,7 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-height) + var(--safe-top) + 16px);
+  scroll-padding-top: calc(var(--nav-height) + var(--safe-top) + 18px);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   overflow-x: clip;
@@ -222,14 +226,12 @@ body {
   transition: background-color var(--trans-base), color var(--trans-base);
 }
 
-/* Khóa cuộn khi đang mở Gate Intro hoặc Mobile Drawer */
 body.gate-locked,
 body.drawer-open {
   overflow: hidden;
   touch-action: none;
 }
 
-/* Ngăn iOS Safari phóng to màn hình khi chạm vào ô nhập liệu */
 input,
 textarea,
 select {
@@ -262,18 +264,17 @@ ol {
 }
 
 img,
-svg {
+svg,
+video {
   display: block;
   max-width: 100%;
 }
 
-/* Vòng focus rõ ràng cho người dùng bàn phím / PC */
 :focus-visible {
   outline: 2px solid var(--accent-strong);
   outline-offset: 3px;
 }
 
-/* Tiện ích bỏ qua tới nội dung chính */
 .skip-link {
   position: fixed;
   top: -120px;
@@ -284,51 +285,43 @@ svg {
   background: var(--accent-deep);
   color: var(--swatch-frost);
   font-size: var(--text-sm);
-  font-weight: 600;
-  transition: top var(--trans-fast);
 }
 
 .skip-link:focus {
   top: calc(12px + var(--safe-top));
 }
 
-/* Thanh cuộn tinh gọn cho Desktop */
 @media (hover: hover) and (pointer: fine) {
   ::-webkit-scrollbar {
-    width: 9px;
+    width: 8px;
     height: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--bg-page);
+    background: transparent;
   }
 
   ::-webkit-scrollbar-thumb {
     background: var(--accent-deep);
     border-radius: 99px;
-    border: 2px solid var(--bg-page);
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--accent-primary);
   }
 }
 
-/* Lớp hỗ trợ hiển thị theo thiết bị */
 .full-width {
   width: 100%;
 }
 
-.hide-xs {
+.hide-xs,
+.hide-sm,
+.hide-md,
+.hide-lg {
   display: inline;
 }
 
-.hide-sm {
-  display: inline;
-}
-
-.hide-md {
-  display: inline;
+@media (max-width: 1120px) {
+  .hide-lg {
+    display: none !important;
+  }
 }
 
 @media (max-width: 960px) {
@@ -343,13 +336,12 @@ svg {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 440px) {
   .hide-xs {
     display: none !important;
   }
 }
 
-/* Chọn văn bản mang tông Tím Khói */
 ::selection {
   background: var(--accent-primary);
   color: var(--swatch-frost);

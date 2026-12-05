@@ -1,10 +1,86 @@
 /* ==========================================================================
    FILE 3/11 · css/layout.css
-   Thẩm Khuynh Hòa (沈倾禾) · Bố Cục Hệ Thống & Responsive Lap/PC, Android, iOS
+   Thẩm Khuynh Hòa (沈倾禾) · Video Nền Toàn Cảnh, Gate & Bố Cục Kính Mờ
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. LỚP PHỦ TOÀN CỤC (TUYẾT RƠI, NOIR OVERLAY & TOAST)
+   1. VIDEO NỀN TOÀN CẢNH SAU GATE (CỐ ĐỊNH PHÍA SAU MỌI LỚP KÍNH)
+-------------------------------------------------------------------------- */
+.video-backdrop-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg-page);
+}
+
+.main-bg-video,
+.gate-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.main-bg-video {
+  opacity: 0;
+  transition: opacity var(--trans-slow);
+}
+
+.main-bg-video.has-video {
+  opacity: 1;
+}
+
+.video-fallback-glow,
+.gate-fallback-bg {
+  position: absolute;
+  inset: 0;
+  background-image: var(--bg-fallback-gradient);
+}
+
+.video-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--video-scrim);
+  transition: background var(--trans-base), opacity var(--trans-base);
+}
+
+/* Khi bật chế độ chỉ xem Video nền (Cinema Mode) */
+body.cinema-mode .top-navbar,
+body.cinema-mode .main-content,
+body.cinema-mode .site-footer,
+body.cinema-mode .mobile-bottom-nav {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+
+body.cinema-mode .video-scrim {
+  opacity: 0.15;
+}
+
+.exit-cinema-btn {
+  position: fixed;
+  top: calc(18px + var(--safe-top));
+  right: max(18px, var(--safe-right));
+  z-index: 90;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--shadow-glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+/* --------------------------------------------------------------------------
+   2. TUYẾT NHẸ, NOIR OVERLAY & TOAST
 -------------------------------------------------------------------------- */
 .ambient-snow {
   position: fixed;
@@ -20,26 +96,12 @@
   z-index: 2;
   pointer-events: none;
   opacity: 0;
-  background:
-    radial-gradient(circle at 50% 35%, rgba(124, 118, 157, 0.08) 0%, rgba(19, 19, 22, 0.42) 100%),
-    repeating-linear-gradient(
-      0deg,
-      rgba(245, 245, 247, 0.015) 0px,
-      rgba(245, 245, 247, 0.015) 1px,
-      transparent 1px,
-      transparent 3px
-    );
-  mix-blend-mode: multiply;
+  background: radial-gradient(circle at 50% 35%, rgba(124, 118, 157, 0.08) 0%, rgba(19, 19, 22, 0.36) 100%);
   transition: opacity var(--trans-base);
 }
 
 [data-noir="on"] .noir-overlay {
   opacity: 1;
-}
-
-[data-theme="light"][data-noir="on"] .noir-overlay {
-  background:
-    radial-gradient(circle at 50% 35%, rgba(82, 74, 119, 0.08) 0%, rgba(47, 43, 73, 0.24) 100%);
 }
 
 .toast-region {
@@ -67,7 +129,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. GATE INTRO · MÀN MỞ ĐẦU QUỐC MẬU CBD
+   3. GATE INTRO · SẢNH CHỜ CĂN HỘ QUỐC MẬU (VIDEO + KÍNH MỜ)
 -------------------------------------------------------------------------- */
 .gate-intro {
   position: fixed;
@@ -75,8 +137,6 @@
   z-index: 80;
   height: 100dvh;
   width: 100%;
-  background: var(--bg-page);
-  background-image: var(--bg-gate);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
@@ -90,17 +150,26 @@
   transform: scale(1.02);
 }
 
-.gate-backdrop {
+.gate-video-wrap {
   position: fixed;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.52) 10%, transparent 78%);
-  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.52) 10%, transparent 78%);
-  opacity: 0.45;
+}
+
+.gate-video {
+  opacity: 0;
+  transition: opacity var(--trans-slow);
+}
+
+.gate-video.has-video {
+  opacity: 1;
+}
+
+.gate-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--gate-scrim);
 }
 
 .gate-inner {
@@ -112,12 +181,12 @@
   padding:
     calc(20px + var(--safe-top))
     max(20px, var(--safe-right))
-    calc(36px + var(--safe-bottom))
+    calc(34px + var(--safe-bottom))
     max(20px, var(--safe-left));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(22px, 3.6vh, 42px);
+  gap: clamp(20px, 3.4vh, 38px);
 }
 
 .gate-top {
@@ -125,13 +194,19 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .gate-brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  border: 1px solid var(--glass-border-subtle);
+  backdrop-filter: var(--glass-blur-soft);
+  -webkit-backdrop-filter: var(--glass-blur-soft);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   letter-spacing: 0.08em;
@@ -140,13 +215,13 @@
 
 .gate-brand-cn {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .gate-divider {
-  opacity: 0.5;
+  opacity: 0.45;
 }
 
 .gate-top-actions {
@@ -157,8 +232,9 @@
 }
 
 .gate-hero {
-  max-width: 780px;
+  max-width: 760px;
   margin: 0 auto;
+  padding: clamp(24px, 4vw, 38px);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -169,21 +245,15 @@
 .gate-eyebrow {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.14em;
   color: var(--accent-strong);
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  border: 1px solid var(--border-subtle);
 }
 
 .gate-title {
   font-family: var(--font-display);
   font-size: var(--text-hero);
   font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+  line-height: 1.06;
   color: var(--text-primary);
   display: flex;
   flex-direction: column;
@@ -191,43 +261,17 @@
 }
 
 .gate-subtitle-cn {
-  font-size: clamp(1rem, 0.9rem + 0.7vw, 1.45rem);
+  font-size: clamp(0.98rem, 0.9rem + 0.6vw, 1.38rem);
   font-weight: 500;
   letter-spacing: 0.14em;
   color: var(--text-secondary);
 }
 
 .gate-quote {
-  max-width: 680px;
+  max-width: 620px;
   font-size: var(--text-base);
-  line-height: 1.7;
+  line-height: 1.72;
   color: var(--text-secondary);
-  background: var(--bg-glass);
-  border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--accent-primary);
-  padding: 16px 20px;
-  border-radius: var(--radius-md);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.gate-palette-strip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-glass);
-  border: 1px solid var(--border-subtle);
-}
-
-.swatch-dot {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--sw);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
 }
 
 .gate-cta-row {
@@ -235,12 +279,11 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
-/* Bento Index 6 thẻ trên Gate Intro */
 .gate-bento {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -254,21 +297,15 @@
   align-items: flex-start;
   text-align: left;
   gap: 5px;
-  min-height: 112px;
+  min-height: 98px;
   padding: 14px;
-  border-radius: var(--radius-md);
-  background: var(--bg-glass);
-  border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition: transform var(--trans-fast), border-color var(--trans-fast), background var(--trans-fast), box-shadow var(--trans-fast);
+  transition: transform var(--trans-fast), border-color var(--trans-fast), background var(--trans-fast);
 }
 
 .gate-bento-card:hover {
   transform: translateY(-3px);
-  border-color: var(--border-strong);
+  border-color: var(--glass-border-strong);
   background: var(--bg-glass-hover);
-  box-shadow: var(--shadow-glow);
 }
 
 @media (max-width: 1080px) {
@@ -292,15 +329,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
-
-  .gate-bento-card {
-    min-height: 98px;
-    padding: 12px;
-  }
 }
 
 /* --------------------------------------------------------------------------
-   3. STICKY TOP NAVBAR & MOBILE DRAWER
+   4. THANH ĐIỀU HƯỚNG KÍNH BÓNG MỜ & DRAWER MOBILE
 -------------------------------------------------------------------------- */
 .top-navbar {
   position: sticky;
@@ -308,80 +340,79 @@
   z-index: 40;
   padding-top: var(--safe-top);
   background: var(--bg-nav);
-  border-bottom: 1px solid var(--border-subtle);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border-bottom: 1px solid var(--glass-border-subtle);
+  box-shadow: var(--glass-highlight);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  transition: opacity var(--trans-base), transform var(--trans-base);
 }
 
 .nav-container {
-  max-width: 1320px; /* mở rộng từ 1220px lên 1320px */
+  max-width: var(--container-max);
   height: var(--nav-height);
   margin: 0 auto;
   padding-inline: max(16px, var(--safe-left)) max(16px, var(--safe-right));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .nav-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
-  flex-shrink: 0; /* không cho ép co tên nhân vật */
 }
 
+.nav-site-btn,
 .nav-gate-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   min-height: 36px;
-  padding: 6px 11px;
+  padding: 6px 12px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  border: 1px solid var(--glass-border-subtle);
+  background: var(--bg-glass-inner);
   font-size: var(--text-xs);
+  font-weight: 500;
   color: var(--text-secondary);
-  transition: background var(--trans-fast), border-color var(--trans-fast);
+  white-space: nowrap;
+  transition: all var(--trans-fast);
 }
 
+.nav-site-btn:hover,
 .nav-gate-btn:hover {
-  background: var(--accent-soft);
-  border-color: var(--border-strong);
+  background: var(--accent-soft-strong);
+  border-color: var(--glass-border-strong);
   color: var(--text-primary);
 }
 
 .nav-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
+  margin-left: 2px;
 }
 
 .brand-hanzi {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 5px 9px;
+  padding: 4px 9px;
   border-radius: var(--radius-sm);
   background: var(--accent-soft-strong);
-  border: 1px solid var(--border-medium);
+  border: 1px solid var(--glass-border-subtle);
   font-family: var(--font-display);
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
 }
 
 .brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-  min-width: 0;
-}
-
-.brand-text strong {
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--text-primary);
@@ -390,21 +421,14 @@
   text-overflow: ellipsis;
 }
 
-.brand-text small {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  white-space: nowrap; /* không cho 'Bắc Kinh' rớt xuống dòng */
-}
-
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
 }
 
 .nav-link {
-  padding: 8px 11px;
+  padding: 7px 10px;
   border-radius: var(--radius-pill);
   font-size: var(--text-xs);
   font-weight: 500;
@@ -426,7 +450,7 @@
 .nav-controls {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
@@ -434,13 +458,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 38px;
-  min-width: 38px;
-  padding: 6px 12px;
+  gap: 5px;
+  min-height: 36px;
+  min-width: 36px;
+  padding: 6px 11px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  border: 1px solid var(--glass-border-subtle);
+  background: var(--bg-glass-inner);
   font-size: var(--text-xs);
   font-weight: 500;
   color: var(--text-secondary);
@@ -449,7 +473,7 @@
 
 .nav-ctrl-btn:hover,
 .nav-ctrl-btn[aria-pressed="true"] {
-  border-color: var(--border-strong);
+  border-color: var(--glass-border-strong);
   background: var(--accent-soft-strong);
   color: var(--text-primary);
 }
@@ -463,20 +487,19 @@
   width: var(--tap-min);
   height: var(--tap-min);
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  border: 1px solid var(--glass-border-subtle);
+  background: var(--bg-glass-inner);
 }
 
 .nav-hamburger span {
   display: block;
   width: 18px;
-  height: 1.8px;
+  height: 1.6px;
   border-radius: 2px;
   background: var(--text-primary);
-  transition: transform var(--trans-fast), opacity var(--trans-fast);
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1120px) {
   .nav-links {
     display: none;
   }
@@ -488,11 +511,11 @@
 
 @media (max-width: 480px) {
   .nav-container {
-    gap: 8px;
+    gap: 6px;
   }
 
-  .brand-text small {
-    display: none;
+  .nav-site-btn {
+    padding: 6px 10px;
   }
 
   .nav-ctrl-btn {
@@ -500,14 +523,14 @@
   }
 }
 
-/* Mobile Slide Drawer */
+/* Mobile Drawer */
 .mobile-drawer-backdrop {
   position: fixed;
   inset: 0;
   z-index: 55;
-  background: rgba(13, 12, 18, 0.62);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(13, 12, 18, 0.56);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .mobile-drawer {
@@ -516,10 +539,12 @@
   right: 0;
   bottom: 0;
   z-index: 60;
-  width: min(86vw, 340px);
-  background: var(--bg-elevated);
-  border-left: 1px solid var(--border-medium);
-  box-shadow: var(--shadow-lg);
+  width: min(86vw, 330px);
+  background: var(--bg-drawer);
+  border-left: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-glass);
   padding:
     calc(18px + var(--safe-top))
     max(18px, var(--safe-right))
@@ -527,7 +552,7 @@
     18px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
   transform: translateX(102%);
   transition: transform var(--trans-base);
 }
@@ -541,7 +566,7 @@
   align-items: center;
   justify-content: space-between;
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--glass-border-subtle);
 }
 
 .drawer-title {
@@ -555,9 +580,8 @@
   width: var(--tap-min);
   height: var(--tap-min);
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  font-size: 1.05rem;
+  border: 1px solid var(--glass-border-subtle);
+  background: var(--bg-glass-inner);
 }
 
 .drawer-nav {
@@ -575,10 +599,9 @@
   min-height: var(--tap-min);
   padding: 10px 14px;
   border-radius: var(--radius-md);
-  border: 1px solid transparent;
-  background: var(--bg-surface);
+  border: 1px solid var(--glass-border-subtle);
+  background: var(--bg-glass-inner);
   font-size: var(--text-sm);
-  font-weight: 500;
   color: var(--text-secondary);
 }
 
@@ -590,27 +613,28 @@
 
 .drawer-link.active,
 .drawer-link:hover {
-  border-color: var(--border-strong);
+  border-color: var(--glass-border-strong);
   background: var(--accent-soft-strong);
   color: var(--text-primary);
 }
 
+.drawer-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 /* --------------------------------------------------------------------------
-   4. CẤU TRÚC SECTION CHÍNH & CÁC LƯỚI NỘI DUNG (GRIDS)
+   5. NỘI DUNG CHÍNH & LƯỚI THOÁNG KIỂU CĂN HỘ CAO CẤP
 -------------------------------------------------------------------------- */
 .main-content {
   position: relative;
   z-index: 3;
+  transition: opacity var(--trans-base), transform var(--trans-base);
 }
 
 .section-block {
-  padding-block: clamp(46px, 6.5vw, 88px);
-}
-
-.section-alt {
-  background: var(--bg-alt);
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  padding-block: clamp(44px, 6vw, 82px);
 }
 
 .section-container {
@@ -620,26 +644,35 @@
 }
 
 .section-header {
-  max-width: 820px;
-  margin-bottom: clamp(24px, 3.6vw, 40px);
+  max-width: 780px;
+  margin-bottom: clamp(22px, 3vw, 34px);
+}
+
+.glass-header-pill {
+  padding: 20px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--shadow-glass-sm);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
 }
 
 .section-eyebrow {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--accent-strong);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .section-title {
   font-family: var(--font-display);
   font-size: var(--text-2xl);
   font-weight: 600;
-  line-height: 1.18;
+  line-height: 1.16;
   color: var(--text-primary);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .title-hanzi {
@@ -649,67 +682,73 @@
 }
 
 .section-lead {
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
   color: var(--text-secondary);
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
-/* Section 01: Dossier Layout (Chân dung trái + Đặc điểm phải) */
 .dossier-layout {
   display: grid;
-  grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: minmax(290px, 370px) minmax(0, 1fr);
+  gap: 22px;
   align-items: start;
 }
 
 .dossier-details {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   min-width: 0;
 }
 
-/* Section 02: Lounge Split (Voice + Web Audio Soundboard) */
 .lounge-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: 24px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 22px;
   align-items: start;
 }
 
-/* Section 04: Grid 7 NPC */
-.npc-grid {
+.places-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
-  margin-top: 20px;
-  margin-bottom: 28px;
 }
 
-/* Section 06: Generator & Output Split */
+.npc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
 .generator-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-  gap: 24px;
+  gap: 22px;
   align-items: start;
 }
 
 .output-column {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 18px;
   min-width: 0;
 }
 
 @media (max-width: 1023px) {
   .dossier-layout,
   .lounge-split,
-  .generator-grid {
+  .generator-grid,
+  .places-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 640px) {
+  .glass-header-pill {
+    padding: 16px 18px;
+  }
+
   .npc-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
@@ -717,22 +756,22 @@
 }
 
 /* --------------------------------------------------------------------------
-   5. FOOTER & MOBILE BOTTOM NAV (ANDROID / IOS THUMB BAR)
+   6. FOOTER & MOBILE BOTTOM NAV
 -------------------------------------------------------------------------- */
 .site-footer {
   position: relative;
   z-index: 3;
-  border-top: 1px solid var(--border-subtle);
-  background: var(--bg-page);
-  padding-block: 28px calc(28px + var(--safe-bottom));
+  padding-block: 22px calc(32px + var(--safe-bottom));
+  transition: opacity var(--trans-base), transform var(--trans-base);
 }
 
 .footer-inner {
+  padding: 18px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 14px;
 }
 
 .footer-brand {
@@ -756,7 +795,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .mobile-bottom-nav {
@@ -765,7 +804,7 @@
 
 @media (max-width: 767px) {
   .site-footer {
-    padding-bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + 26px);
+    padding-bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + 24px);
   }
 
   .mobile-bottom-nav {
@@ -779,9 +818,10 @@
     height: calc(var(--bottom-nav-height) + var(--safe-bottom));
     padding: 6px max(8px, var(--safe-right)) calc(6px + var(--safe-bottom)) max(8px, var(--safe-left));
     background: var(--bg-nav);
-    border-top: 1px solid var(--border-medium);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    transition: opacity var(--trans-base), transform var(--trans-base);
   }
 
   .mb-item {
@@ -791,14 +831,13 @@
     justify-content: center;
     gap: 2px;
     border-radius: var(--radius-sm);
-    font-size: 0.69rem;
+    font-size: 0.68rem;
     font-weight: 500;
     color: var(--text-muted);
-    transition: color var(--trans-fast), background var(--trans-fast);
   }
 
   .mb-icon {
-    font-size: 1rem;
+    font-size: 0.96rem;
     line-height: 1.1;
   }
 
