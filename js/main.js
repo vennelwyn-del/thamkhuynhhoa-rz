@@ -1,11 +1,23 @@
 /* ==========================================================================
    THẨM KHUYNH HÒA — LOGIC TƯƠNG TÁC, GATE VIDEO AUDIO, VOICE & CANVAS TUYẾT
+   (Đã tối ưu đầy đủ cho Android & iOS Safari/WebKit)
    ========================================================================== */
 
 (function () {
   'use strict';
 
   const CONFIG = window.SITE_CONFIG || {};
+
+  // Kiểm tra trình duyệt có cho phép chỉnh volume bằng JS không (iOS khóa read-only = 1)
+  const canControlMediaVolume = (() => {
+    try {
+      const probe = document.createElement('audio');
+      probe.volume = 0.5;
+      return Math.abs(probe.volume - 0.5) < 0.01;
+    } catch (err) {
+      return false;
+    }
+  })();
 
   // ========================================================================
   // TIỆN ÍCH CHUNG
@@ -109,6 +121,12 @@
     let fadeFrameId = null;
     let disarmAutoUnmute = null;
 
+    if (video) {
+      video.playsInline = true;
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+    }
+
     function updateSoundButton(isSoundOn, isWaitingTap = false) {
       if (!soundBtn) return;
       const glyph = $('.pill-glyph', soundBtn);
@@ -133,8 +151,8 @@
         fadeFrameId = null;
       }
 
-      if (!video || durationMs <= 0) {
-        if (video) video.volume = toVolume;
+      if (!video || !canControlMediaVolume || durationMs <= 0) {
+        if (video && canControlMediaVolume) video.volume = toVolume;
         if (onComplete) onComplete();
         return;
       }
@@ -163,6 +181,16 @@
       }
     }
 
+    function setVideoMutedState(shouldMute) {
+      if (!video) return;
+      video.muted = shouldMute;
+      if (shouldMute) {
+        video.setAttribute('muted', '');
+      } else {
+        video.removeAttribute('muted');
+      }
+    }
+
     function armAutoUnmute() {
       clearAutoUnmute();
       if (!gate || !video || !videoUrl) return;
@@ -173,35 +201,41 @@
           return;
         }
 
-        // Nếu người dùng bấm thẳng nút rời Gate thì không bật tiếng video đột ngột lúc đang thoát
         if (e.target.closest('#enter-site-btn, #enter-silent-btn')) {
           clearAutoUnmute();
           return;
         }
 
-        // Nếu bấm đúng nút Tiếng video thì để handler riêng của nút xử lý
         if (e.target.closest('#gate-video-sound-btn')) {
           clearAutoUnmute();
           return;
         }
 
         clearAutoUnmute();
-        video.muted = false;
-        video.volume = 0;
+        setVideoMutedState(false);
+        if (canControlMediaVolume) video.volume = 0;
+
         video
           .play()
           .then(() => {
             fadeVideoVolume(targetVolume, 320);
             updateSoundButton(true, false);
           })
-          .catch(() => {});
+          .catch(() => {
+            // Một số bản iOS yêu cầu click trực tiếp thay vì touchend -> tiếp tục gắn nếu chưa mở được
+            setVideoMutedState(true);
+            video.play().catch(() => {});
+          });
       };
 
-      gate.addEventListener('pointerdown', onFirstGateInteraction);
+      // Dùng click + touchend + keydown để tương thích chuẩn gesture trên cả iOS Safari & Android
+      gate.addEventListener('click', onFirstGateInteraction);
+      gate.addEventListener('touchend', onFirstGateInteraction, { passive: true });
       gate.addEventListener('keydown', onFirstGateInteraction);
 
       disarmAutoUnmute = () => {
-        gate.removeEventListener('pointerdown', onFirstGateInteraction);
+        gate.removeEventListener('click', onFirstGateInteraction);
+        gate.removeEventListener('touchend', onFirstGateInteraction);
         gate.removeEventListener('keydown', onFirstGateInteraction);
       };
     }
@@ -216,11 +250,14 @@
           return;
         }
 
-        const currentlySilent = video.muted || video.paused || video.volume === 0;
+        const currentlySilent =
+          video.muted || video.paused || (canControlMediaVolume && video.volume === 0);
+
         if (currentlySilent) {
           userMuted = false;
-          video.muted = false;
-          video.volume = 0;
+          setVideoMutedState(false);
+          if (canControlMediaVolume) video.volume = 0;
+
           video
             .play()
             .then(() => {
@@ -228,12 +265,13 @@
               updateSoundButton(true, false);
             })
             .catch(() => {
+              setVideoMutedState(true);
               showToast('Không thể phát tiếng video lúc này.');
             });
         } else {
           userMuted = true;
           fadeVideoVolume(0, 220, () => {
-            video.muted = true;
+            setVideoMutedState(true);
           });
           updateSoundButton(false, false);
         }
@@ -255,8 +293,8 @@
       });
 
       // Thử phát có tiếng ngay khi vào Gate
-      video.muted = false;
-      video.volume = targetVolume;
+      setVideoMutedState(false);
+      if (canControlMediaVolume) video.volume = targetVolume;
 
       const playPromise = video.play();
       if (playPromise && typeof playPromise.then === 'function') {
@@ -265,9 +303,9 @@
             updateSoundButton(true, false);
           })
           .catch(() => {
-            // Trình duyệt chặn tự phát có tiếng khi chưa tương tác -> chạy nền không tiếng và chờ chạm đầu tiên
-            video.muted = true;
-            video.volume = 0;
+            // Trình duyệt chặn tự phát có tiếng khi chưa tương tác -> chạy nền tắt tiếng và chờ chạm đầu tiên
+            setVideoMutedState(true);
+            if (canControlMediaVolume) video.volume = 0;
             video.play().catch(() => {});
             updateSoundButton(false, true);
             armAutoUnmute();
@@ -285,21 +323,23 @@
         if (gateOnly || withMusic) {
           if (!video.muted) {
             fadeVideoVolume(0, 520, () => {
-              video.muted = true;
+              setVideoMutedState(true);
             });
           }
+          updateSoundButton(false, false);
         } else if (!userMuted) {
-          video.muted = false;
+          setVideoMutedState(false);
           video.play().catch(() => {});
           fadeVideoVolume(targetVolume, 400);
+          updateSoundButton(true, false);
         }
       },
       onReturnToGate() {
         if (!video || !videoUrl) return;
 
         if (!userMuted) {
-          video.muted = false;
-          video.volume = 0;
+          setVideoMutedState(false);
+          if (canControlMediaVolume) video.volume = 0;
           video
             .play()
             .then(() => {
@@ -307,6 +347,8 @@
               updateSoundButton(true, false);
             })
             .catch(() => {
+              setVideoMutedState(true);
+              video.play().catch(() => {});
               updateSoundButton(false, true);
               armAutoUnmute();
             });
@@ -317,7 +359,7 @@
       muteForMedia() {
         if (!video || video.muted) return;
         fadeVideoVolume(0, 320, () => {
-          video.muted = true;
+          setVideoMutedState(true);
         });
         updateSoundButton(false, false);
       }
@@ -421,7 +463,7 @@
             }
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
       );
     }
 
@@ -726,7 +768,7 @@
   }
 
   // ========================================================================
-  // 9. TRÌNH PHÁT AUDIO TRÊN THANH HEADER (DROPDOWN + HẠ ÂM KHI VOICE PHÁT)
+  // 9. TRÌNH PHÁT AUDIO TRÊN THANH HEADER (TƯƠNG THÍCH ANDROID & iOS)
   // ========================================================================
   function createRadioController(videoAudioController) {
     const dock = $('#radio-dock');
@@ -751,9 +793,14 @@
     let isSeeking = false;
     let userVolume = Number(volEl ? volEl.value : 0.65) || 0.65;
     let isDucked = false;
+    let pausedByVoice = false;
+
+    if (dock && !canControlMediaVolume) {
+      dock.classList.add('is-volume-locked');
+    }
 
     function applyEffectiveVolume() {
-      if (!audio) return;
+      if (!audio || !canControlMediaVolume) return;
       audio.volume = isDucked ? Math.min(userVolume, 0.14) : userVolume;
     }
 
@@ -806,6 +853,7 @@
     function loadTrack(index, autoPlay = false) {
       if (!tracks.length || !audio) return;
 
+      pausedByVoice = false;
       currentIndex = (index + tracks.length) % tracks.length;
       const track = tracks[currentIndex];
 
@@ -862,6 +910,8 @@
         setDropdownOpen(true);
         return;
       }
+
+      pausedByVoice = false;
 
       if (audio.paused) {
         if (videoAudioController) videoAudioController.muteForMedia();
@@ -928,14 +978,14 @@
       }, { passive: true });
 
       seekEl.addEventListener('input', () => {
-        if (audio.duration) {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
           const preview = (Number(seekEl.value) / 100) * audio.duration;
           if (curTimeEl) curTimeEl.textContent = formatDuration(preview);
         }
       });
 
       const commitSeek = () => {
-        if (audio.duration) {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
           audio.currentTime = (Number(seekEl.value) / 100) * audio.duration;
         }
         isSeeking = false;
@@ -948,11 +998,13 @@
 
     if (audio) {
       audio.addEventListener('loadedmetadata', () => {
-        if (durationEl) durationEl.textContent = formatDuration(audio.duration);
+        if (durationEl && Number.isFinite(audio.duration)) {
+          durationEl.textContent = formatDuration(audio.duration);
+        }
       });
 
       audio.addEventListener('timeupdate', () => {
-        if (!isSeeking && audio.duration && seekEl) {
+        if (!isSeeking && Number.isFinite(audio.duration) && audio.duration > 0 && seekEl) {
           seekEl.value = (audio.currentTime / audio.duration) * 100;
           if (curTimeEl) curTimeEl.textContent = formatDuration(audio.currentTime);
         }
@@ -973,6 +1025,7 @@
         }
       },
       pause() {
+        pausedByVoice = false;
         if (audio && !audio.paused) {
           audio.pause();
           updatePlayingState(false);
@@ -982,12 +1035,27 @@
         setDropdownOpen(false);
       },
       duckForVoice() {
-        isDucked = true;
-        applyEffectiveVolume();
+        if (canControlMediaVolume) {
+          isDucked = true;
+          applyEffectiveVolume();
+        } else if (audio && !audio.paused) {
+          // Trên iOS không giảm volume được bằng JS -> tạm dừng Radio để Voice không bị đè tiếng
+          pausedByVoice = true;
+          audio.pause();
+          updatePlayingState(false);
+        }
       },
       restoreFromVoice() {
-        isDucked = false;
-        applyEffectiveVolume();
+        if (canControlMediaVolume) {
+          isDucked = false;
+          applyEffectiveVolume();
+        } else if (pausedByVoice && audio) {
+          pausedByVoice = false;
+          audio
+            .play()
+            .then(() => updatePlayingState(true))
+            .catch(() => updatePlayingState(false));
+        }
       }
     };
   }
@@ -1141,7 +1209,7 @@
         }, { passive: true });
 
         seekEl.addEventListener('input', () => {
-          if (activeIdx !== idx || !audio.duration) {
+          if (activeIdx !== idx || !Number.isFinite(audio.duration) || audio.duration <= 0) {
             seekEl.value = 0;
             return;
           }
@@ -1150,7 +1218,7 @@
         });
 
         const commitVoiceSeek = () => {
-          if (activeIdx === idx && audio.duration) {
+          if (activeIdx === idx && Number.isFinite(audio.duration) && audio.duration > 0) {
             audio.currentTime = (Number(seekEl.value) / 100) * audio.duration;
           }
           isSeekingVoice = false;
@@ -1163,14 +1231,22 @@
     });
 
     audio.addEventListener('loadedmetadata', () => {
-      if (activeIdx !== -1 && cards[activeIdx]) {
+      if (activeIdx !== -1 && cards[activeIdx] && Number.isFinite(audio.duration)) {
         const timeEl = $('.voice-time', cards[activeIdx]);
         if (timeEl) timeEl.textContent = formatDuration(audio.duration);
       }
     });
 
     audio.addEventListener('timeupdate', () => {
-      if (isSeekingVoice || activeIdx === -1 || !cards[activeIdx] || !audio.duration) return;
+      if (
+        isSeekingVoice ||
+        activeIdx === -1 ||
+        !cards[activeIdx] ||
+        !Number.isFinite(audio.duration) ||
+        audio.duration <= 0
+      ) {
+        return;
+      }
       const seekEl = $('.voice-seek', cards[activeIdx]);
       const timeEl = $('.voice-time', cards[activeIdx]);
       if (seekEl) seekEl.value = (audio.currentTime / audio.duration) * 100;
@@ -1216,6 +1292,36 @@
   // ========================================================================
   // 11. HƯỚNG DẪN ĐIỀN & MẪU HỒ SƠ USER SẴN ĐỂ SAO CHÉP (Mục 捌 · 笺注)
   // ========================================================================
+  function copyTextSafely(text) {
+    // Dùng phần tử tạm ngoài màn hình để không kích hoạt bàn phím ảo trên iPhone/Android
+    const helper = document.createElement('textarea');
+    helper.value = text;
+    helper.setAttribute('readonly', '');
+    helper.style.position = 'fixed';
+    helper.style.top = '-9999px';
+    helper.style.left = '-9999px';
+    helper.style.fontSize = '16px';
+    helper.style.opacity = '0';
+    document.body.appendChild(helper);
+
+    helper.focus({ preventScroll: true });
+    helper.select();
+    helper.setSelectionRange(0, text.length);
+
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (err) {
+      ok = false;
+    }
+
+    document.body.removeChild(helper);
+    if (window.getSelection) {
+      window.getSelection().removeAllRanges();
+    }
+    return ok;
+  }
+
   function initGuideAndTemplate() {
     const editor = $('#profile-template-editor');
     const toggleEditBtn = $('#toggle-edit-template-btn');
@@ -1271,19 +1377,7 @@
         }
 
         if (!copied) {
-          const prevReadOnly = editor.readOnly;
-          editor.readOnly = false;
-          editor.select();
-          editor.setSelectionRange(0, textToCopy.length);
-          try {
-            copied = document.execCommand('copy');
-          } catch (err) {
-            copied = false;
-          }
-          editor.readOnly = prevReadOnly;
-          if (window.getSelection) {
-            window.getSelection().removeAllRanges();
-          }
+          copied = copyTextSafely(textToCopy);
         }
 
         if (copied) {
@@ -1299,7 +1393,7 @@
 
           showToast('Đã sao chép mẫu hồ sơ vào bộ nhớ tạm.');
         } else {
-          showToast('Trình duyệt không hỗ trợ tự sao chép, bạn hãy chọn toàn bộ rồi nhấn Ctrl + C.');
+          showToast('Trình duyệt không hỗ trợ tự sao chép, bạn hãy chọn toàn bộ rồi copy.');
         }
       });
     }
@@ -1367,7 +1461,7 @@
   }
 
   // ========================================================================
-  // 13. HIỆU ỨNG CON TRỎ & CANVAS TUYẾT RƠI NHIỀU TẦNG
+  // 13. HIỆU ỨNG CON TRỎ & CANVAS TUYẾT RƠI NHIỀU TẦNG (CHUẨN RETINA MOBILE)
   // ========================================================================
   function initCursorGlow() {
     const glow = $('#cursor-glow');
@@ -1423,24 +1517,37 @@
     }
 
     function resize() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     readThemeColors();
     resize();
 
     window.addEventListener('resize', resize);
+    window.addEventListener('orientationchange', () => {
+      setTimeout(resize, 150);
+    });
     window.addEventListener('themechange', () => {
       setTimeout(readThemeColors, 60);
     });
 
-    window.addEventListener('mousemove', (e) => {
-      const norm = (e.clientX / (width || 1)) - 0.5;
-      mouseDrift = norm * 0.65;
-    }, { passive: true });
+    if (window.matchMedia('(hover: hover)').matches) {
+      window.addEventListener('mousemove', (e) => {
+        const norm = (e.clientX / (width || 1)) - 0.5;
+        mouseDrift = norm * 0.65;
+      }, { passive: true });
+    }
 
-    const count = Math.min(115, Math.max(55, Math.floor(window.innerWidth / 15)));
+    const isMobileViewport = width <= 768;
+    const count = isMobileViewport
+      ? Math.min(62, Math.max(36, Math.floor(width / 10)))
+      : Math.min(115, Math.max(60, Math.floor(width / 15)));
+
     const particles = Array.from({ length: count }, (_, idx) => {
       const typeRoll = idx % 10;
       const isOrb = typeRoll === 0;
