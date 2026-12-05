@@ -75,7 +75,7 @@ window.SITE_CONFIG = {
       hanzi: '声 · 03',
       context: 'Trò chuyện',
       title: 'Khác với năm xưa',
-      transcript: 'Hồi trước gặp chị câu dài nhất em nói được là Em chào chị Hòa, lúc nào cũng đứng cách xa cả mét. Kết hôn xong lại đổi sang cái kiểu ăn nói dỗ người thế này, nghe chưa quen tai đâu.',
+      transcript: 'Hồi trước gặp chị câu dài nhất em nói được là "Em chào chị Hòa", lúc nào cũng đứng cách xa cả mét. Kết hôn xong lại đổi sang cái kiểu ăn nói dỗ người thế này, nghe chưa quen tai đâu.',
       src: 'assets/Chars/ThamKhuynhHoa/voice-03.mp3'
     },
     {
