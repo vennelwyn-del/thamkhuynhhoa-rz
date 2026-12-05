@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
   // 1. ĐƯỜNG DẪN WEBSITE CHÍNH & CHATBOT
   links: {
     // Link dẫn về website chính Báo Ứng (góc trên bên trái & chân trang)
-    baoUng: '',
+    baoUng: 'https://vennelwyn-del.github.io/Baoungdoinhau/',
 
     // Link dẫn đến chatbot trên Google AI Studio (nằm trên ảnh chân dung & mục Hướng dẫn)
     aiStudio: ''
@@ -16,7 +16,7 @@ window.SITE_CONFIG = {
   // 2. VIDEO NỀN (Dùng chung cho cả Gate và giao diện chính)
   media: {
     // Ví dụ: 'assets/Chars/ThamKhuynhHoa/video-nen.mp4' hoặc link .mp4 trực tiếp
-    bgVideo: ''
+    bgVideo: 'assets/Chars/ThamKhuynhHoa/bg.mp4'
   },
 
   // 3. ẢNH NHÂN VẬT THẨM KHUYNH HÒA & TRANG PHỤC
