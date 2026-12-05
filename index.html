@@ -1,709 +1,603 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark" data-noir="off">
+<html lang="vi" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#131316" id="meta-theme-color">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="format-detection" content="telephone=no">
-  <title>Thẩm Khuynh Hòa (沈倾禾) · Quốc Mậu CBD, Bắc Kinh</title>
-  <meta name="description" content="Hồ sơ giới thiệu nhân vật Thẩm Khuynh Hòa (沈倾禾) — Quốc Mậu CBD & Hậu Hải, Bắc Kinh.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thẩm Khuynh Hòa — Hồ sơ Bắc Kinh</title>
+  <meta name="description" content="Trang giới thiệu nhân vật Thẩm Khuynh Hòa — Quỹ Nghệ Thuật Kinh Hoa, Bắc Kinh." />
+  <link rel="canonical" href="https://vennelwyn-del.github.io/thamkhuynhhoa-rz/" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vennelwyn-del.github.io/thamkhuynhhoa-rz/" />
+  <meta property="og:title" content="Thẩm Khuynh Hòa — Bắc Kinh" />
+  <meta property="og:description" content="Trang giới thiệu nhân vật Thẩm Khuynh Hòa." />
 
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/animations.css">
+  <!-- Google Fonts: Hỗ trợ tiếng Việt & chữ Hán thanh lịch -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="gate-locked">
-  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+<body class="is-locked">
 
   <!-- =========================================================
-       VIDEO NỀN TOÀN CẢNH SAU GATE (CĂN HỘ CAO CẤP QUỐC MẬU)
-       Bạn có thể gắn link .mp4 trực tiếp vào src="" hoặc cấu hình trong js/data.js
-  ========================================================= -->
-  <div class="video-backdrop-layer" id="main-video-layer" aria-hidden="true">
-    <video id="main-bg-video" class="main-bg-video" autoplay loop muted playsinline preload="metadata">
-      <source src="" type="video/mp4">
+       LỚP NỀN TOÀN TRANG (VIDEO NỀN + ÁNH NƯỚC + TUYẾT RƠI)
+       Dùng chung cho cả Gate và Giao diện chính
+       ========================================================= -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="fallback-atmosphere"></div>
+    <video id="bg-video" class="bg-video" autoplay muted loop playsinline preload="auto">
+      <source id="bg-video-source" src="" type="video/mp4" />
     </video>
-    <div class="video-fallback-glow"></div>
-    <div class="video-scrim"></div>
+    <div class="water-caustics-layer"></div>
+    <div class="backdrop-tint"></div>
+    <canvas id="snow-canvas"></canvas>
   </div>
 
-  <!-- Lớp tuyết nhẹ & Bộ lọc Tử Vụ Noir -->
-  <div id="ambient-snow" class="ambient-snow" aria-hidden="true"></div>
-  <div id="noir-overlay" class="noir-overlay" aria-hidden="true"></div>
-
-  <!-- Nút thoát chế độ chỉ xem video nền -->
-  <button type="button" class="exit-cinema-btn glass-pill" id="exit-cinema-btn" hidden>
-    ✕ Hiện lại giao diện
-  </button>
-
-  <!-- Toast thông báo -->
-  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!-- Thanh tiến trình cuộn & vệt sáng theo con trỏ -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
 
   <!-- =========================================================
-       GATE INTRO · SẢNH CHỜ CĂN HỘ QUỐC MẬU (CÓ VIDEO NỀN)
-  ========================================================= -->
-  <section id="gate-intro" class="gate-intro" aria-label="Màn giới thiệu mở đầu">
-    <div class="gate-video-wrap" aria-hidden="true">
-      <video id="gate-bg-video" class="gate-video" autoplay loop muted playsinline preload="metadata">
-        <source src="" type="video/mp4">
-      </video>
-      <div class="gate-fallback-bg"></div>
-      <div class="gate-scrim"></div>
+       CỔNG MỞ MÀN (GATE OVERLAY)
+       ========================================================= -->
+  <section id="gate-overlay" class="gate-overlay" aria-label="Cổng vào trang giới thiệu">
+    <div class="gate-top-controls">
+      <a class="glass-pill-btn" data-link="baoUng" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="pill-dot"></span>
+        <span>Về Báo Ứng</span>
+      </a>
+      <button id="gate-theme-toggle" class="glass-pill-btn" type="button" aria-label="Đổi chế độ sáng tối">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Chế độ Sáng</span>
+      </button>
     </div>
 
-    <div class="gate-inner">
-      <header class="gate-top">
-        <div class="gate-brand">
-          <span class="gate-brand-cn">沈倾禾</span>
-          <span class="gate-divider">·</span>
-          <span class="gate-brand-en">GUOMAO RESIDENCE · BEIJING</span>
-        </div>
+    <div class="gate-card glass-block">
+      <div class="chinese-corner corner-tl" aria-hidden="true"></div>
+      <div class="chinese-corner corner-tr" aria-hidden="true"></div>
+      <div class="chinese-corner corner-bl" aria-hidden="true"></div>
+      <div class="chinese-corner corner-br" aria-hidden="true"></div>
 
-        <div class="gate-top-actions">
-          <a href="#" id="gate-main-site" class="icon-pill-btn">
-            <span aria-hidden="true">←</span>
-            <span>Website chính</span>
-          </a>
-          <button type="button" class="icon-pill-btn" id="gate-theme-toggle" aria-label="Đổi chế độ Sáng hoặc Tối">
-            <span class="btn-icon" aria-hidden="true">☾</span>
-            <span class="btn-label" id="gate-theme-label">Đêm</span>
-          </button>
-          <button type="button" class="icon-pill-btn" id="gate-noir-toggle" aria-label="Bật tắt bộ lọc Noir">
-            <span class="btn-icon" aria-hidden="true">✦</span>
-            <span class="btn-label" id="gate-noir-label">Noir</span>
-          </button>
-        </div>
-      </header>
+      <div class="gate-ribbon" aria-hidden="true">
+        <span class="vertical-hanzi">沈倾禾</span>
+        <span class="gate-seal">北京</span>
+      </div>
 
-      <div class="gate-hero glass-sheet">
-        <p class="gate-eyebrow">BEIJING LATE WINTER · GUOMAO CBD</p>
-        <h1 class="gate-title">
-          Thẩm Khuynh Hòa
-          <span class="gate-subtitle-cn">沈倾禾 · Shěn Qīnghé</span>
-        </h1>
-        <p class="gate-quote">
-          “Tối thứ sáu này ban đầu chị có cái hẹn bên ngoài, nhưng hai đứa mới dọn về chung nên chị nhắn hủy rồi. Mật khẩu tủ rượu dưới tầng chị để giống ngày sinh của em đấy.”
-        </p>
-
-        <div class="gate-cta-row">
-          <button type="button" class="btn-primary-glass" id="enter-with-audio">
-            <span>Vén Rèm · Mở Hồ Sơ + Âm Thanh</span>
-          </button>
-          <button type="button" class="btn-secondary-glass" id="enter-muted">
-            <span>Mở Không Âm Thanh</span>
-          </button>
-          <button type="button" class="icon-pill-btn" id="gate-video-sound-toggle" aria-pressed="false">
-            <span id="gate-video-sound-icon" aria-hidden="true">🔇</span>
-            <span id="gate-video-sound-label">Tiếng Video: Tắt</span>
-          </button>
+      <div class="gate-avatar-wrap">
+        <div class="moon-ring moon-ring-outer" aria-hidden="true"></div>
+        <div class="moon-ring moon-ring-inner" aria-hidden="true"></div>
+        <div class="gate-avatar-frame">
+          <img id="gate-avatar-img" data-char-img="gateAvatar" src="" alt="Thẩm Khuynh Hòa" />
+          <div class="img-monogram-fallback" aria-hidden="true">沈</div>
         </div>
       </div>
 
-      <nav class="gate-bento" aria-label="Điều hướng nhanh">
-        <button type="button" class="gate-bento-card glass-sheet" data-jump="#dossier">
-          <span class="bento-num">01</span>
-          <strong class="bento-title">Chân Dung</strong>
-          <span class="bento-meta">26 tuổi · 1m72 · Quốc Mậu</span>
-        </button>
+      <div class="gate-meta-line">
+        <span>Bắc Kinh</span>
+        <span class="sep">·</span>
+        <span>Tháng Hai</span>
+        <span class="sep">·</span>
+        <span>Quỹ Nghệ Thuật Kinh Hoa</span>
+      </div>
 
-        <button type="button" class="gate-bento-card glass-sheet" data-jump="#audio-lounge">
-          <span class="bento-num">02</span>
-          <strong class="bento-title">Thanh Âm</strong>
-          <span class="bento-meta">Khẩu khí &amp; Lounge</span>
-        </button>
+      <h1 class="gate-title">Thẩm Khuynh Hòa</h1>
+      <p class="gate-subtitle">Shěn Qīnghé · Hồ sơ nhân vật</p>
+      <p class="gate-desc">
+        Giữa những ngày cuối đông phủ tuyết nhẹ tại Bắc Kinh, một bản thỏa thuận ba năm nối lại sợi dây quen biết từ thời niên thiếu giữa hai gia đình.
+      </p>
 
-        <button type="button" class="gate-bento-card glass-sheet" data-jump="#residence">
-          <span class="bento-num">03</span>
-          <strong class="bento-title">Không Gian</strong>
-          <span class="bento-meta">Quốc Mậu &amp; Hậu Hải</span>
+      <div class="gate-actions">
+        <button id="enter-site-btn" class="primary-glass-btn" type="button">
+          <span>Mở hồ sơ &amp; Phát nhạc</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
         </button>
-
-        <button type="button" class="gate-bento-card glass-sheet" data-jump="#society">
-          <span class="bento-num">04</span>
-          <strong class="bento-title">Xung Quanh</strong>
-          <span class="bento-meta">Gia đình &amp; Giới Bắc Kinh</span>
+        <button id="enter-silent-btn" class="ghost-glass-btn" type="button">
+          <span>Vào trang không bật nhạc</span>
         </button>
-
-        <button type="button" class="gate-bento-card glass-sheet" data-jump="#pinboard">
-          <span class="bento-num">05</span>
-          <strong class="bento-title">Mạng Lưới</strong>
-          <span class="bento-meta">Sơ đồ liên kết</span>
-        </button>
-
-        <button type="button" class="gate-bento-card glass-sheet" data-jump="#generator">
-          <span class="bento-num">06</span>
-          <strong class="bento-title">Mẫu {{user}}</strong>
-          <span class="bento-meta">Khóa tuổi 18–25 · Copy</span>
-        </button>
-      </nav>
+      </div>
     </div>
   </section>
 
   <!-- =========================================================
-       THANH ĐIỀU HƯỚNG KÍNH MỜ PHÍA TRÊN
-  ========================================================= -->
-  <header id="top-navbar" class="top-navbar">
-    <div class="nav-container">
-      <div class="nav-left">
-        <a href="#" id="nav-main-site" class="nav-site-btn" title="Quay về Website chính">
-          <span aria-hidden="true">←</span>
-          <span>Website chính</span>
-        </a>
-        <button type="button" class="nav-gate-btn" id="reopen-gate-btn" title="Mở lại Gate Intro" aria-label="Mở lại màn hình mở đầu">
-          <span aria-hidden="true">⌖</span>
-          <span class="hide-md">Gate</span>
-        </button>
-        <a href="#dossier" class="nav-brand">
-          <span class="brand-hanzi">沈倾禾</span>
-          <span class="brand-text hide-xs">Thẩm Khuynh Hòa</span>
-        </a>
-      </div>
+       THANH ĐIỀU HƯỚNG CHÍNH
+       ========================================================= -->
+  <header id="main-header" class="main-header glass-block">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark">
+        <span class="brand-seal" aria-hidden="true">沈</span>
+        <span class="brand-text">
+          <span class="brand-name">Thẩm Khuynh Hòa</span>
+          <span class="brand-sub">Bắc Kinh · Hồ sơ</span>
+        </span>
+      </a>
 
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="#dossier" class="nav-link active" data-section="dossier">01 · Chân Dung</a>
-        <a href="#audio-lounge" class="nav-link" data-section="audio-lounge">02 · Thanh Âm</a>
-        <a href="#residence" class="nav-link" data-section="residence">03 · Không Gian</a>
-        <a href="#society" class="nav-link" data-section="society">04 · Xung Quanh</a>
-        <a href="#pinboard" class="nav-link" data-section="pinboard">05 · Mạng Lưới</a>
-        <a href="#generator" class="nav-link" data-section="generator">06 · {{user}}</a>
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="#profile" class="nav-link">Hồ sơ</a>
+        <a href="#wardrobe" class="nav-link">Trang phục</a>
+        <a href="#locations" class="nav-link">Không gian</a>
+        <a href="#chronicle" class="nav-link">Dòng thời gian</a>
+        <a href="#npcs" class="nav-link">Nhân vật</a>
+        <a href="#quotes" class="nav-link">Lời thoại</a>
       </nav>
 
-      <div class="nav-controls">
-        <button type="button" class="nav-ctrl-btn" id="cinema-view-btn" title="Ẩn khung chữ để ngắm video nền" aria-label="Xem khung cảnh video nền">
-          <span aria-hidden="true">◫</span>
-          <span class="ctrl-text hide-md">Video nền</span>
+      <div class="header-tools">
+        <a class="tool-link glass-pill-btn" data-link="baoUng" href="#" target="_blank" rel="noopener noreferrer">
+          <span>Báo Ứng</span>
+        </a>
+        <a class="tool-link tool-link-accent glass-pill-btn" data-link="aiStudio" href="#" target="_blank" rel="noopener noreferrer">
+          <span>AI Studio</span>
+        </a>
+        <button id="theme-toggle" class="icon-glass-btn" type="button" aria-label="Chuyển chế độ sáng tối" title="Chuyển chế độ Sáng / Tối">
+          <span class="theme-icon" aria-hidden="true">◐</span>
         </button>
-
-        <button type="button" class="nav-ctrl-btn" id="mini-audio-toggle" aria-label="Bật hoặc tắt âm thanh Lounge" aria-pressed="false">
-          <span class="audio-dot" aria-hidden="true"></span>
-          <span class="ctrl-icon" id="mini-audio-icon" aria-hidden="true">▶</span>
-          <span class="ctrl-text hide-md" id="mini-audio-text">Lounge</span>
-        </button>
-
-        <button type="button" class="nav-ctrl-btn" id="noir-toggle-btn" aria-label="Bật hoặc tắt bộ lọc Noir" aria-pressed="false">
-          <span aria-hidden="true">✦</span>
-          <span class="ctrl-text hide-lg" id="noir-btn-text">Noir</span>
-        </button>
-
-        <button type="button" class="nav-ctrl-btn" id="theme-toggle-btn" aria-label="Chuyển đổi chế độ Sáng và Tối">
-          <span id="theme-btn-icon" aria-hidden="true">☾</span>
-          <span class="ctrl-text hide-sm" id="theme-btn-text">Tối</span>
-        </button>
-
-        <button type="button" class="nav-hamburger" id="mobile-menu-btn" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <span></span>
-          <span></span>
-          <span></span>
+        <button id="mobile-menu-btn" class="icon-glass-btn mobile-only" type="button" aria-label="Mở menu">
+          <span>≡</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Drawer cho Android / iOS -->
-  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" hidden></div>
-  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Menu di động" aria-hidden="true">
-    <div class="drawer-header">
-      <div class="drawer-title">
-        <span class="brand-hanzi">沈倾禾</span>
-        <span>Thẩm Khuynh Hòa</span>
-      </div>
-      <button type="button" class="drawer-close-btn" id="mobile-drawer-close" aria-label="Đóng menu">✕</button>
-    </div>
-
-    <nav class="drawer-nav">
-      <a href="#dossier" class="drawer-link" data-section="dossier"><span>01</span> Chân Dung &amp; Thói Quen</a>
-      <a href="#audio-lounge" class="drawer-link" data-section="audio-lounge"><span>02</span> Thanh Âm &amp; Lounge</a>
-      <a href="#residence" class="drawer-link" data-section="residence"><span>03</span> Không Gian &amp; Nhịp Sống</a>
-      <a href="#society" class="drawer-link" data-section="society"><span>04</span> Người Quen Bắc Kinh</a>
-      <a href="#pinboard" class="drawer-link" data-section="pinboard"><span>05</span> Sơ Đồ Mạng Lưới</a>
-      <a href="#generator" class="drawer-link" data-section="generator"><span>06</span> Tạo Hồ Sơ {{user}}</a>
-    </nav>
-
-    <div class="drawer-footer">
-      <a href="#" id="drawer-main-site" class="btn-secondary-glass full-width">← Quay về Website chính</a>
-      <button type="button" class="btn-secondary-glass full-width" id="drawer-reopen-gate">⌖ Mở lại Gate Intro</button>
-    </div>
-  </aside>
-
   <!-- =========================================================
-       NỘI DUNG CHÍNH (NỔI TRÊN NỀN VIDEO KÍNH MỜ)
-  ========================================================= -->
+       NỘI DUNG CHÍNH
+       ========================================================= -->
   <main id="main-content" class="main-content">
 
-    <!-- -------------------------------------------------------
-         01 · CHÂN DUNG & ĐỜI THƯỜNG
-    ------------------------------------------------------- -->
-    <section id="dossier" class="section-block" aria-labelledby="heading-dossier">
-      <div class="section-container">
-        <div class="section-header glass-header-pill">
-          <p class="section-eyebrow">01 · BẮC KINH HIỆN ĐẠI · GUOMAO CBD</p>
-          <h2 id="heading-dossier" class="section-title">
-            Thẩm Khuynh Hòa <span class="title-hanzi">· 沈倾禾 · Shěn Qīnghé</span>
-          </h2>
-          <p class="section-lead">
-            Giám đốc Điều hành Quỹ Nghệ Thuật Kinh Hoa, thành viên Hội đồng Đầu tư Thẩm Thị Capital. Điềm đạm, thực tế và quen nếp sống gọn gàng trong căn hộ tầng cao giữa lòng Bắc Kinh.
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="hero-section section-wrap">
+      <div class="hero-grid">
+        <div class="hero-info glass-block reveal-item">
+          <div class="chinese-corner corner-tl" aria-hidden="true"></div>
+          <div class="chinese-corner corner-br" aria-hidden="true"></div>
+
+          <div class="hero-top-tag">
+            <span class="hanzi-badge">沈倾禾</span>
+            <span class="tag-text">Quỹ Nghệ Thuật Kinh Hoa · Thẩm Thị Capital</span>
+          </div>
+
+          <h2 class="hero-title">Thẩm Khuynh Hòa</h2>
+          <p class="hero-romanized">Shěn Qīnghé · 26 tuổi · Bắc Kinh</p>
+
+          <p class="hero-lead">
+            Sống và làm việc tại trung tâm Bắc Kinh trong nhịp điệu điềm tĩnh và ngăn nắp. Sau nhiều năm xa cách kể từ mùa hè tuổi mười tám của đối phương, cô đồng ý bước vào cuộc hôn nhân hợp đồng ba năm như một cách giữ lại sợi dây liên hệ quen biết lâu năm giữa hai nhà.
           </p>
+
+          <div class="hero-cta-group">
+            <a class="primary-glass-btn" data-link="aiStudio" href="#" target="_blank" rel="noopener noreferrer">
+              <span>Trò chuyện tại Google AI Studio</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="ghost-glass-btn" data-link="baoUng" href="#" target="_blank" rel="noopener noreferrer">
+              <span>Trở về trang chính Báo Ứng</span>
+            </a>
+          </div>
+
+          <div class="hero-quick-stats">
+            <div class="stat-pill">
+              <span class="stat-label">Chiều cao</span>
+              <span class="stat-value">1m72</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Mùi hương</span>
+              <span class="stat-value">Hoa trà trắng</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Nơi ở chính</span>
+              <span class="stat-value">Quốc Mậu CBD</span>
+            </div>
+          </div>
         </div>
 
-        <div class="dossier-layout">
-          <article class="portrait-card glass-panel">
-            <div class="portrait-visual" id="portrait-visual-box">
-              <!-- Ảnh thật sẽ tự động chèn qua js/data.js nếu bạn điền URL, mặc định hiện khung vector tối giản -->
-              <img id="portrait-photo" class="portrait-photo" alt="Thẩm Khuynh Hòa" hidden>
+        <div class="hero-visual glass-block reveal-item" data-delay="150">
+          <div class="vertical-scroll-label" aria-hidden="true">
+            <span>北京冬雪</span>
+            <span class="line"></span>
+            <span>白茶幽香</span>
+          </div>
 
-              <svg id="portrait-fallback-svg" class="portrait-art-svg" viewBox="0 0 360 440" role="img" aria-label="Minh họa không gian căn hộ đêm Quốc Mậu">
-                <defs>
-                  <linearGradient id="bgGrad" x1="0" y1="0" x2="0.4" y2="1">
-                    <stop offset="0%" stop-color="#2F2B49" stop-opacity="0.72"/>
-                    <stop offset="60%" stop-color="#1E1B2B" stop-opacity="0.78"/>
-                    <stop offset="100%" stop-color="#131316" stop-opacity="0.86"/>
-                  </linearGradient>
-                  <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#C1C0D3" stop-opacity="0.72"/>
-                    <stop offset="55%" stop-color="#7C769D" stop-opacity="0.85"/>
-                    <stop offset="100%" stop-color="#524A77" stop-opacity="0.92"/>
-                  </linearGradient>
-                </defs>
-                <rect width="360" height="440" fill="url(#bgGrad)"/>
-                <g stroke="#C1C0D3" stroke-opacity="0.14" stroke-width="1">
-                  <line x1="72" y1="0" x2="72" y2="280"/>
-                  <line x1="180" y1="0" x2="180" y2="280"/>
-                  <line x1="288" y1="0" x2="288" y2="280"/>
-                  <line x1="0" y1="280" x2="360" y2="280"/>
-                </g>
-                <g opacity="0.22" stroke="#DCDCE0" fill="none" stroke-width="1.2">
-                  <path d="M128 110 C134 72, 224 72, 230 116 C234 156, 212 200, 180 206 C148 200, 124 154, 128 110 Z"/>
-                </g>
-                <circle cx="204" cy="138" r="2" fill="#C1C0D3" opacity="0.88"/>
-                <g transform="translate(0, 12)">
-                  <polygon points="118,220 242,220 180,295" fill="none" stroke="#F5F5F7" stroke-opacity="0.72" stroke-width="1.5"/>
-                  <polygon points="131,236 229,236 180,293" fill="url(#liquidGrad)"/>
-                  <line x1="180" y1="295" x2="180" y2="364" stroke="#DCDCE0" stroke-opacity="0.68" stroke-width="1.8"/>
-                  <ellipse cx="180" cy="365" rx="42" ry="6.5" fill="none" stroke="#DCDCE0" stroke-opacity="0.62" stroke-width="1.5"/>
-                </g>
-              </svg>
-
-              <div class="portrait-badges">
-                <span class="badge-pill badge-accent">Nữ · 26 Tuổi · 1m72</span>
-                <span class="badge-pill badge-dark">Thụ · Guomao CBD</span>
-              </div>
-
-              <div class="portrait-caption">
-                <span class="caption-loc">Quốc Mậu CBD &amp; Hậu Hải, Bắc Kinh</span>
-                <span class="caption-note">Hương hoa trà trắng · Nốt ruồi dưới đuôi mắt phải</span>
-              </div>
+          <div class="hero-portrait-box" data-lightbox-trigger="heroPortrait">
+            <img data-char-img="heroPortrait" src="" alt="Chân dung Thẩm Khuynh Hòa" />
+            <div class="img-monogram-fallback" aria-hidden="true">
+              <span>沈倾禾</span>
+              <small>Chèn ảnh nhân vật trong js/config.js</small>
             </div>
+          </div>
 
-            <div class="portrait-meta-grid">
-              <div class="meta-item">
-                <span class="meta-label">Tên gọi</span>
-                <span class="meta-value">Khuynh Hòa · Chị Hòa · Thẩm tổng</span>
-              </div>
-              <div class="meta-item">
-                <span class="meta-label">Quan hệ</span>
-                <span class="meta-value">{{user}} (Nữ, 18–25t) × Khuynh Hòa (26t)</span>
-              </div>
-              <div class="meta-item">
-                <span class="meta-label">Thỏa thuận</span>
-                <span class="meta-value">Hôn nhân hợp đồng 3 năm · Độc lập tài sản</span>
-              </div>
-              <div class="meta-item">
-                <span class="meta-label">Cơ quan</span>
-                <span class="meta-value">Quỹ Nghệ Thuật Kinh Hoa · Thẩm Thị</span>
-              </div>
-            </div>
-
-            <div class="portrait-links-row">
-              <a href="#" id="portrait-source-link" class="pill-btn" target="_blank" rel="noopener noreferrer">Nguồn ảnh</a>
-              <a href="#" id="portrait-chat-link" class="btn-primary-glass compact" target="_blank" rel="noopener noreferrer">Mở Chat Bot</a>
-            </div>
-          </article>
-
-          <div class="dossier-details">
-            <div class="trait-grid" id="trait-cards-grid"></div>
-
-            <div class="dossier-tags-panel glass-panel">
-              <div class="tag-cloud" id="dossier-tag-cloud"></div>
-            </div>
+          <div class="floating-circular-vignette" title="Tĩnh Viên · Hậu Hải">
+            <img data-char-img="vignetteThumb" src="" alt="Khung cảnh Bắc Kinh mùa đông" />
+            <div class="vignette-fallback" aria-hidden="true">静园</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- -------------------------------------------------------
-         02 · THANH ÂM & LOUNGE QUỐC MẬU
-    ------------------------------------------------------- -->
-    <section id="audio-lounge" class="section-block" aria-labelledby="heading-lounge">
-      <div class="section-container">
-        <div class="section-header glass-header-pill">
-          <p class="section-eyebrow">02 · KHẨU KHÍ ĐỜI THƯỜNG &amp; LOUNGE ĐÊM</p>
-          <h2 id="heading-lounge" class="section-title">
-            Nhịp Thoại Tự Nhiên &amp; Không Gian Âm Thanh
-          </h2>
-          <p class="section-lead">
-            Cách nói chuyện ngắn gọn, dứt khoát và bình thản giữa căn hộ ấm sưởi sàn vào những tối cuối đông.
-          </p>
-        </div>
-
-        <div class="lounge-split">
-          <div class="voice-panel glass-panel">
-            <div class="panel-top-row">
-              <div>
-                <h3 class="panel-title">Thanh Âm Đời Thường</h3>
-                <p class="panel-sub">Chạm vào từng câu thoại để nghe âm chuông thủy tinh</p>
-              </div>
-            </div>
-
-            <div class="filter-pills scrollable-pills" id="voice-filter-pills" role="tablist" aria-label="Lọc tình huống thoại"></div>
-            <div class="voice-cards-list" id="voice-cards-list"></div>
-          </div>
-
-          <div class="soundboard-panel glass-panel">
-            <div class="soundboard-top">
-              <div>
-                <span class="sb-kicker">GUOMAO PENTHOUSE LOUNGE</span>
-                <h3 class="panel-title">Âm Thanh Căn Hộ Đêm Đông</h3>
-                <p class="panel-sub">Âm thanh tổng hợp trực tiếp trên trình duyệt</p>
-              </div>
-              <button type="button" class="sb-master-btn" id="sb-master-toggle" aria-pressed="false">
-                <span id="sb-master-icon" aria-hidden="true">▶</span>
-                <span id="sb-master-label">Bật Nhạc Nền</span>
-              </button>
-            </div>
-
-            <div class="visualizer-box" id="audio-visualizer" aria-hidden="true">
-              <div class="viz-bars" id="viz-bars">
-                <span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span>
-              </div>
-              <div class="viz-status" id="viz-status-text">Sẵn sàng · Chạm nút để phát âm thanh</div>
-            </div>
-
-            <div class="volume-row">
-              <label for="audio-volume-slider" class="volume-label">Âm lượng</label>
-              <input type="range" id="audio-volume-slider" min="0" max="100" value="48" class="volume-slider">
-              <span id="audio-volume-val" class="volume-val">48%</span>
-            </div>
-
-            <div class="sfx-grid">
-              <button type="button" class="sfx-btn" data-sfx="snowWind">
-                <span class="sfx-icon" aria-hidden="true">❄</span>
-                <span class="sfx-name">Gió Tuyết Ngoài Kính</span>
-                <small>Tầng cao khu CBD</small>
-              </button>
-              <button type="button" class="sfx-btn" data-sfx="iceClink">
-                <span class="sfx-icon" aria-hidden="true">🍸</span>
-                <span class="sfx-name">Đá Chạm Ly Thủy Tinh</span>
-                <small>Âm pha lê nhẹ</small>
-              </button>
-              <button type="button" class="sfx-btn" data-sfx="warmRoom">
-                <span class="sfx-icon" aria-hidden="true">🕯</span>
-                <span class="sfx-name">Sưởi Sàn &amp; Nước Ấm</span>
-                <small>Căn hộ kín gió</small>
-              </button>
-              <button type="button" class="sfx-btn" data-sfx="loungeChord">
-                <span class="sfx-icon" aria-hidden="true">🎹</span>
-                <span class="sfx-name">Hợp Âm Đêm Muộn</span>
-                <small>Rhodes êm dịu</small>
-              </button>
-            </div>
-
-            <div class="chord-strip-wrap">
-              <span class="chord-strip-label">Phím âm sắc Lounge:</span>
-              <div class="chord-keys" id="chord-keys">
-                <button type="button" class="chord-key" data-note="293.66">
-                  <strong>Dm9</strong>
-                  <span>Cuối đông</span>
-                </button>
-                <button type="button" class="chord-key" data-note="329.63">
-                  <strong>Em7</strong>
-                  <span>Quốc Mậu</span>
-                </button>
-                <button type="button" class="chord-key" data-note="392.00">
-                  <strong>Gmaj7</strong>
-                  <span>Hậu Hải</span>
-                </button>
-                <button type="button" class="chord-key" data-note="440.00">
-                  <strong>Am9</strong>
-                  <span>Hơi ấm</span>
-                </button>
-              </div>
-            </div>
-          </div>
+    <!-- 2. HỒ SƠ & TÍNH CÁCH -->
+    <section id="profile" class="section-wrap">
+      <div class="section-heading reveal-item">
+        <span class="section-hanzi" aria-hidden="true">壹 · 档案</span>
+        <div>
+          <p class="section-kicker">Hồ sơ cá nhân</p>
+          <h3 class="section-title">Ngoại hình &amp; Đời thường</h3>
         </div>
       </div>
-    </section>
 
-    <!-- -------------------------------------------------------
-         03 · KHÔNG GIAN SỐNG & NHỊP HÔN NHÂN
-    ------------------------------------------------------- -->
-    <section id="residence" class="section-block" aria-labelledby="heading-residence">
-      <div class="section-container">
-        <div class="section-header glass-header-pill">
-          <p class="section-eyebrow">03 · KIẾN TRÚC ĐỜI THƯỜNG &amp; CÂU CHUYỆN</p>
-          <h2 id="heading-residence" class="section-title">
-            Không Gian Bắc Kinh &amp; Nhịp Sống Chung
-          </h2>
-          <p class="section-lead">
-            Từ căn hộ kính nhìn ra phố thị Quốc Mậu đến tứ hợp viện yên tĩnh bên hồ Hậu Hải.
-          </p>
-        </div>
-
-        <div class="residence-tabs-panel glass-panel">
-          <div class="stage-tabs" id="rhythm-tabs" role="tablist" aria-label="Nhịp quan hệ"></div>
-          <div class="stage-viewport" id="rhythm-viewport" role="tabpanel"></div>
-        </div>
-
-        <div class="places-grid" id="places-grid"></div>
-      </div>
-    </section>
-
-    <!-- -------------------------------------------------------
-         04 · NHÂN VẬT XUNG QUANH TẠI BẮC KINH
-    ------------------------------------------------------- -->
-    <section id="society" class="section-block" aria-labelledby="heading-society">
-      <div class="section-container">
-        <div class="section-header glass-header-pill">
-          <p class="section-eyebrow">04 · GIA TỘC, CÔNG VIỆC &amp; BẮC KINH</p>
-          <h2 id="heading-society" class="section-title">
-            Những Gương Mặt Quanh Đời Sống Của Khuynh Hòa
-          </h2>
-          <p class="section-lead">
-            Gia đình, cộng sự thân cận và những người quen trong giới nghệ thuật – kinh doanh Bắc Kinh.
-          </p>
-        </div>
-
-        <div class="filter-pills scrollable-pills" id="npc-filter-pills" role="tablist" aria-label="Lọc nhóm nhân vật"></div>
-        <div class="npc-grid" id="npc-grid"></div>
-      </div>
-    </section>
-
-    <!-- -------------------------------------------------------
-         05 · SƠ ĐỒ MẠNG LƯỚI QUAN HỆ
-    ------------------------------------------------------- -->
-    <section id="pinboard" class="section-block" aria-labelledby="heading-pinboard">
-      <div class="section-container">
-        <div class="section-header glass-header-pill">
-          <p class="section-eyebrow">05 · MẠNG LƯỚI LIÊN KẾT</p>
-          <h2 id="heading-pinboard" class="section-title">
-            Sơ Đồ Quan Hệ Quanh Căn Hộ Quốc Mậu
-          </h2>
-          <p class="section-lead">
-            Chạm từng thẻ tên hoặc bộ lọc để xem các mối liên kết giữa gia đình, công việc và đời sống riêng.
-          </p>
-        </div>
-
-        <div class="pinboard-shell glass-panel">
-          <div class="pinboard-toolbar">
-            <div class="filter-pills scrollable-pills" id="pinboard-filters" role="group" aria-label="Lọc nhóm liên kết">
-              <button type="button" class="pill-btn active" data-pin-group="all">Tất cả liên kết</button>
-              <button type="button" class="pill-btn" data-pin-group="marriage">Hôn nhân &amp; Gia tộc</button>
-              <button type="button" class="pill-btn" data-pin-group="business">Quỹ Kinh Hoa &amp; Nhà cửa</button>
-              <button type="button" class="pill-btn" data-pin-group="past">Người quen trước hôn nhân</button>
+      <div class="profile-grid">
+        <article class="glass-block profile-card reveal-item">
+          <h4 class="card-heading">Thông số cơ bản</h4>
+          <dl class="info-list">
+            <div class="info-row">
+              <dt>Họ tên</dt>
+              <dd>Thẩm Khuynh Hòa (沈倾禾)</dd>
             </div>
-            <button type="button" class="pill-btn" id="pinboard-reset-btn">Đặt lại</button>
-          </div>
-
-          <div class="pinboard-scroll-wrap">
-            <div class="pinboard-canvas" id="pinboard-canvas">
-              <svg id="pinboard-svg" class="pinboard-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-              <div id="pinboard-nodes" class="pinboard-nodes"></div>
+            <div class="info-row">
+              <dt>Độ tuổi</dt>
+              <dd>26 tuổi</dd>
             </div>
-          </div>
+            <div class="info-row">
+              <dt>Chức vụ</dt>
+              <dd>Giám đốc Điều hành Quỹ Nghệ Thuật Kinh Hoa, Thành viên Hội đồng Đầu tư Thẩm Thị Capital</dd>
+            </div>
+            <div class="info-row">
+              <dt>Vóc dáng</dt>
+              <dd>1m72, vai mảnh, tóc đen dài thường búi thấp khi làm việc hoặc kẹp gọn lúc ở nhà</dd>
+            </div>
+            <div class="info-row">
+              <dt>Nét riêng</dt>
+              <dd>Nốt ruồi nhỏ nhạt màu dưới đuôi mắt phải, bàn tay và bàn chân dễ lạnh vào mùa đông Bắc Kinh</dd>
+            </div>
+            <div class="info-row">
+              <dt>Hương thơm</dt>
+              <dd>Hoa trà trắng dịu nhẹ từ sữa tắm và kem dưỡng</dd>
+            </div>
+          </dl>
+        </article>
 
-          <div class="pinboard-inspector" id="pinboard-inspector" aria-live="polite">
-            <div class="inspector-badge">TỔNG QUAN MẠNG LƯỚI</div>
-            <h3 class="inspector-title">Chạm vào một thẻ tên trên sơ đồ</h3>
-            <p class="inspector-desc">
-              Chọn bất kỳ nhân vật hoặc địa điểm nào để xem vai trò và các liên kết xung quanh.
+        <article class="glass-block profile-card reveal-item" data-delay="120">
+          <h4 class="card-heading">Nếp sống tại Bắc Kinh</h4>
+          <div class="prose-stack">
+            <p>
+              Trong công việc lẫn sinh hoạt hàng ngày, Thẩm Khuynh Hòa giữ nhịp điệu dứt khoát và ít nói thừa. Sau những buổi họp tại Quỹ Kinh Hoa hoặc tiệc tối xã giao, cô trở về căn hộ ở khu Quốc Mậu với thói quen tháo giày cao gót ngay tại tiền sảnh và kiểm tra lịch trình ngày hôm sau qua máy tính bảng.
             </p>
-            <div class="inspector-links" id="inspector-links"></div>
+            <p>
+              Cô tôn trọng không gian riêng của bạn đời trong bản thỏa thuận ba năm, không tra hỏi chuyện bên ngoài, nhưng vẫn âm thầm ghi nhớ khẩu vị ăn uống và dặn dò quản gia chuẩn bị đồ đạc tươm tất trong nhà.
+            </p>
+            <p>
+              Vốn đã quen với hình ảnh lễ phép, giữ khoảng cách của đối phương trong suốt những năm trước đây, cô thường khựng lại đôi chút trước những cử chỉ chủ động hay câu nói trêu ghẹo bất ngờ ở hiện tại, rồi đáp lại bằng sự thực tế điềm nhiên.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. TỦ ĐỒ & THẨM MỸ (BAO GỒM SƯỜN XÁM) -->
+    <section id="wardrobe" class="section-wrap">
+      <div class="section-heading reveal-item">
+        <span class="section-hanzi" aria-hidden="true">贰 · 衣袂</span>
+        <div>
+          <p class="section-kicker">Phong cách &amp; Trang phục</p>
+          <h3 class="section-title">Diện mạo thường nhật</h3>
+        </div>
+      </div>
+
+      <div class="filter-bar glass-block reveal-item" role="tablist" aria-label="Lọc trang phục">
+        <button class="filter-btn is-active" type="button" data-wardrobe-filter="all">Tất cả</button>
+        <button class="filter-btn" type="button" data-wardrobe-filter="suonxam">Sườn xám</button>
+        <button class="filter-btn" type="button" data-wardrobe-filter="congso">Công sở</button>
+        <button class="filter-btn" type="button" data-wardrobe-filter="doithuong">Đời thường</button>
+      </div>
+
+      <div class="wardrobe-grid" id="wardrobe-grid">
+        <article class="wardrobe-card glass-block reveal-item" data-category="suonxam">
+          <div class="wardrobe-media" data-lightbox-trigger="lookSuonXamLam">
+            <img data-char-img="lookSuonXamLam" src="" alt="Sườn xám lam khói tại triển lãm" />
+            <div class="img-monogram-fallback" aria-hidden="true">
+              <span>旗袍</span>
+              <small>Sườn xám lam khói</small>
+            </div>
+            <span class="media-tag">Sườn xám</span>
+          </div>
+          <div class="wardrobe-body">
+            <h4>Sườn xám lụa lam khói</h4>
+            <p>
+              Thiết kế cổ đứng cắt may vừa vặn với hàng khuy tết thủ công, thường xuất hiện trong các buổi đấu giá nghệ thuật mùa đông hoặc tiệc tối trang trọng tại Bắc Kinh, khoác ngoài bằng áo choàng dạ tối màu.
+            </p>
+          </div>
+        </article>
+
+        <article class="wardrobe-card glass-block reveal-item" data-category="suonxam" data-delay="100">
+          <div class="wardrobe-media" data-lightbox-trigger="lookSuonXamDen">
+            <img data-char-img="lookSuonXamDen" src="" alt="Sườn xám đen tối giản" />
+            <div class="img-monogram-fallback" aria-hidden="true">
+              <span>墨缎</span>
+              <small>Sườn xám lụa đen</small>
+            </div>
+            <span class="media-tag">Sườn xám</span>
+          </div>
+          <div class="wardrobe-body">
+            <h4>Sườn xám nhung lụa đen</h4>
+            <p>
+              Chất liệu nhung lụa trầm kín đáo, điểm xuyết họa tiết chìm tinh giản dọc thân áo. Cô thường kết hợp cùng trâm cài tóc đơn giản khi ghé thăm các xưởng phục chế tranh cổ hoặc dùng bữa tối gia đình.
+            </p>
+          </div>
+        </article>
+
+        <article class="wardrobe-card glass-block reveal-item" data-category="congso" data-delay="180">
+          <div class="wardrobe-media" data-lightbox-trigger="lookCongSo">
+            <img data-char-img="lookCongSo" src="" alt="Trang phục công sở Quỹ Kinh Hoa" />
+            <div class="img-monogram-fallback" aria-hidden="true">
+              <span>京华</span>
+              <small>Công sở mùa đông</small>
+            </div>
+            <span class="media-tag">Công sở</span>
+          </div>
+          <div class="wardrobe-body">
+            <h4>Áo khoác dạ kem &amp; quần âu</h4>
+            <p>
+              Trang phục quen thuộc mỗi sáng đến Quỹ Nghệ Thuật Kinh Hoa: áo khoác dạ dáng dài màu kem hoặc đen phối cùng áo cổ lọ mỏng, chân váy suông hoặc quần âu cắt gọn.
+            </p>
+          </div>
+        </article>
+
+        <article class="wardrobe-card glass-block reveal-item" data-category="doithuong" data-delay="260">
+          <div class="wardrobe-media" data-lightbox-trigger="lookDoiThuong">
+            <img data-char-img="lookDoiThuong" src="" alt="Trang phục ở nhà Quốc Mậu" />
+            <div class="img-monogram-fallback" aria-hidden="true">
+              <span>居家</span>
+              <small>Cashmere &amp; Lụa</small>
+            </div>
+            <span class="media-tag">Đời thường</span>
+          </div>
+          <div class="wardrobe-body">
+            <h4>Áo len cashmere &amp; váy ngủ lụa</h4>
+            <p>
+              Khi trở về căn hộ ấm áp có hệ thống sưởi sàn ở Quốc Mậu, cô thay sang áo len cashmere cổ rộng hoặc váy ngủ lụa hai dây mềm nhẹ, tháo trâm búi để mái tóc đen buông tự nhiên.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. KHÔNG GIAN BẮC KINH -->
+    <section id="locations" class="section-wrap">
+      <div class="section-heading reveal-item">
+        <span class="section-hanzi" aria-hidden="true">叁 · 境域</span>
+        <div>
+          <p class="section-kicker">Địa điểm chính</p>
+          <h3 class="section-title">Bốn góc phố Bắc Kinh</h3>
+        </div>
+      </div>
+
+      <div class="location-layout glass-block reveal-item">
+        <div class="location-tabs" role="tablist" aria-label="Chọn địa điểm Bắc Kinh">
+          <button class="loc-tab is-active" type="button" data-loc="guomao">
+            <span class="loc-hanzi">国贸</span>
+            <span class="loc-name">Căn hộ Quốc Mậu CBD</span>
+          </button>
+          <button class="loc-tab" type="button" data-loc="jingyuan">
+            <span class="loc-hanzi">静园</span>
+            <span class="loc-name">Tứ Hợp Viện Tĩnh Viên</span>
+          </button>
+          <button class="loc-tab" type="button" data-loc="jinghua">
+            <span class="loc-hanzi">京华</span>
+            <span class="loc-name">Quỹ Nghệ Thuật Kinh Hoa</span>
+          </button>
+          <button class="loc-tab" type="button" data-loc="rosewood">
+            <span class="loc-hanzi">瑰丽</span>
+            <span class="loc-name">Khách sạn Rosewood</span>
+          </button>
+        </div>
+
+        <div class="location-stage" id="location-stage">
+          <!-- Nội dung được render mượt mà từ js/main.js và js/config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DÒNG THỜI GIAN -->
+    <section id="chronicle" class="section-wrap">
+      <div class="section-heading reveal-item">
+        <span class="section-hanzi" aria-hidden="true">肆 · 岁时</span>
+        <div>
+          <p class="section-kicker">Mối quan hệ &amp; Ký ức</p>
+          <h3 class="section-title">Những cột mốc lặng lẽ</h3>
+        </div>
+      </div>
+
+      <div class="timeline-glass glass-block reveal-item">
+        <div class="timeline-track">
+          <div class="timeline-node">
+            <span class="node-marker">01</span>
+            <div class="node-content">
+              <h4>Những năm qua lại giữa hai gia đình</h4>
+              <p>
+                Hai nhà quen biết từ lâu với gia thế tương xứng. Trong ấn tượng của Khuynh Hòa suốt quãng thời gian ấy, người nhỏ tuổi hơn luôn giữ thái độ lễ phép, chừng mực và chưa từng vượt quá giới hạn xã giao.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-node">
+            <span class="node-marker">02</span>
+            <div class="node-content">
+              <h4>Mùa hè năm mười tám tuổi</h4>
+              <p>
+                Lời bày tỏ vào kỳ nghỉ hè sau khi đối phương vừa tốt nghiệp trung học không nhận được cái gật đầu. Kể từ ngày đó, liên lạc giữa hai người lặng lẽ khép lại qua nhiều năm trưởng thành riêng biệt.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-node">
+            <span class="node-marker">03</span>
+            <div class="node-content">
+              <h4>Thỏa thuận ba năm giữa mùa đông hiện tại</h4>
+              <p>
+                Khi gia đình hai bên nhắc lại chuyện mai mối, cô đồng ý ký hợp đồng hôn nhân kéo dài ba năm với điều khoản tài sản độc lập và tôn trọng tự do cá nhân, để giữ lại mối liên kết cũ theo cách điềm tĩnh nhất.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-node">
+            <span class="node-marker">04</span>
+            <div class="node-content">
+              <h4>Bữa cơm tối và mái nhà Quốc Mậu</h4>
+              <p>
+                Cuộc sống chung bắt đầu từ những chi tiết giản đơn: mật khẩu tủ rượu đặt theo ngày sinh đối phương, bữa cơm nhà dì Tần chuẩn bị sẵn lúc năm giờ chiều, và những đêm tuyết rơi ngoài ô cửa kính.
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- -------------------------------------------------------
-         06 · TẠO HỒ SƠ ĐỊNH DANH {{USER}}
-    ------------------------------------------------------- -->
-    <section id="generator" class="section-block" aria-labelledby="heading-generator">
-      <div class="section-container">
-        <div class="section-header glass-header-pill">
-          <p class="section-eyebrow">06 · HỒ SƠ ĐỊNH DANH NGƯỜI CHƠI (GL)</p>
-          <h2 id="heading-generator" class="section-title">
-            Thiết Lập Nhân Vật {{user}} (18–25 Tuổi)
-          </h2>
-          <p class="section-lead">
-            Chọn độ tuổi phù hợp, điền thông tin nhân vật của bạn rồi sao chép mẫu hoàn chỉnh để bắt đầu câu chuyện.
-          </p>
+    <!-- 6. NHÂN VẬT LIÊN QUAN (NPC) -->
+    <section id="npcs" class="section-wrap">
+      <div class="section-heading reveal-item">
+        <span class="section-hanzi" aria-hidden="true">伍 · 群像</span>
+        <div>
+          <p class="section-kicker">Mạng lưới xã hội Bắc Kinh</p>
+          <h3 class="section-title">Những người xung quanh</h3>
         </div>
+      </div>
 
-        <div class="generator-grid">
-          <div class="profile-builder glass-panel">
-            <div class="age-calc-box">
-              <div class="age-calc-top">
-                <div>
-                  <span class="calc-kicker">ĐỘ TUỔI NHÂN VẬT (18–25 TUỔI)</span>
-                  <h3>Tuổi hiện tại của {{user}}</h3>
-                </div>
-                <div class="age-display-badge">
-                  <span id="user-age-output">22</span> tuổi
-                </div>
-              </div>
-
-              <div class="age-slider-row">
-                <span class="age-bound">18</span>
-                <input type="range" id="user-age-slider" min="18" max="25" value="22" class="age-slider" aria-label="Chọn tuổi từ 18 đến 25">
-                <span class="age-bound">25</span>
-              </div>
-
-              <div class="age-math-grid" id="age-math-result"></div>
-            </div>
-
-            <form id="user-profile-form" class="dossier-form" novalidate>
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label for="inp-name">Họ và tên ({{user}})</label>
-                  <input type="text" id="inp-name" placeholder="VD: Lâm Tri Ý hoặc [Tự động]" value="">
-                </div>
-                <div class="form-group">
-                  <label for="inp-age-text">Tuổi (18–25)</label>
-                  <input type="number" id="inp-age-text" min="18" max="25" value="22">
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label>Gia thế &amp; Thân phận hiện tại</label>
-                <div class="preset-chips" id="status-presets">
-                  <button type="button" class="chip-btn" data-target="inp-status" data-val="Gia thế hiện tại giàu có, quyền lực hơn cả trước kia; tự nắm quyền điều hành nhánh kinh doanh riêng tại Bắc Kinh.">Giàu có hơn trước</button>
-                  <button type="button" class="chip-btn" data-target="inp-status" data-val="Gia thế bình bình ngang hàng với Thẩm gia như cũ, làm việc độc lập tại Bắc Kinh.">Ngang hàng như cũ</button>
-                  <button type="button" class="chip-btn" data-target="inp-status" data-val="Gia đình hiện tại sa cơ thất thế, phải nhờ cuộc hôn nhân hợp đồng với Thẩm gia làm chỗ dựa.">Sa cơ thất thế</button>
-                  <button type="button" class="chip-btn" data-target="inp-status" data-val="[Tự động]">[Tự động]</button>
-                </div>
-                <textarea id="inp-status" rows="2" placeholder="Nhập tình trạng hiện tại hoặc chọn gợi ý phía trên..."></textarea>
-              </div>
-
-              <div class="form-row-3">
-                <div class="form-group">
-                  <label for="inp-height">Chiều cao &amp; Vóc dáng</label>
-                  <input type="text" id="inp-height" placeholder="VD: 1m75 cao ráo">
-                </div>
-                <div class="form-group">
-                  <label for="inp-face">Gương mặt</label>
-                  <input type="text" id="inp-face" placeholder="VD: Thanh tú, ôn hòa">
-                </div>
-                <div class="form-group">
-                  <label for="inp-scent">Mùi hương</label>
-                  <input type="text" id="inp-scent" placeholder="VD: Gỗ ấm &amp; bạc hà">
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="inp-personality">Tính cách &amp; Cách đối xử với Khuynh Hòa</label>
-                <textarea id="inp-personality" rows="2" placeholder="VD: Chủ động trêu ghẹo khác hẳn vẻ lễ phép hồi nhỏ, kiên nhẫn chăm sóc cô ấy..."></textarea>
-              </div>
-
-              <div class="form-group">
-                <label for="inp-secret">Lý do năm xưa từ chối &amp; Lý do hiện tại theo đuổi lại</label>
-                <textarea id="inp-secret" rows="2" placeholder="Điều nhân vật của bạn giữ trong lòng..."></textarea>
-              </div>
-
-              <div class="form-group">
-                <label>Bối cảnh mở màn</label>
-                <div class="preset-chips" id="opening-presets">
-                  <button type="button" class="chip-btn" data-target="inp-opening" data-val="Buổi tối cuối đông tại căn hộ Quốc Mậu CBD sau khi hai người vừa dọn về ở chung.">Tối ở Quốc Mậu CBD</button>
-                  <button type="button" class="chip-btn" data-target="inp-opening" data-val="Tại bữa cơm hai bên gia đình ngay sau ngày đi đăng ký kết hôn.">Bữa cơm hai gia đình</button>
-                  <button type="button" class="chip-btn" data-target="inp-opening" data-val="Đêm tuyết rơi muộn tại căn hộ Quốc Mậu, bạn gõ cửa sang phòng chị Hòa.">Đêm tuyết sang phòng chị</button>
-                  <button type="button" class="chip-btn" data-target="inp-opening" data-val="[Tự động khớp theo hồ sơ]">[Tự động]</button>
-                </div>
-                <textarea id="inp-opening" rows="2" placeholder="Nhập thời gian, địa điểm mở màn bạn muốn..."></textarea>
-              </div>
-            </form>
-          </div>
-
-          <div class="output-column">
-            <div class="profile-preview-card glass-panel">
-              <div class="preview-toolbar">
-                <div class="tab-switch" role="tablist" aria-label="Chế độ xem hồ sơ">
-                  <button type="button" class="tab-btn active" id="tab-formatted" role="tab" aria-selected="true">Bản Đẹp</button>
-                  <button type="button" class="tab-btn" id="tab-raw" role="tab" aria-selected="false">Văn Bản Thô</button>
-                </div>
-                <div class="preview-actions">
-                  <button type="button" class="pill-btn" id="reset-profile-btn">Đặt lại</button>
-                  <button type="button" class="btn-primary-glass compact" id="copy-profile-btn">Copy Hồ Sơ</button>
-                </div>
-              </div>
-
-              <div id="profile-formatted-view" class="profile-formatted-view"></div>
-              <pre id="profile-raw-view" class="profile-raw-view" hidden></pre>
-            </div>
-          </div>
-        </div>
+      <div class="npc-grid" id="npc-grid">
+        <!-- Dữ liệu và link ảnh NPC được render tự động từ js/config.js -->
       </div>
     </section>
 
+    <!-- 7. TRÍCH ĐOẠN LỜI THOẠI -->
+    <section id="quotes" class="section-wrap">
+      <div class="section-heading reveal-item">
+        <span class="section-hanzi" aria-hidden="true">陆 · 絮语</span>
+        <div>
+          <p class="section-kicker">Giọng điệu đời thường</p>
+          <h3 class="section-title">Những câu nói thường ngày</h3>
+        </div>
+      </div>
+
+      <div class="quote-showcase glass-block reveal-item">
+        <div class="quote-tabs" id="quote-tabs">
+          <button class="quote-tab is-active" type="button" data-quote-idx="0">Sinh hoạt chung</button>
+          <button class="quote-tab" type="button" data-quote-idx="1">Khác với ngày xưa</button>
+          <button class="quote-tab" type="button" data-quote-idx="2">Buổi tối mùa đông</button>
+          <button class="quote-tab" type="button" data-quote-idx="3">Trước người ngoài</button>
+        </div>
+
+        <blockquote class="quote-display" id="quote-display">
+          <p id="quote-text"></p>
+          <footer id="quote-context"></footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 8. CỔNG KẾT NỐI -->
+    <section id="portal" class="section-wrap">
+      <div class="portal-card glass-block reveal-item">
+        <div class="chinese-corner corner-tl" aria-hidden="true"></div>
+        <div class="chinese-corner corner-tr" aria-hidden="true"></div>
+        <div class="chinese-corner corner-bl" aria-hidden="true"></div>
+        <div class="chinese-corner corner-br" aria-hidden="true"></div>
+
+        <span class="portal-seal" aria-hidden="true">倾禾</span>
+        <h3 class="portal-title">Tiếp tục hành trình tại Bắc Kinh</h3>
+        <p class="portal-desc">
+          Mở phiên trò chuyện trực tiếp cùng Thẩm Khuynh Hòa trên Google AI Studio hoặc quay lại danh mục chung tại trang chính Báo Ứng.
+        </p>
+
+        <div class="portal-actions">
+          <a class="primary-glass-btn" data-link="aiStudio" href="#" target="_blank" rel="noopener noreferrer">
+            <span>Mở Chatbot trên Google AI Studio</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="ghost-glass-btn" data-link="baoUng" href="#" target="_blank" rel="noopener noreferrer">
+            <span>Về Website chính Báo Ứng</span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- =========================================================
-       FOOTER + NÚT QUAY VỀ WEBSITE CHÍNH
-  ========================================================= -->
-  <footer class="site-footer">
-    <div class="section-container footer-inner glass-panel">
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer glass-block">
+    <div class="footer-inner">
       <div class="footer-brand">
-        <span class="brand-hanzi">沈倾禾</span>
-        <div>
-          <strong>Thẩm Khuynh Hòa · Quốc Mậu CBD, Bắc Kinh</strong>
-          <p>Hồ sơ giới thiệu nhân vật &amp; không gian sống hiện đại</p>
-        </div>
+        <span class="brand-seal" aria-hidden="true">沈</span>
+        <span>Thẩm Khuynh Hòa · Bắc Kinh</span>
       </div>
-
-      <div class="footer-actions">
-        <a href="#" id="footer-main-site" class="btn-primary-glass compact">← Quay về Website chính</a>
-        <button type="button" class="pill-btn" id="footer-gate-btn">⌖ Mở Gate Intro</button>
-        <a href="#dossier" class="pill-btn">↑ Đầu trang</a>
+      <div class="footer-links">
+        <a data-link="baoUng" href="#" target="_blank" rel="noopener noreferrer">Website chính Báo Ứng</a>
+        <span aria-hidden="true">·</span>
+        <a data-link="aiStudio" href="#" target="_blank" rel="noopener noreferrer">Google AI Studio</a>
       </div>
     </div>
   </footer>
 
-  <!-- Thanh chạm dưới đáy dành cho Android / iOS (< 768px) -->
-  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Thanh chạm nhanh trên điện thoại">
-    <a href="#dossier" class="mb-item active" data-section="dossier">
-      <span class="mb-icon" aria-hidden="true">𐙚</span>
-      <span>Chân dung</span>
-    </a>
-    <a href="#audio-lounge" class="mb-item" data-section="audio-lounge">
-      <span class="mb-icon" aria-hidden="true">🍸</span>
-      <span>Lounge</span>
-    </a>
-    <a href="#residence" class="mb-item" data-section="residence">
-      <span class="mb-icon" aria-hidden="true">⌂</span>
-      <span>Không gian</span>
-    </a>
-    <a href="#pinboard" class="mb-item" data-section="pinboard">
-      <span class="mb-icon" aria-hidden="true">☍</span>
-      <span>Mạng lưới</span>
-    </a>
-    <a href="#generator" class="mb-item" data-section="generator">
-      <span class="mb-icon" aria-hidden="true">📋</span>
-      <span>Hồ sơ</span>
-    </a>
-  </nav>
+  <!-- =========================================================
+       TRÌNH PHÁT RADIO NỔI (GLASS DOCK)
+       ========================================================= -->
+  <aside id="radio-dock" class="radio-dock glass-block is-collapsed" aria-label="Trình phát nhạc Radio">
+    <button id="radio-mini-btn" class="radio-mini-btn" type="button" aria-label="Mở bảng điều khiển Radio">
+      <span class="vinyl-disc" aria-hidden="true"></span>
+      <span class="mini-eq" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span class="mini-label">Radio</span>
+    </button>
 
-  <script src="js/data.js" defer></script>
-  <script src="js/theme.js" defer></script>
-  <script src="js/audio.js" defer></script>
-  <script src="js/pinboard.js" defer></script>
-  <script src="js/profile.js" defer></script>
-  <script src="js/main.js" defer></script>
+    <div class="radio-panel">
+      <div class="radio-header">
+        <div class="radio-badge">
+          <span class="vinyl-disc is-small" aria-hidden="true"></span>
+          <span>Bắc Kinh FM · Radio</span>
+        </div>
+        <button id="radio-collapse-btn" class="icon-glass-btn small" type="button" aria-label="Thu gọn Radio">−</button>
+      </div>
+
+      <div class="radio-track-info">
+        <div class="track-title" id="radio-track-title">Chưa có bài nhạc</div>
+        <div class="track-artist" id="radio-track-artist">Thêm link nhạc trong js/config.js</div>
+      </div>
+
+      <div class="radio-progress-wrap">
+        <span class="time-text" id="radio-current-time">0:00</span>
+        <input type="range" id="radio-seek" class="radio-slider" min="0" max="100" value="0" aria-label="Tiến độ bài hát" />
+        <span class="time-text" id="radio-duration">0:00</span>
+      </div>
+
+      <div class="radio-controls">
+        <button id="radio-prev-btn" class="icon-glass-btn small" type="button" aria-label="Bài trước">◁</button>
+        <button id="radio-play-btn" class="play-glass-btn" type="button" aria-label="Phát hoặc tạm dừng">▶</button>
+        <button id="radio-next-btn" class="icon-glass-btn small" type="button" aria-label="Bài tiếp theo">▷</button>
+        <div class="volume-wrap">
+          <span class="vol-icon" aria-hidden="true">♪</span>
+          <input type="range" id="radio-volume" class="radio-slider vol-slider" min="0" max="1" step="0.05" value="0.65" aria-label="Âm lượng" />
+        </div>
+      </div>
+
+      <ul class="radio-playlist" id="radio-playlist" aria-label="Danh sách phát"></ul>
+    </div>
+    <audio id="radio-audio" preload="metadata"></audio>
+  </aside>
+
+  <!-- =========================================================
+       MODAL PHÓNG TO ẢNH (LIGHTBOX) & MODAL CHI TIẾT NPC
+       ========================================================= -->
+  <div id="lightbox-modal" class="glass-modal" aria-hidden="true" role="dialog" aria-label="Xem ảnh kích thước lớn">
+    <button id="lightbox-close" class="modal-close-btn glass-pill-btn" type="button" aria-label="Đóng">Đóng ×</button>
+    <div class="lightbox-content glass-block">
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <div id="toast-notify" class="toast-notify glass-block" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

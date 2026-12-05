@@ -1,548 +1,386 @@
-/* ==========================================================================
-   FILE 6/6 (JS) · js/main.js
-   Thẩm Khuynh Hòa (沈倾禾) · Khởi Tạo Ứng Dụng & Tinh Gọn Nội Dung Giới Thiệu
-   ========================================================================== */
+
+/* =========================================================
+   LOGIC CHÍNH: THEME DARK/LIGHT, GATE, RENDER DỮ LIỆU, MODAL
+   ========================================================= */
 
 (function () {
-  "use strict";
+  const config = window.SITE_CONFIG;
+  if (!config) return;
 
-  let activeVoiceCat = "all";
-  let activeStageId = "stage-1";
-  let activeNpcCat = "all";
+  // 1. TOAST HELPER
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.hidden = true;
+    }, 3000);
+  }
+  window.SHOW_TOAST = showToast;
 
-  /* ------------------------------------------------------------------------
-     1. TINH GỌN CÁC TIÊU ĐỀ TĨNH TRÊN HTML CHO ĐÚNG VIBE CĂN HỘ CAO CẤP
-  ------------------------------------------------------------------------ */
-  function polishStaticCopy(data) {
-    // Tiêu đề 6 Section
-    const copyMap = data.sectionCopy || {};
-    const updateSectionHeader = (sectionId, cfg) => {
-      if (!cfg) return;
-      const sec = document.getElementById(sectionId);
-      if (!sec) return;
-      const eyebrow = sec.querySelector(".section-eyebrow");
-      const title = sec.querySelector(".section-title");
-      const lead = sec.querySelector(".section-lead");
-      if (eyebrow) eyebrow.textContent = cfg.eyebrow;
-      if (title) {
-        title.textContent = cfg.title;
-        if (cfg.hanzi) {
-          const span = document.createElement("span");
-          span.className = "title-hanzi";
-          span.textContent = ` ${cfg.hanzi}`;
-          title.appendChild(span);
-        }
+  // 2. THEME DARK / LIGHT TOGGLE
+  const htmlEl = document.documentElement;
+  const savedTheme = localStorage.getItem("tkh-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    htmlEl.setAttribute("data-theme", savedTheme);
+  }
+
+  function toggleTheme() {
+    const current = htmlEl.getAttribute("data-theme") || "dark";
+    const next = current === "dark" ? "light" : "dark";
+    htmlEl.setAttribute("data-theme", next);
+    localStorage.setItem("tkh-theme", next);
+    showToast(next === "dark" ? "Chế độ Đêm Tuyết Hậu Hải" : "Chế độ Bạch Trà Ban Mai");
+  }
+
+  const themeBtn = document.getElementById("theme-toggle-btn");
+  const gateThemeBtn = document.getElementById("gate-theme-toggle");
+  if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
+  if (gateThemeBtn) gateThemeBtn.addEventListener("click", toggleTheme);
+
+  // 3. BACKGROUND VIDEO SETUP
+  const bgVideo = document.getElementById("bg-video");
+  if (bgVideo && config.media && config.media.bgVideoUrl) {
+    bgVideo.src = config.media.bgVideoUrl;
+    bgVideo.addEventListener("canplay", () => {
+      bgVideo.classList.add("is-ready");
+    });
+    bgVideo.addEventListener("error", () => {
+      bgVideo.classList.remove("is-ready");
+    });
+  }
+
+  // Làm dịu nền video để tăng độ rõ chữ
+  const dimBtn = document.getElementById("toggle-video-dim-btn");
+  let extraDim = false;
+  if (dimBtn) {
+    dimBtn.addEventListener("click", () => {
+      extraDim = !extraDim;
+      document.documentElement.style.setProperty("--video-dim", extraDim ? "0.68" : "0.42");
+      dimBtn.classList.toggle("is-active", extraDim);
+      showToast(extraDim ? "Đã tăng độ mờ bảo vệ chữ trên video" : "Đã khôi phục độ sáng video nền");
+    });
+  }
+
+  const snowBtn = document.getElementById("toggle-snow-btn");
+  if (snowBtn && window.WINTER_EFFECTS) {
+    snowBtn.classList.add("is-active");
+    snowBtn.addEventListener("click", () => {
+      const enabled = window.WINTER_EFFECTS.toggleSnow();
+      snowBtn.classList.toggle("is-active", enabled);
+      showToast(enabled ? "Đã bật hiệu ứng tuyết rơi" : "Đã tạm dừng tuyết rơi");
+    });
+  }
+
+  // 4. ĐỒNG HỒ BẮC KINH (UTC+8)
+  const clockEl = document.getElementById("beijing-clock");
+  function updateBeijingClock() {
+    if (!clockEl) return;
+    try {
+      const now = new Date();
+      const timeText = new Intl.DateTimeFormat("vi-VN", {
+        timeZone: "Asia/Shanghai",
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(now);
+      clockEl.textContent = `Bắc Kinh ${timeText}`;
+    } catch {
+      clockEl.textContent = "Bắc Kinh · Mùa Đông";
+    }
+  }
+  updateBeijingClock();
+  setInterval(updateBeijingClock, 30000);
+
+  // 5. GATE SCREEN TRANSITION
+  const gateScreen = document.getElementById("gate-screen");
+  const mainApp = document.getElementById("main-app");
+  const enterBtn = document.getElementById("enter-site-btn");
+  const enterMusicBtn = document.getElementById("enter-with-music-btn");
+
+  const gateEyebrow = document.getElementById("gate-eyebrow");
+  const gatePoem = document.getElementById("gate-poem");
+  if (gateEyebrow) gateEyebrow.textContent = config.gate.eyebrow;
+  if (gatePoem) gatePoem.textContent = config.gate.poem;
+
+  function openMainApp(startMusic = false) {
+    if (!gateScreen || !mainApp) return;
+    gateScreen.classList.add("is-leaving");
+    document.body.classList.remove("is-gated");
+
+    setTimeout(() => {
+      gateScreen.hidden = true;
+      mainApp.hidden = false;
+      mainApp.classList.add("is-entering");
+      if (window.WINTER_EFFECTS) {
+        window.WINTER_EFFECTS.refreshReveals();
       }
-      if (lead) lead.textContent = cfg.lead;
+      if (startMusic && window.WINTER_RADIO) {
+        window.WINTER_RADIO.playFromGate();
+      }
+    }, 620);
+  }
+
+  if (enterBtn) enterBtn.addEventListener("click", () => openMainApp(false));
+  if (enterMusicBtn) enterMusicBtn.addEventListener("click", () => openMainApp(true));
+
+  // 6. GÁN TOÀN BỘ LINK BÁO ỨNG & GOOGLE AI STUDIO
+  const baoUngAnchors = [
+    "gate-bao-ung-link",
+    "nav-bao-ung-link",
+    "connect-baoung-link",
+    "footer-baoung-link"
+  ];
+  baoUngAnchors.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.href = config.links.mainWebsiteBaoUng;
+  });
+
+  const aiAnchors = ["hero-ai-btn", "connect-ai-link", "footer-ai-link"];
+  aiAnchors.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.href = config.links.aiStudioChatbot;
+  });
+
+  // 7. IMAGE FALLBACK HELPER
+  function bindImageWithFallback(imgEl, containerEl, src, onValidClick) {
+    if (!imgEl || !containerEl) return;
+    if (!src) {
+      containerEl.classList.remove("has-image");
+      imgEl.removeAttribute("src");
+      return;
+    }
+
+    containerEl.classList.remove("has-image");
+    imgEl.onload = () => {
+      containerEl.classList.add("has-image");
     };
-
-    updateSectionHeader("dossier", copyMap.dossier);
-    updateSectionHeader("audio-lounge", copyMap.lounge);
-    updateSectionHeader("slowburn", copyMap.slowburn);
-    updateSectionHeader("society", copyMap.society);
-    updateSectionHeader("pinboard", copyMap.pinboard);
-    updateSectionHeader("generator", copyMap.generator);
-
-    // Gate Intro gọn nhẹ
-    const gateEyebrow = document.querySelector(".gate-eyebrow");
-    if (gateEyebrow) {
-      gateEyebrow.textContent = "⋆. 𐙚 ̊ BẮC KINH CUỐI ĐÔNG · QUỐC MẬU CBD";
-    }
-
-    const bentoUpdates = {
-      "#dossier": ["Hồ Sơ Hòa", "26 tuổi · 1m72"],
-      "#audio-lounge": ["Lounge & Thoại", "Âm sắc căn hộ đêm"],
-      "#slowburn": ["Bốn Chặng Chậm", "Hợp đồng & Nơi chốn"],
-      "#society": ["Vòng Tròn Bắc Kinh", "7 gương mặt quen"],
-      "#pinboard": ["Sơ Đồ Kết Nối", "Các sợi dây liên kết"],
-      "#generator": ["Hồ Sơ {{user}}", "Điền & sao chép mẫu"]
+    imgEl.onerror = () => {
+      containerEl.classList.remove("has-image");
     };
-    document.querySelectorAll(".gate-bento-card[data-jump]").forEach((card) => {
-      const target = card.getAttribute("data-jump");
-      const info = bentoUpdates[target];
-      if (!info) return;
-      const t = card.querySelector(".bento-title");
-      const m = card.querySelector(".bento-meta");
-      if (t) t.textContent = info[0];
-      if (m) m.textContent = info[1];
-    });
+    imgEl.src = src;
 
-    // Nhãn điều hướng gọn
-    const navSlow = document.querySelector('.nav-link[data-section="slowburn"]');
-    if (navSlow) navSlow.textContent = "03 · Câu chuyện";
-    const navGen = document.querySelector('.nav-link[data-section="generator"]');
-    if (navGen) navGen.textContent = "06 · Hồ sơ";
-
-    const drSlow = document.querySelector('.drawer-link[data-section="slowburn"]');
-    if (drSlow) drSlow.innerHTML = "<span>03</span> Bốn Chặng &amp; Không Gian";
-    const drSoc = document.querySelector('.drawer-link[data-section="society"]');
-    if (drSoc) drSoc.innerHTML = "<span>04</span> Vòng Tròn Quan Hệ";
-    const drGen = document.querySelector('.drawer-link[data-section="generator"]');
-    if (drGen) drGen.innerHTML = "<span>06</span> Tạo Hồ Sơ {{user}}";
-
-    // Card chân dung trái
-    const portraitBadges = document.querySelectorAll(".portrait-badges .badge-pill");
-    if (portraitBadges[0]) portraitBadges[0].textContent = "Nữ · 26 Tuổi · 1m72";
-    if (portraitBadges[1]) portraitBadges[1].textContent = "Quỹ Nghệ Thuật Kinh Hoa";
-
-    const metaGrid = document.querySelector(".portrait-meta-grid");
-    if (metaGrid && Array.isArray(data.portraitMeta)) {
-      metaGrid.innerHTML = "";
-      data.portraitMeta.forEach((m) => {
-        const item = document.createElement("div");
-        item.className = "meta-item";
-        const lbl = document.createElement("span");
-        lbl.className = "meta-label";
-        lbl.textContent = m.label;
-        const val = document.createElement("strong");
-        val.className = "meta-value";
-        val.textContent = m.value;
-        item.appendChild(lbl);
-        item.appendChild(val);
-        metaGrid.appendChild(item);
-      });
-    }
-
-    const portraitBtn = document.querySelector(".portrait-actions a span");
-    if (portraitBtn) portraitBtn.textContent = "𐙚 Tạo Hồ Sơ {{user}}";
-
-    // Section 02 nhãn gọn
-    const voiceTitle = document.querySelector(".voice-panel .panel-title");
-    const voiceSub = document.querySelector(".voice-panel .panel-sub");
-    if (voiceTitle) voiceTitle.textContent = "𝄞 Nhịp Thoại Đời Thường";
-    if (voiceSub) voiceSub.textContent = "Chạm từng thẻ để nghe âm chuông thủy tinh";
-
-    const sbKicker = document.querySelector(".soundboard-panel .sb-kicker");
-    const sbSub = document.querySelector(".soundboard-panel .panel-sub");
-    if (sbKicker) sbKicker.textContent = "GUOMAO PENTHOUSE AMBIENCE";
-    if (sbSub) sbSub.textContent = "Âm thanh không gian căn hộ tầng cao";
-
-    // Footer gọn
-    const footerSub = document.querySelector(".footer-brand p");
-    if (footerSub) {
-      footerSub.textContent = "Quốc Mậu CBD & Tĩnh Viên Hậu Hải · Bắc Kinh";
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     2. SECTION 01 · RENDER 4 THẺ ĐẶC ĐIỂM & TAG TỐI GIẢN
-  ------------------------------------------------------------------------ */
-  function renderDossierSection(data) {
-    const traitGrid = document.getElementById("trait-cards-grid");
-    if (traitGrid && Array.isArray(data.traits)) {
-      traitGrid.innerHTML = "";
-      data.traits.forEach((tr) => {
-        const card = document.createElement("article");
-        card.className = "trait-card";
-
-        const head = document.createElement("div");
-        head.className = "trait-card-head";
-
-        const icon = document.createElement("span");
-        icon.className = "trait-icon";
-        icon.setAttribute("aria-hidden", "true");
-        icon.textContent = tr.icon;
-
-        const titleWrap = document.createElement("div");
-        const kicker = document.createElement("span");
-        kicker.className = "trait-kicker";
-        kicker.textContent = tr.kicker;
-
-        const h3 = document.createElement("h3");
-        h3.className = "trait-title";
-        h3.textContent = tr.title;
-
-        titleWrap.appendChild(kicker);
-        titleWrap.appendChild(h3);
-        head.appendChild(icon);
-        head.appendChild(titleWrap);
-
-        const body = document.createElement("p");
-        body.className = "trait-body";
-        body.textContent = tr.body;
-
-        card.appendChild(head);
-        card.appendChild(body);
-        traitGrid.appendChild(card);
-      });
-    }
-
-    // Chèn dải tag nhẹ phía dưới trait grid nếu muốn gọn
-    const detailsCol = document.querySelector(".dossier-details");
-    if (detailsCol && Array.isArray(data.tags) && !document.getElementById("tkh-clean-tags")) {
-      const tagBox = document.createElement("div");
-      tagBox.id = "tkh-clean-tags";
-      tagBox.className = "glass-panel";
-      tagBox.style.padding = "14px 18px";
-
-      const cloud = document.createElement("div");
-      cloud.className = "tag-cloud";
-      cloud.style.borderTop = "none";
-      cloud.style.paddingTop = "0";
-
-      data.tags.forEach((t) => {
-        const span = document.createElement("span");
-        span.className = "canon-tag";
-        span.textContent = t;
-        cloud.appendChild(span);
-      });
-
-      tagBox.appendChild(cloud);
-      detailsCol.appendChild(tagBox);
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     3. SECTION 02 · VOICE BENCHMARKS
-  ------------------------------------------------------------------------ */
-  function renderVoiceFilters(data) {
-    const wrap = document.getElementById("voice-filter-pills");
-    if (!wrap || !Array.isArray(data.voiceFilters)) return;
-    wrap.innerHTML = "";
-
-    data.voiceFilters.forEach((f) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pill-btn" + (f.id === activeVoiceCat ? " active" : "");
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", String(f.id === activeVoiceCat));
-      btn.textContent = f.label;
-
-      btn.addEventListener("click", () => {
-        activeVoiceCat = f.id;
-        renderVoiceFilters(data);
-        renderVoiceCards(data);
-      });
-
-      wrap.appendChild(btn);
-    });
-  }
-
-  function renderVoiceCards(data) {
-    const list = document.getElementById("voice-cards-list");
-    if (!list || !Array.isArray(data.voiceBenchmarks)) return;
-    list.innerHTML = "";
-
-    const filtered = data.voiceBenchmarks.filter(
-      (item) => activeVoiceCat === "all" || item.cat === activeVoiceCat
-    );
-
-    filtered.forEach((item) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "voice-card panel-enter";
-
-      const meta = document.createElement("div");
-      meta.className = "voice-card-meta";
-
-      const badge = document.createElement("span");
-      badge.className = "voice-ctx-badge";
-      badge.textContent = item.ctxLabel;
-
-      const hint = document.createElement("span");
-      hint.className = "voice-play-hint";
-      hint.textContent = "♪ Nghe âm ly";
-
-      meta.appendChild(badge);
-      meta.appendChild(hint);
-
-      const quote = document.createElement("p");
-      quote.className = "voice-quote";
-      quote.textContent = item.quote;
-
-      const note = document.createElement("span");
-      note.className = "voice-note";
-      note.textContent = item.note;
-
-      btn.appendChild(meta);
-      btn.appendChild(quote);
-      btn.appendChild(note);
-
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".voice-card.is-playing").forEach((c) => {
-          c.classList.remove("is-playing");
-        });
-        btn.classList.add("is-playing");
-        window.setTimeout(() => btn.classList.remove("is-playing"), 900);
-
-        if (window.TKH_AUDIO && typeof window.TKH_AUDIO.playVoiceChime === "function") {
-          window.TKH_AUDIO.playVoiceChime();
+    if (onValidClick) {
+      containerEl.onclick = () => {
+        if (containerEl.classList.contains("has-image")) {
+          onValidClick();
         }
-      });
-
-      list.appendChild(btn);
-    });
+      };
+    }
   }
 
-  /* ------------------------------------------------------------------------
-     4. SECTION 03 · 4 CHẶNG CÂU CHUYỆN & 3 KHÔNG GIAN BẮC KINH
-  ------------------------------------------------------------------------ */
-  function renderStageTabs(data) {
-    const tabs = document.getElementById("stage-tabs");
-    if (!tabs || !Array.isArray(data.stages)) return;
-    tabs.innerHTML = "";
+  // 8. RENDER HERO & PROFILE
+  document.getElementById("hero-name").textContent = config.character.name;
+  document.getElementById("hero-role").textContent = config.character.role;
+  document.getElementById("hero-lead").textContent = config.character.lead;
 
-    data.stages.forEach((st) => {
+  const factsWrap = document.getElementById("hero-facts");
+  factsWrap.innerHTML = config.character.facts
+    .map((item) => `<span class="fact-pill">${item}</span>`)
+    .join("");
+
+  const heroPortraitFrame = document.querySelector("#hero-portrait-frame .portrait-box");
+  const heroPortraitImg = document.getElementById("hero-portrait-img");
+  bindImageWithFallback(heroPortraitImg, heroPortraitFrame, config.media.heroPortrait, () => {
+    openLightbox(config.media.heroPortrait, `${config.character.name} · ${config.character.hanzi}`);
+  });
+
+  const proseContainer = document.getElementById("profile-paragraphs");
+  proseContainer.innerHTML = config.character.paragraphs
+    .map((p) => `<p>${p}</p>`)
+    .join("");
+
+  const specsContainer = document.getElementById("profile-specs");
+  specsContainer.innerHTML = config.character.specs
+    .map(
+      (s) => `
+      <div class="spec-row">
+        <dt>${s.label}</dt>
+        <dd>${s.value}</dd>
+      </div>`
+    )
+    .join("");
+
+  // 9. RENDER WARDROBE & SƯỜN XÁM SWITCHER
+  const tabsWrap = document.getElementById("wardrobe-tabs");
+  const wardrobeWrap = document.getElementById("wardrobe-image-wrap");
+  const wardrobeImg = document.getElementById("wardrobe-img");
+  const wardrobeZh = document.getElementById("wardrobe-fallback-zh");
+  const wardrobeNote = document.getElementById("wardrobe-fallback-note");
+  const wardrobeTag = document.getElementById("wardrobe-tag");
+  const wardrobeTitle = document.getElementById("wardrobe-title");
+  const wardrobeDesc = document.getElementById("wardrobe-desc");
+  const wardrobeSwatches = document.getElementById("wardrobe-swatches");
+  const wardrobeMeta = document.getElementById("wardrobe-meta");
+
+  function selectWardrobe(idx) {
+    const item = config.wardrobe[idx];
+    if (!item) return;
+
+    tabsWrap.querySelectorAll(".tab-btn").forEach((btn, i) => {
+      btn.classList.toggle("is-active", i === idx);
+    });
+
+    wardrobeTag.textContent = item.tag;
+    wardrobeTitle.textContent = item.title;
+    wardrobeDesc.textContent = item.desc;
+    wardrobeZh.textContent = item.fallbackHanzi;
+    wardrobeNote.textContent = item.tabLabel;
+
+    wardrobeSwatches.innerHTML = item.colors
+      .map((c) => `<span class="swatch-dot" style="background:${c}" title="${c}"></span>`)
+      .join("");
+
+    wardrobeMeta.innerHTML = item.tags
+      .map((t) => `<span class="fact-pill">${t}</span>`)
+      .join("");
+
+    bindImageWithFallback(wardrobeImg, wardrobeWrap, item.image, () => {
+      openLightbox(item.image, `${item.tabLabel} · ${item.title}`);
+    });
+
+    const stage = document.querySelector(".wardrobe-stage");
+    if (stage) {
+      stage.classList.remove("swap-anim");
+      void stage.offsetWidth;
+      stage.classList.add("swap-anim");
+    }
+  }
+
+  tabsWrap.innerHTML = "";
+  config.wardrobe.forEach((item, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tab-btn";
+    btn.textContent = item.tabLabel;
+    btn.addEventListener("click", () => selectWardrobe(idx));
+    tabsWrap.appendChild(btn);
+  });
+  selectWardrobe(0);
+
+  // 10. RENDER LOCATIONS (MOON MEDALLIONS)
+  const locationsGrid = document.getElementById("locations-grid");
+  locationsGrid.innerHTML = "";
+  config.locations.forEach((loc) => {
+    const card = document.createElement("article");
+    card.className = "location-card glass-panel spotlight-card stagger-item";
+    card.innerHTML = `
+      <div class="location-medallion">
+        <img alt="${loc.name}" loading="lazy" />
+        <div class="portrait-fallback">
+          <span class="fallback-hanzi">${loc.hanzi}</span>
+        </div>
+      </div>
+      <div>
+        <p class="location-district">${loc.district}</p>
+        <h3 class="location-name">${loc.name}</h3>
+        <p class="location-desc">${loc.desc}</p>
+      </div>
+    `;
+    const imgEl = card.querySelector("img");
+    const boxEl = card.querySelector(".location-medallion");
+    bindImageWithFallback(imgEl, boxEl, loc.image, () => {
+      openLightbox(loc.image, `${loc.name} · ${loc.district}`);
+    });
+    locationsGrid.appendChild(card);
+  });
+
+  // 11. RENDER NPC DIRECTORY & FILTER
+  const npcFilters = document.getElementById("npc-filters");
+  const npcGrid = document.getElementById("npc-grid");
+  const filterOptions = [
+    { id: "all", label: "Tất Cả" },
+    { id: "family-work", label: "Thân Cận & Công Việc" },
+    { id: "art-social", label: "Nghệ Thuật & Giao Tế" }
+  ];
+  let activeNpcFilter = "all";
+
+  function renderNpcFilters() {
+    npcFilters.innerHTML = "";
+    filterOptions.forEach((opt) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "stage-tab-btn" + (st.id === activeStageId ? " active" : "");
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", String(st.id === activeStageId));
-
-      const turns = document.createElement("span");
-      turns.className = "stage-tab-turns";
-      turns.textContent = `${st.num} · ${st.turns}`;
-
-      const name = document.createElement("strong");
-      name.className = "stage-tab-name";
-      name.textContent = st.title;
-
-      btn.appendChild(turns);
-      btn.appendChild(name);
-
+      btn.className = `tab-btn ${activeNpcFilter === opt.id ? "is-active" : ""}`;
+      btn.textContent = opt.label;
       btn.addEventListener("click", () => {
-        activeStageId = st.id;
-        renderStageTabs(data);
-        renderStageViewport(data);
+        activeNpcFilter = opt.id;
+        renderNpcFilters();
+        renderNpcs();
       });
-
-      tabs.appendChild(btn);
+      npcFilters.appendChild(btn);
     });
   }
 
-  function renderStageViewport(data) {
-    const viewport = document.getElementById("stage-viewport");
-    if (!viewport || !Array.isArray(data.stages)) return;
+  function renderNpcs() {
+    npcGrid.innerHTML = "";
+    const list =
+      activeNpcFilter === "all"
+        ? config.npcs
+        : config.npcs.filter((n) => n.group === activeNpcFilter);
 
-    const st = data.stages.find((item) => item.id === activeStageId) || data.stages[0];
-    if (!st) return;
-
-    viewport.innerHTML = "";
-    const wrap = document.createElement("div");
-    wrap.className = "panel-enter";
-    wrap.style.display = "flex";
-    wrap.style.flexDirection = "column";
-    wrap.style.gap = "14px";
-
-    const head = document.createElement("div");
-    head.className = "stage-detail-head";
-
-    const h3 = document.createElement("h3");
-    h3.textContent = st.title;
-
-    const badges = document.createElement("div");
-    badges.className = "stage-badges-row";
-    [st.num, st.timeReq].forEach((txt) => {
-      const b = document.createElement("span");
-      b.className = "stage-badge";
-      b.textContent = txt;
-      badges.appendChild(b);
-    });
-
-    head.appendChild(h3);
-    head.appendChild(badges);
-
-    const grid = document.createElement("div");
-    grid.className = "stage-detail-grid";
-
-    const card1 = document.createElement("div");
-    card1.className = "stage-detail-card";
-    const c1h = document.createElement("h4");
-    c1h.textContent = "Nhịp tâm lý";
-    const c1p = document.createElement("p");
-    c1p.textContent = st.mindset;
-    card1.appendChild(c1h);
-    card1.appendChild(c1p);
-
-    const card2 = document.createElement("div");
-    card2.className = "stage-detail-card";
-    const c2h = document.createElement("h4");
-    c2h.textContent = "Khoảng cách & Hơi ấm";
-    const c2p = document.createElement("p");
-    c2p.textContent = st.intimacy;
-    card2.appendChild(c2h);
-    card2.appendChild(c2p);
-
-    grid.appendChild(card1);
-    grid.appendChild(card2);
-
-    const note = document.createElement("div");
-    note.className = "stage-unlock-note";
-    note.textContent = st.unlockNote;
-
-    wrap.appendChild(head);
-    wrap.appendChild(grid);
-    wrap.appendChild(note);
-    viewport.appendChild(wrap);
-  }
-
-  function renderSpacesGrid(data) {
-    const stack = document.getElementById("rules-accordion");
-    if (!stack || !Array.isArray(data.spaces)) return;
-    stack.innerHTML = "";
-
-    const panel = document.createElement("div");
-    panel.className = "glass-panel";
-    panel.style.padding = "20px";
-
-    const title = document.createElement("h3");
-    title.className = "panel-title";
-    title.style.marginBottom = "14px";
-    title.textContent = "⌖ Không Gian Bắc Kinh";
-
-    const grid = document.createElement("div");
-    grid.className = "location-grid";
-
-    data.spaces.forEach((loc) => {
-      const card = document.createElement("div");
-      card.className = "location-card";
-
-      const tag = document.createElement("span");
-      tag.textContent = loc.tag;
-
-      const name = document.createElement("strong");
-      name.textContent = loc.name;
-
-      const detail = document.createElement("p");
-      detail.textContent = loc.detail;
-
-      card.appendChild(tag);
-      card.appendChild(name);
-      card.appendChild(detail);
-      grid.appendChild(card);
-    });
-
-    panel.appendChild(title);
-    panel.appendChild(grid);
-    stack.appendChild(panel);
-  }
-
-  /* ------------------------------------------------------------------------
-     5. SECTION 04 · 7 GƯƠNG MẶT BẮC KINH
-  ------------------------------------------------------------------------ */
-  function renderNpcFilters(data) {
-    const wrap = document.getElementById("npc-filter-pills");
-    if (!wrap || !Array.isArray(data.npcFilters)) return;
-    wrap.innerHTML = "";
-
-    data.npcFilters.forEach((f) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pill-btn" + (f.id === activeNpcCat ? " active" : "");
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", String(f.id === activeNpcCat));
-      btn.textContent = f.label;
-
-      btn.addEventListener("click", () => {
-        activeNpcCat = f.id;
-        renderNpcFilters(data);
-        renderNpcGrid(data);
-      });
-
-      wrap.appendChild(btn);
-    });
-  }
-
-  function renderNpcGrid(data) {
-    const grid = document.getElementById("npc-grid");
-    if (!grid || !Array.isArray(data.npcs)) return;
-    grid.innerHTML = "";
-
-    const filtered = data.npcs.filter(
-      (npc) => activeNpcCat === "all" || npc.cat === activeNpcCat
-    );
-
-    filtered.forEach((npc) => {
+    list.forEach((npc) => {
       const card = document.createElement("article");
-      card.className = "npc-card panel-enter";
+      card.className = "npc-card glass-panel spotlight-card stagger-item";
+      card.innerHTML = `
+        <div class="npc-top">
+          <div class="npc-avatar-wrap">
+            <img alt="${npc.name}" loading="lazy" />
+            <div class="portrait-fallback">
+              <span class="fallback-hanzi">${npc.hanzi}</span>
+            </div>
+          </div>
+          <div>
+            <h3 class="npc-name">${npc.name}</h3>
+            <p class="npc-role">${npc.role} · ${npc.age}</p>
+          </div>
+        </div>
+        <p class="npc-summary">${npc.summary}</p>
+        <div class="npc-footer">
+          <span>${npc.groupLabel}</span>
+          <span>Xem chi tiết →</span>
+        </div>
+      `;
 
-      const top = document.createElement("div");
-      top.className = "npc-card-top";
+      const imgEl = card.querySelector("img");
+      const wrapEl = card.querySelector(".npc-avatar-wrap");
+      bindImageWithFallback(imgEl, wrapEl, npc.avatar);
 
-      const avatarWrap = document.createElement("div");
-      avatarWrap.className = "npc-avatar-wrap";
-
-      const avatar = document.createElement("span");
-      avatar.className = "npc-avatar-badge";
-      avatar.textContent = npc.initial;
-
-      const nameWrap = document.createElement("div");
-      const h3 = document.createElement("h3");
-      h3.className = "npc-name";
-      h3.textContent = npc.name;
-
-      const role = document.createElement("p");
-      role.className = "npc-role";
-      role.textContent = npc.meta;
-
-      nameWrap.appendChild(h3);
-      nameWrap.appendChild(role);
-      avatarWrap.appendChild(avatar);
-      avatarWrap.appendChild(nameWrap);
-
-      const chip = document.createElement("span");
-      chip.className = "npc-tier-chip";
-      chip.textContent = npc.tier;
-
-      top.appendChild(avatarWrap);
-      top.appendChild(chip);
-
-      const desc = document.createElement("p");
-      desc.className = "npc-desc";
-      desc.textContent = npc.desc;
-
-      const motive = document.createElement("div");
-      motive.className = "npc-motive-box";
-      const strong = document.createElement("strong");
-      strong.textContent = "Nhịp sống: ";
-      motive.appendChild(strong);
-      motive.appendChild(document.createTextNode(npc.motive));
-
-      card.appendChild(top);
-      card.appendChild(desc);
-      card.appendChild(motive);
-      grid.appendChild(card);
+      card.addEventListener("click", () => openNpcModal(npc));
+      npcGrid.appendChild(card);
     });
-  }
 
-  /* ------------------------------------------------------------------------
-     6. KHỞI CHẠY TOÀN HỆ THỐNG
-  ------------------------------------------------------------------------ */
-  function bootstrap() {
-    const data = window.TKH_DATA;
-
-    if (window.TKH_UI && typeof window.TKH_UI.init === "function") {
-      window.TKH_UI.init();
-    }
-
-    if (data) {
-      polishStaticCopy(data);
-      renderDossierSection(data);
-      renderVoiceFilters(data);
-      renderVoiceCards(data);
-      renderStageTabs(data);
-      renderStageViewport(data);
-      renderSpacesGrid(data);
-      renderNpcFilters(data);
-      renderNpcGrid(data);
-    }
-
-    if (window.TKH_AUDIO && typeof window.TKH_AUDIO.init === "function") {
-      window.TKH_AUDIO.init();
-    }
-
-    if (window.TKH_PINBOARD && typeof window.TKH_PINBOARD.init === "function") {
-      window.TKH_PINBOARD.init();
-    }
-
-    if (window.TKH_PROFILE && typeof window.TKH_PROFILE.init === "function") {
-      window.TKH_PROFILE.init();
+    if (window.WINTER_EFFECTS) {
+      window.WINTER_EFFECTS.refreshReveals();
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bootstrap);
-  } else {
-    bootstrap();
-  }
+  renderNpcFilters();
+  renderNpcs();
+
+  // 12. RENDER GALLERY
+  const galleryGrid = document.getElementById("gallery-grid");
+  galleryGrid.innerHTML = "";
+  config.gallery.forEach((item) => {
+    const card = document.createElement("figure");
+    card.className = "gallery-card glass-panel spotlight-card stagger-item";
+    card.innerHTML = `
+      <img alt="${item.title}" loading="lazy" />
+      <div class="portrait-fallback">
+        <span class="fallback-hanzi">${item.hanzi}</span>
+        <span class="fallback-note">${item.title}</span>
+      </div>
+      <figcaption class="gallery-caption">
+        <strong>${item.title}</strong>
+        <span>${item.caption}</span>
+      </figcaption>
+    `;
+    const imgEl = card.querySelector("img");
+    bindImageWithFallback(imgEl, card, item.image, () => {
+      openLightbox(item.image, `${item.title} — ${item.caption}`);
+    });
+    galleryGrid.appendChild(card);
+  });
+
 })();

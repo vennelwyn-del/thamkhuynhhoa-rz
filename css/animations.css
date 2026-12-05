@@ -1,255 +1,429 @@
 /* ==========================================================================
-   css/animations.css
-   Thẩm Khuynh Hòa (沈倾禾) · Chuyển Động Tĩnh Lặng, Sóng Âm & Nền Video
+   THẨM KHUYNH HÒA — HIỆU ỨNG CHUYỂN ĐỘNG & KHUNG HÌNH MƯỢT MÀ
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   1. TUYẾT CUỐI ĐÔNG BẮC KINH (MỜ NHẸ, TỐI ƯU PIN ANDROID / IOS)
--------------------------------------------------------------------------- */
-.snowflake {
-  position: absolute;
-  top: -16px;
-  left: var(--x, 50%);
-  width: var(--size, 3.5px);
-  height: var(--size, 3.5px);
-  border-radius: 50%;
-  background: var(--snow-color);
-  opacity: var(--alpha, 0.35);
-  will-change: transform, opacity;
-  animation: snowFall var(--dur, 16s) linear var(--delay, 0s) infinite;
+/* Chuyển mượt khi đổi chế độ Light / Dark */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition:
+    background-color 0.55s var(--ease-silk),
+    background 0.55s var(--ease-silk),
+    color 0.45s var(--ease-silk),
+    border-color 0.45s var(--ease-silk),
+    box-shadow 0.55s var(--ease-silk) !important;
 }
 
-@keyframes snowFall {
+/* ==========================================================================
+   KEYFRAMES NỀN & KHÍ CHẤT
+   ========================================================================== */
+
+/* Gợn sáng ánh nước và tuyết phản chiếu nhẹ */
+@keyframes causticWave {
   0% {
-    transform: translate3d(0, -2vh, 0) scale(0.85);
-    opacity: 0;
-  }
-  15% {
-    opacity: var(--alpha, 0.35);
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.52;
   }
   50% {
-    transform: translate3d(var(--drift, 14px), 50vh, 0) scale(1);
-  }
-  85% {
-    opacity: var(--alpha, 0.35);
+    transform: translate3d(2%, 1.5%, 0) scale(1.06);
+    opacity: 0.78;
   }
   100% {
-    transform: translate3d(calc(var(--drift, 14px) * -0.55), 104vh, 0) scale(0.9);
-    opacity: 0;
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.52;
   }
 }
 
-/* --------------------------------------------------------------------------
-   2. NỀN VIDEO CĂN HỘ & CHẾ ĐỘ KHUNG CẢNH (CINEMA MODE)
--------------------------------------------------------------------------- */
-.tkh-bg-video {
-  animation: tkhVideoReveal 900ms var(--ease-out) both;
-}
-
-@keyframes tkhVideoReveal {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-body.tkh-cinema-mode .tkh-cinema-exit {
-  animation: cinemaExitRise 320ms var(--ease-out) both;
-}
-
-@keyframes cinemaExitRise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-/* --------------------------------------------------------------------------
-   3. GATE INTRO & HIỂN THỊ THẺ KÍNH BÓNG MỜ
--------------------------------------------------------------------------- */
-.gate-intro:not(.is-hidden) .gate-hero {
-  animation: gateRise 680ms var(--ease-out) both;
-}
-
-.gate-intro:not(.is-hidden) .gate-bento-card {
-  animation: gateRise 620ms var(--ease-out) both;
-}
-
-.gate-intro:not(.is-hidden) .gate-bento-card:nth-child(1) { animation-delay: 60ms; }
-.gate-intro:not(.is-hidden) .gate-bento-card:nth-child(2) { animation-delay: 110ms; }
-.gate-intro:not(.is-hidden) .gate-bento-card:nth-child(3) { animation-delay: 160ms; }
-.gate-intro:not(.is-hidden) .gate-bento-card:nth-child(4) { animation-delay: 210ms; }
-.gate-intro:not(.is-hidden) .gate-bento-card:nth-child(5) { animation-delay: 260ms; }
-.gate-intro:not(.is-hidden) .gate-bento-card:nth-child(6) { animation-delay: 310ms; }
-
-@keyframes gateRise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.panel-enter {
-  animation: panelFadeIn 300ms var(--ease-out) both;
-}
-
-@keyframes panelFadeIn {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 6px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-/* --------------------------------------------------------------------------
-   4. SÓNG ÂM LOUNGE QUỐC MẬU (NHỊP CHẬM ÊM)
--------------------------------------------------------------------------- */
-.soundboard-panel.is-playing .viz-bars span {
-  opacity: 0.88;
-  animation: loungeWave 1.35s ease-in-out infinite alternate;
-}
-
-.soundboard-panel.is-playing .viz-bars span:nth-child(3n + 1) {
-  animation-duration: 1.05s;
-  animation-delay: -0.2s;
-}
-
-.soundboard-panel.is-playing .viz-bars span:nth-child(3n + 2) {
-  animation-duration: 1.45s;
-  animation-delay: -0.55s;
-}
-
-.soundboard-panel.is-playing .viz-bars span:nth-child(4n) {
-  animation-duration: 1.2s;
-  animation-delay: -0.8s;
-}
-
-.soundboard-panel.is-playing .viz-bars span:nth-child(5n) {
-  animation-duration: 0.9s;
-  animation-delay: -0.35s;
-}
-
-@keyframes loungeWave {
+/* Mây sương lướt nhẹ trong lớp nền dự phòng */
+@keyframes atmosphereBreath {
   0% {
-    height: 18%;
+    transform: scale(1) translate3d(0, 0, 0);
   }
   50% {
-    height: 58%;
+    transform: scale(1.05) translate3d(0, -1.5%, 0);
   }
   100% {
-    height: 86%;
+    transform: scale(1) translate3d(0, 0, 0);
   }
 }
 
-.nav-ctrl-btn[aria-pressed="true"] .audio-dot {
-  animation: audioPulse 2.2s ease-in-out infinite;
+/* Vòng tròn trăng tuyết xoay ngược chiều */
+@keyframes moonOrbitCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-@keyframes audioPulse {
+@keyframes moonOrbitCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* Bồng bềnh nhẹ cho khung ảnh tròn và nhãn chữ Hán */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+/* Nhịp thở nhẹ cho chấm sáng nhỏ */
+@keyframes pulseSoft {
   0%, 100% {
     transform: scale(1);
-    opacity: 0.8;
+    opacity: 0.75;
+    box-shadow: 0 0 0 0 var(--accent-glow);
   }
   50% {
-    transform: scale(1.3);
+    transform: scale(1.18);
     opacity: 1;
+    box-shadow: 0 0 12px 3px var(--accent-glow);
   }
 }
 
-/* --------------------------------------------------------------------------
-   5. TỬ VỤ NOIR, DÂY NỐI PINBOARD & TOAST THÔNG BÁO
--------------------------------------------------------------------------- */
-[data-noir="on"] .noir-overlay {
-  animation: noirBreath 8s ease-in-out infinite alternate;
-}
-
-@keyframes noirBreath {
-  from {
-    opacity: 0.86;
+/* Vệt lụa sáng quét qua nút bấm */
+@keyframes silkSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
   }
-  to {
-    opacity: 1;
+  100% {
+    transform: translateX(240%) skewX(-22deg);
   }
 }
 
-.pin-edge.is-dashed.is-highlighted {
-  animation: edgeFlow 1.8s linear infinite;
-}
-
-@keyframes edgeFlow {
-  from {
-    stroke-dashoffset: 22;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.toast-item {
-  animation: toastIn 240ms var(--ease-out) both;
-}
-
-.toast-item.is-leaving {
-  animation: toastOut 220ms var(--ease-out) forwards;
-}
-
-@keyframes toastIn {
-  from {
+/* Mở màn Gate Card */
+@keyframes gateCardAppear {
+  0% {
     opacity: 0;
-    transform: translate3d(0, 10px, 0) scale(0.97);
+    transform: translate3d(0, 26px, 0) scale(0.96);
+    filter: blur(10px);
   }
-  to {
+  100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
   }
 }
 
-@keyframes toastOut {
-  from {
+/* Chuyển cảnh nội dung Tab (Địa điểm & Lời thoại) */
+@keyframes tabFadeSlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    filter: blur(4px);
+  }
+  100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+/* Đĩa nhạc Radio xoay & Sóng nhạc */
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
   }
   to {
-    opacity: 0;
-    transform: translate3d(0, -6px, 0) scale(0.97);
+    transform: rotate(360deg);
   }
 }
 
-/* --------------------------------------------------------------------------
-   6. TÔN TRỌNG CHẾ ĐỘ GIẢM CHUYỂN ĐỘNG (ACCESSIBILITY & TIẾT KIỆM PIN)
--------------------------------------------------------------------------- */
+@keyframes eqDance {
+  0%, 100% {
+    height: 4px;
+    opacity: 0.55;
+  }
+  50% {
+    height: 15px;
+    opacity: 1;
+  }
+}
+
+/* Modal Lightbox bật lên mượt mà */
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   GẮN HIỆU ỨNG CHO CÁC LỚP THÀNH PHẦN
+   ========================================================================== */
+
+.fallback-atmosphere {
+  animation: atmosphereBreath 22s ease-in-out infinite;
+}
+
+.water-caustics-layer {
+  animation: causticWave 16s ease-in-out infinite;
+}
+
+.moon-ring-outer {
+  animation: moonOrbitCW 36s linear infinite;
+}
+
+.moon-ring-inner {
+  animation: moonOrbitCCW 24s linear infinite;
+}
+
+.floating-circular-vignette {
+  animation: floatGentle 6.4s ease-in-out infinite;
+}
+
+.gate-ribbon {
+  animation: floatSubtle 5.2s ease-in-out infinite;
+}
+
+.pill-dot {
+  animation: pulseSoft 2.8s ease-in-out infinite;
+}
+
+.gate-card {
+  animation: gateCardAppear 1.05s var(--ease-silk) both;
+}
+
+/* Hiệu ứng đóng màn Gate mượt mà */
+.gate-overlay {
+  transition:
+    opacity 0.85s var(--ease-silk),
+    visibility 0.85s var(--ease-silk),
+    transform 0.9s var(--ease-silk);
+}
+
+.gate-overlay.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.03);
+}
+
+.gate-overlay.is-leaving .gate-card {
+  transform: translate3d(0, -18px, 0) scale(0.97);
+  filter: blur(8px);
+  transition:
+    transform 0.7s var(--ease-silk),
+    filter 0.7s var(--ease-silk),
+    opacity 0.65s var(--ease-silk);
+  opacity: 0;
+}
+
+/* Hiển thị giao diện chính sau khi mở cổng */
+.main-header,
+.main-content,
+.site-footer {
+  transition:
+    opacity 0.9s var(--ease-silk),
+    transform 0.9s var(--ease-silk);
+}
+
+body.is-locked .main-header,
+body.is-locked .main-content,
+body.is-locked .site-footer {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  pointer-events: none;
+}
+
+body:not(.is-locked) .main-header,
+body:not(.is-locked) .main-content,
+body:not(.is-locked) .site-footer {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ==========================================================================
+   HIỆU ỨNG CUỘN TRANG (SCROLL REVEAL)
+   ========================================================================== */
+
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  filter: blur(6px);
+  transition:
+    opacity 0.85s var(--ease-silk),
+    transform 0.85s var(--ease-silk),
+    filter 0.85s var(--ease-silk);
+  will-change: opacity, transform, filter;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+/* Nút bấm có vệt lụa lướt khi hover */
+.primary-glass-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.primary-glass-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.34),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.primary-glass-btn:hover::after {
+  animation: silkSweep 0.85s var(--ease-silk);
+}
+
+.primary-glass-btn .btn-arrow {
+  display: inline-block;
+  transition: transform 0.35s var(--ease-silk);
+}
+
+.primary-glass-btn:hover .btn-arrow {
+  transform: translate3d(4px, 0, 0);
+}
+
+/* Hiệu ứng nâng nhẹ khối kính và góc trang trí Trung Hoa */
+.glass-block {
+  transition:
+    transform 0.45s var(--ease-silk),
+    background-color 0.45s var(--ease-silk),
+    border-color 0.45s var(--ease-silk),
+    box-shadow 0.45s var(--ease-silk);
+}
+
+.chinese-corner {
+  transition:
+    width 0.45s var(--ease-silk),
+    height 0.45s var(--ease-silk),
+    border-color 0.45s var(--ease-silk),
+    opacity 0.45s var(--ease-silk);
+}
+
+.glass-block:hover > .chinese-corner {
+  width: 24px;
+  height: 24px;
+  opacity: 0.95;
+}
+
+/* Lọc thẻ trang phục mượt mà */
+.wardrobe-card {
+  transition:
+    opacity 0.42s var(--ease-silk),
+    transform 0.45s var(--ease-silk),
+    box-shadow 0.45s var(--ease-silk),
+    border-color 0.45s var(--ease-silk);
+}
+
+.wardrobe-card.is-filtered-out {
+  opacity: 0;
+  transform: scale(0.95) translate3d(0, 10px, 0);
+  pointer-events: none;
+}
+
+.wardrobe-media img,
+.hero-portrait-box img,
+.npc-avatar img,
+.loc-media img {
+  transition: transform 0.75s var(--ease-silk), filter 0.6s var(--ease-silk);
+}
+
+.wardrobe-card:hover .wardrobe-media img,
+.hero-portrait-box:hover img,
+.npc-card:hover .npc-avatar img {
+  transform: scale(1.045);
+}
+
+/* Chuyển tab Không gian & Lời thoại */
+.location-panel-anim,
+.quote-fade-anim {
+  animation: tabFadeSlide 0.55s var(--ease-silk) both;
+}
+
+/* Trạng thái Radio đang phát nhạc */
+.radio-dock .vinyl-disc {
+  animation: vinylSpin 9s linear infinite;
+  animation-play-state: paused;
+}
+
+.radio-dock.is-playing .vinyl-disc {
+  animation-play-state: running;
+}
+
+.radio-dock .mini-eq i {
+  animation: eqDance 1s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.radio-dock.is-playing .mini-eq i {
+  animation-play-state: running;
+}
+
+.radio-dock.is-playing .mini-eq i:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.radio-dock.is-playing .mini-eq i:nth-child(3) {
+  animation-delay: 0.44s;
+}
+
+/* Mở đóng panel Radio mượt */
+.radio-dock {
+  transition:
+    width 0.45s var(--ease-silk),
+    padding 0.45s var(--ease-silk),
+    border-radius 0.45s var(--ease-silk),
+    transform 0.45s var(--ease-silk),
+    opacity 0.45s var(--ease-silk);
+}
+
+/* Modal Lightbox */
+.glass-modal {
+  transition: opacity 0.35s var(--ease-silk), visibility 0.35s var(--ease-silk);
+}
+
+.glass-modal.is-open .lightbox-content {
+  animation: modalPopIn 0.42s var(--ease-silk) both;
+}
+
+/* Giảm chuyển động nếu hệ điều hành cài đặt */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .snowflake,
-  .tkh-bg-video,
-  .tkh-cinema-exit,
-  .gate-hero,
-  .gate-bento-card,
-  .panel-enter,
-  .soundboard-panel.is-playing .viz-bars span,
-  .nav-ctrl-btn[aria-pressed="true"] .audio-dot,
-  [data-noir="on"] .noir-overlay,
-  .pin-edge.is-dashed.is-highlighted {
-    animation: none !important;
-  }
-
-  * {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

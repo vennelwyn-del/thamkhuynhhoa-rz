@@ -1,0 +1,166 @@
+/* ==========================================================================
+   THẨM KHUYNH HÒA — HỆ THỐNG BIẾN GIAO DIỆN (LIGHT & DARK MODE)
+   Cảm hứng: Tuyết đêm lam thẳm · Hậu Hải sương mai · Kính mờ & Lụa Trung Hoa
+   ========================================================================== */
+
+:root {
+  /* Phông chữ */
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+  --font-hanzi: 'Noto Serif SC', 'Cormorant Garamond', serif;
+
+  /* Kích thước & Bố cục */
+  --container-max: 1180px;
+  --header-height: 70px;
+  --section-gap: clamp(4.2rem, 8vw, 7rem);
+
+  /* Bo góc */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* Độ mờ kính (Frosted Glass) */
+  --glass-blur: 22px;
+  --glass-blur-heavy: 30px;
+  --glass-saturate: 145%;
+
+  /* Đường cong chuyển động */
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 0.24s;
+  --dur-base: 0.45s;
+  --dur-slow: 0.85s;
+
+  /* Thứ tự lớp (Z-index) */
+  --z-backdrop: 0;
+  --z-main: 10;
+  --z-cursor: 35;
+  --z-progress: 90;
+  --z-header: 120;
+  --z-radio: 220;
+  --z-gate: 500;
+  --z-modal: 700;
+  --z-toast: 900;
+}
+
+/* ==========================================================================
+   CHẾ ĐỘ TỐI (DARK MODE — ĐÔNG TUYẾT LAM THẲM)
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Nền & Ánh nước */
+  --bg-base: #061222;
+  --bg-deep: #030a15;
+  --bg-gradient:
+    radial-gradient(circle at 18% 18%, rgba(56, 128, 184, 0.28) 0%, transparent 48%),
+    radial-gradient(circle at 82% 24%, rgba(120, 194, 232, 0.16) 0%, transparent 44%),
+    radial-gradient(circle at 50% 85%, rgba(25, 74, 122, 0.34) 0%, transparent 56%),
+    linear-gradient(170deg, #07162a 0%, #0a1f3b 48%, #040d1b 100%);
+  --video-tint: rgba(5, 16, 32, 0.42);
+  --gate-backdrop: rgba(4, 13, 26, 0.56);
+  --caustic-color: rgba(140, 212, 248, 0.12);
+
+  /* Chữ viết */
+  --text-primary: #edf6fc;
+  --text-secondary: #bfd8ea;
+  --text-muted: #84a7c2;
+  --text-inverse: #071628;
+
+  /* Điểm nhấn băng tuyết & ấn triện Trung Hoa */
+  --accent: #9bd3f0;
+  --accent-strong: #c9ebff;
+  --accent-soft: rgba(155, 211, 240, 0.16);
+  --accent-glow: rgba(134, 206, 246, 0.34);
+
+  --seal-bg: rgba(162, 62, 62, 0.82);
+  --seal-border: rgba(232, 168, 168, 0.42);
+  --seal-text: #fdf4f2;
+
+  /* Block kính mờ (độ tương phản cao tránh chìm chữ trên video) */
+  --glass-bg: rgba(8, 22, 42, 0.68);
+  --glass-bg-hover: rgba(12, 30, 56, 0.78);
+  --glass-bg-elevated: rgba(10, 26, 48, 0.84);
+  --glass-border: rgba(176, 220, 246, 0.22);
+  --glass-border-strong: rgba(196, 232, 252, 0.38);
+  --glass-inset: inset 0 1px 0 rgba(226, 244, 255, 0.14);
+  --glass-shadow: 0 20px 50px rgba(2, 8, 18, 0.55);
+
+  /* Khung ảnh & Thành phần phụ */
+  --media-placeholder-bg: linear-gradient(145deg, rgba(16, 44, 78, 0.72), rgba(7, 20, 38, 0.88));
+  --divider-line: rgba(166, 212, 240, 0.16);
+  --pill-bg: rgba(15, 36, 64, 0.68);
+  --btn-primary-bg: linear-gradient(135deg, rgba(164, 218, 246, 0.92), rgba(114, 184, 224, 0.88));
+  --btn-primary-text: #061628;
+
+  /* Màu hạt tuyết & ánh sáng Canvas */
+  --particle-color: 224, 244, 255;
+  --particle-glow: 138, 210, 248;
+  --cursor-aura: rgba(145, 214, 250, 0.16);
+
+  /* Thanh cuộn */
+  --scrollbar-track: #061222;
+  --scrollbar-thumb: rgba(155, 211, 240, 0.32);
+}
+
+/* ==========================================================================
+   CHẾ ĐỘ SÁNG (LIGHT MODE — SƯƠNG MAI HẬU HẢI & BẠCH TRÀ)
+   ========================================================================== */
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Nền & Sương sáng */
+  --bg-base: #eaf3f9;
+  --bg-deep: #d6e6f2;
+  --bg-gradient:
+    radial-gradient(circle at 20% 15%, rgba(162, 208, 234, 0.45) 0%, transparent 48%),
+    radial-gradient(circle at 80% 25%, rgba(255, 255, 255, 0.75) 0%, transparent 46%),
+    radial-gradient(circle at 50% 85%, rgba(142, 190, 220, 0.32) 0%, transparent 56%),
+    linear-gradient(170deg, #f3f8fc 0%, #e4eff7 52%, #d8e7f2 100%);
+  --video-tint: rgba(236, 245, 252, 0.46);
+  --gate-backdrop: rgba(230, 241, 249, 0.52);
+  --caustic-color: rgba(88, 152, 194, 0.12);
+
+  /* Chữ viết mực lam đậm dễ đọc */
+  --text-primary: #10253a;
+  --text-secondary: #2b4964;
+  --text-muted: #56738c;
+  --text-inverse: #f4f9fd;
+
+  /* Điểm nhấn thanh lam & ấn triện chu sa */
+  --accent: #2f6f96;
+  --accent-strong: #1c5376;
+  --accent-soft: rgba(47, 111, 150, 0.12);
+  --accent-glow: rgba(65, 134, 176, 0.24);
+
+  --seal-bg: rgba(168, 60, 60, 0.88);
+  --seal-border: rgba(168, 60, 60, 0.32);
+  --seal-text: #fff9f7;
+
+  /* Block kính mờ sáng trong trẻo nhưng giữ nền đủ đục để đọc chữ rõ trên video */
+  --glass-bg: rgba(246, 251, 255, 0.78);
+  --glass-bg-hover: rgba(252, 254, 255, 0.88);
+  --glass-bg-elevated: rgba(250, 253, 255, 0.90);
+  --glass-border: rgba(54, 108, 145, 0.20);
+  --glass-border-strong: rgba(47, 111, 150, 0.36);
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  --glass-shadow: 0 18px 44px rgba(24, 58, 88, 0.12);
+
+  /* Khung ảnh & Thành phần phụ */
+  --media-placeholder-bg: linear-gradient(145deg, rgba(226, 239, 248, 0.86), rgba(206, 226, 240, 0.92));
+  --divider-line: rgba(47, 111, 150, 0.16);
+  --pill-bg: rgba(255, 255, 255, 0.72);
+  --btn-primary-bg: linear-gradient(135deg, #275f85, #3c7ea8);
+  --btn-primary-text: #f7fbff;
+
+  /* Màu hạt tuyết & ánh sáng Canvas */
+  --particle-color: 255, 255, 255;
+  --particle-glow: 94, 158, 198;
+  --cursor-aura: rgba(62, 134, 178, 0.14);
+
+  /* Thanh cuộn */
+  --scrollbar-track: #e6eff6;
+  --scrollbar-thumb: rgba(47, 111, 150, 0.32);
+}
