@@ -1,0 +1,225 @@
+/* ==========================================================================
+   FILE 5/11 · css/animations.css
+   Thẩm Khuynh Hòa (沈倾禾) · Hiệu Ứng Tuyết Bắc Kinh, Sóng Âm & Chuyển Cảnh
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. HIỆU ỨNG TUYẾT CUỐI ĐÔNG BẮC KINH (GPU-ACCELERATED)
+-------------------------------------------------------------------------- */
+.snowflake {
+  position: absolute;
+  top: -16px;
+  left: var(--x, 50%);
+  width: var(--size, 4px);
+  height: var(--size, 4px);
+  border-radius: 50%;
+  background: var(--snow-color);
+  opacity: var(--alpha, 0.55);
+  will-change: transform, opacity;
+  animation: snowFall var(--dur, 14s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -2vh, 0) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--alpha, 0.55);
+  }
+  50% {
+    transform: translate3d(var(--drift, 18px), 50vh, 0) scale(1);
+  }
+  88% {
+    opacity: var(--alpha, 0.55);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 18px) * -0.6), 104vh, 0) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. GATE INTRO & CHUYỂN CẢNH NỘI DUNG
+-------------------------------------------------------------------------- */
+.gate-intro:not(.is-hidden) .gate-hero {
+  animation: gateRise 620ms var(--ease-out) both;
+}
+
+.gate-intro:not(.is-hidden) .gate-bento-card {
+  animation: gateRise 580ms var(--ease-out) both;
+}
+
+.gate-intro:not(.is-hidden) .gate-bento-card:nth-child(1) { animation-delay: 60ms; }
+.gate-intro:not(.is-hidden) .gate-bento-card:nth-child(2) { animation-delay: 110ms; }
+.gate-intro:not(.is-hidden) .gate-bento-card:nth-child(3) { animation-delay: 160ms; }
+.gate-intro:not(.is-hidden) .gate-bento-card:nth-child(4) { animation-delay: 210ms; }
+.gate-intro:not(.is-hidden) .gate-bento-card:nth-child(5) { animation-delay: 260ms; }
+.gate-intro:not(.is-hidden) .gate-bento-card:nth-child(6) { animation-delay: 310ms; }
+
+@keyframes gateRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.panel-enter {
+  animation: panelFadeIn 280ms var(--ease-out) both;
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. SÓNG ÂM LOUNGE QUỐC MẬU & ĐÈN TÍN HIỆU
+-------------------------------------------------------------------------- */
+.soundboard-panel.is-playing .viz-bars span {
+  opacity: 0.92;
+  animation: loungeWave 1.15s ease-in-out infinite alternate;
+}
+
+.soundboard-panel.is-playing .viz-bars span:nth-child(3n + 1) {
+  animation-duration: 0.85s;
+  animation-delay: -0.2s;
+}
+
+.soundboard-panel.is-playing .viz-bars span:nth-child(3n + 2) {
+  animation-duration: 1.25s;
+  animation-delay: -0.55s;
+}
+
+.soundboard-panel.is-playing .viz-bars span:nth-child(4n) {
+  animation-duration: 1.05s;
+  animation-delay: -0.8s;
+}
+
+.soundboard-panel.is-playing .viz-bars span:nth-child(5n) {
+  animation-duration: 0.72s;
+  animation-delay: -0.35s;
+}
+
+@keyframes loungeWave {
+  0% {
+    height: 18%;
+  }
+  50% {
+    height: 62%;
+  }
+  100% {
+    height: 92%;
+  }
+}
+
+/* Nhịp sáng nhẹ ở chấm audio khi đang phát trên thanh điều hướng */
+.nav-ctrl-btn[aria-pressed="true"] .audio-dot {
+  animation: audioPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes audioPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. BỘ LỌC NOIR, DÂY NỐI PINBOARD & TOAST THÔNG BÁO
+-------------------------------------------------------------------------- */
+[data-noir="on"] .noir-overlay {
+  animation: noirBreath 7s ease-in-out infinite alternate;
+}
+
+@keyframes noirBreath {
+  from {
+    opacity: 0.88;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Dòng chảy mờ cho các dây nối nét đứt (quá khứ / bạn tình cũ) khi được chọn */
+.pin-edge.is-dashed.is-highlighted {
+  animation: edgeFlow 1.6s linear infinite;
+}
+
+@keyframes edgeFlow {
+  from {
+    stroke-dashoffset: 22;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Toast vào & ra mượt mà trên cả Desktop lẫn Mobile */
+.toast-item {
+  animation: toastIn 240ms var(--ease-out) both;
+}
+
+.toast-item.is-leaving {
+  animation: toastOut 220ms var(--ease-out) forwards;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.97);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. TÔN TRỌNG CHẾ ĐỘ GIẢM CHUYỂN ĐỘNG (ACCESSIBILITY)
+-------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .snowflake,
+  .gate-hero,
+  .gate-bento-card,
+  .panel-enter,
+  .soundboard-panel.is-playing .viz-bars span,
+  .nav-ctrl-btn[aria-pressed="true"] .audio-dot,
+  [data-noir="on"] .noir-overlay,
+  .pin-edge.is-dashed.is-highlighted {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
