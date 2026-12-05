@@ -72,10 +72,15 @@
 
       if (targetUrl && targetUrl.trim()) {
         el.setAttribute('href', targetUrl.trim());
+        el.addEventListener('click', (e) => {
+          // Ngăn sự kiện nổi bọt khi link nằm trên khung ảnh chân dung
+          e.stopPropagation();
+        });
       } else {
         el.setAttribute('href', '#');
         el.addEventListener('click', (e) => {
           e.preventDefault();
+          e.stopPropagation();
           showToast('Chưa điền đường dẫn trong tệp js/config.js.');
         });
       }
@@ -130,9 +135,13 @@
       const isDark = theme === 'dark';
       if (gateThemeBtn) {
         const label = $('.theme-label', gateThemeBtn);
+        const glyph = $('.pill-glyph', gateThemeBtn);
         if (label) label.textContent = isDark ? 'Chế độ Sáng' : 'Chế độ Tối';
+        if (glyph) glyph.textContent = isDark ? '☀' : '☾';
       }
       if (headerThemeBtn) {
+        const icon = $('.theme-icon', headerThemeBtn);
+        if (icon) icon.textContent = isDark ? '☾' : '☀';
         headerThemeBtn.setAttribute(
           'title',
           isDark ? 'Chuyển sang chế độ Sáng' : 'Chuyển sang chế độ Tối'
@@ -455,7 +464,7 @@
   }
 
   // ========================================================================
-  // 8. LIGHTBOX PHÓNG TO ẢNH
+  // 8. LIGHTBOX PHÓNG TO ẢNH (KHÔNG CHẶN LINK TRÊN ẢNH)
   // ========================================================================
   function openLightboxFromImage(imgEl, captionText) {
     const modal = $('#lightbox-modal');
@@ -483,7 +492,9 @@
     if (!modal) return;
 
     $$('[data-lightbox-trigger]').forEach((box) => {
-      box.addEventListener('click', () => {
+      box.addEventListener('click', (e) => {
+        // Nếu bấm vào link overlay hoặc nút bên trong khung ảnh thì không mở Lightbox
+        if (e.target.closest('a, button')) return;
         const img = $('img', box);
         const caption = img ? img.alt : '';
         openLightboxFromImage(img, caption);
@@ -672,7 +683,6 @@
       collapseBtn.addEventListener('click', () => setDropdownOpen(false));
     }
 
-    // Đóng bảng Audio khi bấm ra ngoài hoặc nhấn Escape
     document.addEventListener('click', (e) => {
       if (dock && !dock.classList.contains('is-collapsed') && !dock.contains(e.target)) {
         setDropdownOpen(false);
@@ -797,7 +807,6 @@
       if (radioController) radioController.collapse();
 
       gate.style.display = 'flex';
-      // Ép trình duyệt cập nhật lại khung hình trước khi bỏ is-leaving để chuyển cảnh mượt
       void gate.offsetWidth;
       gate.classList.remove('is-leaving');
       document.body.classList.add('is-locked');
@@ -897,7 +906,7 @@
           : isCrystal
           ? 3.2 + Math.random() * 2.5
           : 0.9 + depth * 1.9,
-        vy: (0.28 + depth * 0.58),
+        vy: 0.28 + depth * 0.58,
         vx: (Math.random() - 0.5) * 0.3,
         phase: Math.random() * Math.PI * 2,
         rot: Math.random() * Math.PI * 2,

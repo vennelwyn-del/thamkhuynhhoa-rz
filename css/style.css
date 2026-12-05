@@ -164,7 +164,7 @@ ul {
 }
 
 /* ==========================================================================
-   THÀNH PHẦN KÍNH MỜ, BLOCK LINK NHỎ & HỌA TIẾT TRUNG HOA
+   THÀNH PHẦN KÍNH MỜ, BLOCK LINK NHỎ & CHI TIẾT GOTHIC - TRUNG HOA
    ========================================================================== */
 
 .glass-block {
@@ -213,7 +213,32 @@ ul {
   border-right: 1.5px solid var(--accent);
 }
 
-/* Block kính mờ nhỏ gọn giống kiểu Website chính / Gate Intro */
+.gothic-ornament {
+  color: var(--accent);
+  opacity: 0.85;
+  font-size: 0.9em;
+}
+
+.gothic-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 1.65rem 0 1.35rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  opacity: 0.82;
+}
+
+.gothic-divider::before,
+.gothic-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--divider-line), transparent);
+}
+
+/* Block kính mờ nhỏ gọn giống Website chính / Gate Intro */
 .frosted-link-pill {
   display: inline-flex;
   align-items: center;
@@ -253,10 +278,10 @@ ul {
 .pill-glyph {
   font-size: 0.82rem;
   color: var(--accent);
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
-/* Block CTA kính mờ trang nhã (không quá chói, đồng bộ kiểu block mờ) */
+/* Block CTA kính mờ cho nút chính ở Gate */
 .frosted-cta-pill {
   display: inline-flex;
   align-items: center;
@@ -489,7 +514,7 @@ img.is-loaded + .vignette-fallback {
   align-items: center;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -528,11 +553,11 @@ img.is-loaded + .vignette-fallback {
 
 .gate-actions .frosted-cta-pill,
 .gate-actions .frosted-link-pill {
-  width: min(290px, 100%);
+  width: min(295px, 100%);
 }
 
 /* ==========================================================================
-   THANH TRÊN CÙNG (CĂN GIỮA CHUẨN, CÂN ĐỐI TRÁI - GIỮA - PHẢI)
+   THANH TRÊN CÙNG (CĂN GIỮA CHUẨN, TRÁI - GIỮA - PHẢI CÂN ĐỐI)
    ========================================================================== */
 
 .main-header {
@@ -567,7 +592,7 @@ img.is-loaded + .vignette-fallback {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.05rem;
+  gap: 1.1rem;
   flex-wrap: nowrap;
 }
 
@@ -608,7 +633,7 @@ img.is-loaded + .vignette-fallback {
 }
 
 /* ==========================================================================
-   TRÌNH PHÁT AUDIO TRÊN THANH HEADER (PHÍA TRÊN BÊN PHẢI)
+   TRÌNH PHÁT AUDIO TRÊN THANH HEADER
    ========================================================================== */
 
 .radio-dock {
@@ -705,7 +730,7 @@ img.is-loaded + .vignette-fallback {
 .radio-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.45rem;
   font-size: 0.82rem;
   font-weight: 500;
   color: var(--accent-strong);
@@ -881,12 +906,12 @@ img.is-loaded + .vignette-fallback {
 }
 
 /* ==========================================================================
-   1. HERO SECTION
+   1. HERO SECTION & BLOCK KÍNH MỜ NHỎ TRÊN ẢNH
    ========================================================================== */
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.95fr;
+  grid-template-columns: 1.2fr 0.95fr;
   gap: 1.6rem;
   align-items: stretch;
 }
@@ -944,21 +969,10 @@ img.is-loaded + .vignette-fallback {
   max-width: 56ch;
 }
 
-.hero-cta-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 1.75rem;
-}
-
 .hero-quick-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.75rem;
-  margin-top: 2rem;
-  padding-top: 1.45rem;
-  border-top: 1px solid var(--divider-line);
 }
 
 .stat-pill {
@@ -1028,12 +1042,32 @@ img.is-loaded + .vignette-fallback {
   object-fit: cover;
 }
 
+/* Block kính mờ nhỏ dẫn link Google AI Studio nằm trực tiếp trên ảnh */
+.portrait-link-overlay {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 4;
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border-color: var(--glass-border-strong);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), var(--glass-inset);
+  padding: 0.42rem 0.92rem;
+  font-size: 0.9rem;
+}
+
+.portrait-link-overlay:hover {
+  box-shadow: 0 12px 30px var(--accent-glow), var(--glass-inset);
+}
+
 .floating-circular-vignette {
   position: absolute;
   left: 1.2rem;
   bottom: 1.2rem;
-  width: 96px;
-  height: 96px;
+  z-index: 3;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
   overflow: hidden;
   border: 1.5px solid var(--glass-border-strong);
@@ -1516,54 +1550,14 @@ img.is-loaded + .vignette-fallback {
 }
 
 /* ==========================================================================
-   8. CỔNG KẾT NỐI & FOOTER
+   8. FOOTER TỐI GIẢN
    ========================================================================== */
-
-.portal-card {
-  padding: 2.8rem 2rem;
-  text-align: center;
-}
-
-.portal-seal {
-  display: inline-grid;
-  place-items: center;
-  width: 50px;
-  height: 50px;
-  margin-bottom: 1rem;
-  border-radius: 12px;
-  font-family: var(--font-hanzi);
-  font-size: 1.15rem;
-  color: var(--seal-text);
-  background: var(--seal-bg);
-  border: 1px solid var(--seal-border);
-}
-
-.portal-title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
-  font-weight: 500;
-}
-
-.portal-desc {
-  max-width: 52ch;
-  margin: 0.8rem auto 1.65rem;
-  font-size: 0.94rem;
-  color: var(--text-secondary);
-}
-
-.portal-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.75rem;
-}
 
 .site-footer {
   width: min(var(--container-max), calc(100% - 2rem));
   margin: 0 auto 2.5rem;
   border-radius: var(--radius-pill);
-  padding: 0.9rem 1.35rem;
+  padding: 0.88rem 1.35rem;
 }
 
 .footer-inner {
@@ -1598,7 +1592,7 @@ img.is-loaded + .vignette-fallback {
 .footer-links {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.7rem;
 }
 
 /* ==========================================================================
@@ -1683,7 +1677,7 @@ img.is-loaded + .vignette-fallback {
    RESPONSIVE MOBILE & TABLET
    ========================================================================== */
 
-@media (max-width: 1120px) {
+@media (max-width: 1080px) {
   .main-nav {
     position: fixed;
     top: calc(var(--header-height) + 8px);
@@ -1744,10 +1738,6 @@ img.is-loaded + .vignette-fallback {
 }
 
 @media (max-width: 680px) {
-  .header-right [data-link="aiStudio"] {
-    display: none;
-  }
-
   .frosted-link-pill {
     padding: 0.36rem 0.72rem;
     font-size: 0.84rem;
@@ -1774,10 +1764,17 @@ img.is-loaded + .vignette-fallback {
   }
 
   .floating-circular-vignette {
-    width: 76px;
-    height: 76px;
+    width: 74px;
+    height: 74px;
     left: 0.85rem;
     bottom: 0.85rem;
+  }
+
+  .portrait-link-overlay {
+    right: 10px;
+    bottom: 10px;
+    padding: 0.36rem 0.76rem;
+    font-size: 0.82rem;
   }
 
   .info-row {
@@ -1791,5 +1788,21 @@ img.is-loaded + .vignette-fallback {
 
   .gate-ribbon {
     left: 16px;
+  }
+}
+
+@media (max-width: 460px) {
+  .main-header {
+    padding: 0.42rem 0.55rem;
+  }
+
+  .frosted-link-pill {
+    padding: 0.32rem 0.58rem;
+    font-size: 0.78rem;
+    gap: 0.28rem;
+  }
+
+  .radio-toggle-panel {
+    font-size: 0.8rem;
   }
 }
