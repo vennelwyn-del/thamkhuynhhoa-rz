@@ -12,12 +12,10 @@
   <meta property="og:title" content="Thẩm Khuynh Hòa — Bắc Kinh" />
   <meta property="og:description" content="Trang giới thiệu nhân vật Thẩm Khuynh Hòa." />
 
-  <!-- Google Fonts: Hỗ trợ tiếng Việt & chữ Hán thanh lịch -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Stylesheets -->
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/animations.css" />
   <link rel="stylesheet" href="css/style.css" />
@@ -38,7 +36,6 @@
     <canvas id="snow-canvas"></canvas>
   </div>
 
-  <!-- Thanh tiến trình cuộn & vệt sáng theo con trỏ -->
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
 
@@ -47,14 +44,18 @@
        ========================================================= -->
   <section id="gate-overlay" class="gate-overlay" aria-label="Cổng vào trang giới thiệu">
     <div class="gate-top-controls">
-      <a class="glass-pill-btn" data-link="baoUng" href="#" target="_blank" rel="noopener noreferrer">
-        <span class="pill-dot"></span>
-        <span>Về Báo Ứng</span>
-      </a>
-      <button id="gate-theme-toggle" class="glass-pill-btn" type="button" aria-label="Đổi chế độ sáng tối">
-        <span class="theme-icon" aria-hidden="true">◐</span>
-        <span class="theme-label">Chế độ Sáng</span>
-      </button>
+      <div class="gate-top-left">
+        <a class="frosted-link-pill" data-link="baoUng" href="#" target="_blank" rel="noopener noreferrer">
+          <span class="pill-glyph" aria-hidden="true">≺✦</span>
+          <span>Website chính</span>
+        </a>
+      </div>
+      <div class="gate-top-right">
+        <button id="gate-theme-toggle" class="frosted-link-pill" type="button" aria-label="Đổi chế độ sáng tối">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span class="theme-label">Chế độ Sáng</span>
+        </button>
+      </div>
     </div>
 
     <div class="gate-card glass-block">
@@ -92,11 +93,11 @@
       </p>
 
       <div class="gate-actions">
-        <button id="enter-site-btn" class="primary-glass-btn" type="button">
+        <button id="enter-site-btn" class="frosted-cta-pill" type="button">
           <span>Mở hồ sơ &amp; Phát nhạc</span>
           <span class="btn-arrow" aria-hidden="true">→</span>
         </button>
-        <button id="enter-silent-btn" class="ghost-glass-btn" type="button">
+        <button id="enter-silent-btn" class="frosted-link-pill" type="button">
           <span>Vào trang không bật nhạc</span>
         </button>
       </div>
@@ -104,17 +105,21 @@
   </section>
 
   <!-- =========================================================
-       THANH ĐIỀU HƯỚNG CHÍNH
+       THANH ĐIỀU HƯỚNG & CÔNG CỤ PHÍA TRÊN
+       Trái: Website chính + Gate Intro | Giữa: Mục lục | Phải: AI Studio + Audio + Sáng/Tối
        ========================================================= -->
   <header id="main-header" class="main-header glass-block">
     <div class="header-inner">
-      <a href="#hero" class="brand-mark">
-        <span class="brand-seal" aria-hidden="true">沈</span>
-        <span class="brand-text">
-          <span class="brand-name">Thẩm Khuynh Hòa</span>
-          <span class="brand-sub">Bắc Kinh · Hồ sơ</span>
-        </span>
-      </a>
+      <div class="header-left">
+        <a class="frosted-link-pill" data-link="baoUng" href="#" target="_blank" rel="noopener noreferrer" title="Về website chính Báo Ứng">
+          <span class="pill-glyph" aria-hidden="true">≺✦</span>
+          <span>Website chính</span>
+        </a>
+        <button id="reopen-gate-btn" class="frosted-link-pill" type="button" title="Mở lại Gate Intro">
+          <span class="pill-glyph" aria-hidden="true">⌖</span>
+          <span>Gate Intro</span>
+        </button>
+      </div>
 
       <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
         <a href="#profile" class="nav-link">Hồ sơ</a>
@@ -125,16 +130,66 @@
         <a href="#quotes" class="nav-link">Lời thoại</a>
       </nav>
 
-      <div class="header-tools">
-        <a class="tool-link glass-pill-btn" data-link="baoUng" href="#" target="_blank" rel="noopener noreferrer">
-          <span>Báo Ứng</span>
-        </a>
-        <a class="tool-link tool-link-accent glass-pill-btn" data-link="aiStudio" href="#" target="_blank" rel="noopener noreferrer">
+      <div class="header-right">
+        <a class="frosted-link-pill" data-link="aiStudio" href="#" target="_blank" rel="noopener noreferrer" title="Trò chuyện trên Google AI Studio">
+          <span class="pill-glyph" aria-hidden="true">✦</span>
           <span>AI Studio</span>
         </a>
+
+        <!-- TRÌNH PHÁT AUDIO PHÍA TRÊN -->
+        <div id="radio-dock" class="radio-dock is-collapsed" aria-label="Trình phát Audio">
+          <div class="radio-top-pill">
+            <button id="radio-quick-play" class="radio-quick-play" type="button" aria-label="Phát hoặc tạm dừng nhạc" title="Phát / Tạm dừng">
+              <span class="vinyl-disc is-small" aria-hidden="true"></span>
+            </button>
+            <button id="radio-toggle-panel" class="radio-toggle-panel" type="button" aria-expanded="false" aria-label="Mở bảng điều khiển Audio">
+              <span class="mini-eq" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </span>
+              <span class="mini-label" id="radio-mini-label">Audio</span>
+              <span class="caret" aria-hidden="true">▾</span>
+            </button>
+          </div>
+
+          <div class="radio-panel glass-block">
+            <div class="radio-header">
+              <div class="radio-badge">
+                <span class="vinyl-disc is-small" aria-hidden="true"></span>
+                <span>Bắc Kinh FM · Audio</span>
+              </div>
+              <button id="radio-collapse-btn" class="icon-glass-btn small" type="button" aria-label="Đóng bảng Audio">×</button>
+            </div>
+
+            <div class="radio-track-info">
+              <div class="track-title" id="radio-track-title">Chưa có bài nhạc</div>
+              <div class="track-artist" id="radio-track-artist">Thêm link nhạc trong js/config.js</div>
+            </div>
+
+            <div class="radio-progress-wrap">
+              <span class="time-text" id="radio-current-time">0:00</span>
+              <input type="range" id="radio-seek" class="radio-slider" min="0" max="100" value="0" aria-label="Tiến độ bài hát" />
+              <span class="time-text" id="radio-duration">0:00</span>
+            </div>
+
+            <div class="radio-controls">
+              <button id="radio-prev-btn" class="icon-glass-btn small" type="button" aria-label="Bài trước">◁</button>
+              <button id="radio-play-btn" class="play-glass-btn" type="button" aria-label="Phát hoặc tạm dừng">▶</button>
+              <button id="radio-next-btn" class="icon-glass-btn small" type="button" aria-label="Bài tiếp theo">▷</button>
+              <div class="volume-wrap">
+                <span class="vol-icon" aria-hidden="true">♪</span>
+                <input type="range" id="radio-volume" class="radio-slider vol-slider" min="0" max="1" step="0.05" value="0.65" aria-label="Âm lượng" />
+              </div>
+            </div>
+
+            <ul class="radio-playlist" id="radio-playlist" aria-label="Danh sách phát"></ul>
+          </div>
+          <audio id="radio-audio" preload="metadata"></audio>
+        </div>
+
         <button id="theme-toggle" class="icon-glass-btn" type="button" aria-label="Chuyển chế độ sáng tối" title="Chuyển chế độ Sáng / Tối">
           <span class="theme-icon" aria-hidden="true">◐</span>
         </button>
+
         <button id="mobile-menu-btn" class="icon-glass-btn mobile-only" type="button" aria-label="Mở menu">
           <span>≡</span>
         </button>
@@ -167,12 +222,14 @@
           </p>
 
           <div class="hero-cta-group">
-            <a class="primary-glass-btn" data-link="aiStudio" href="#" target="_blank" rel="noopener noreferrer">
-              <span>Trò chuyện tại Google AI Studio</span>
+            <a class="frosted-cta-pill" data-link="aiStudio" href="#" target="_blank" rel="noopener noreferrer">
+              <span class="pill-glyph" aria-hidden="true">✦</span>
+              <span>Chatbot Google AI Studio</span>
               <span class="btn-arrow" aria-hidden="true">↗</span>
             </a>
-            <a class="ghost-glass-btn" data-link="baoUng" href="#" target="_blank" rel="noopener noreferrer">
-              <span>Trở về trang chính Báo Ứng</span>
+            <a class="frosted-link-pill" data-link="baoUng" href="#" target="_blank" rel="noopener noreferrer">
+              <span class="pill-glyph" aria-hidden="true">≺✦</span>
+              <span>Website chính Báo Ứng</span>
             </a>
           </div>
 
@@ -392,7 +449,7 @@
         </div>
 
         <div class="location-stage" id="location-stage">
-          <!-- Nội dung được render mượt mà từ js/main.js và js/config.js -->
+          <!-- Render tự động từ js/main.js & js/config.js -->
         </div>
       </div>
     </section>
@@ -463,7 +520,7 @@
       </div>
 
       <div class="npc-grid" id="npc-grid">
-        <!-- Dữ liệu và link ảnh NPC được render tự động từ js/config.js -->
+        <!-- Dữ liệu và link ảnh NPC được render từ js/config.js -->
       </div>
     </section>
 
@@ -501,18 +558,20 @@
         <div class="chinese-corner corner-br" aria-hidden="true"></div>
 
         <span class="portal-seal" aria-hidden="true">倾禾</span>
-        <h3 class="portal-title">Tiếp tục hành trình tại Bắc Kinh</h3>
+        <h3 class="portal-title">Tiếp tục tại Bắc Kinh</h3>
         <p class="portal-desc">
           Mở phiên trò chuyện trực tiếp cùng Thẩm Khuynh Hòa trên Google AI Studio hoặc quay lại danh mục chung tại trang chính Báo Ứng.
         </p>
 
         <div class="portal-actions">
-          <a class="primary-glass-btn" data-link="aiStudio" href="#" target="_blank" rel="noopener noreferrer">
-            <span>Mở Chatbot trên Google AI Studio</span>
+          <a class="frosted-cta-pill" data-link="aiStudio" href="#" target="_blank" rel="noopener noreferrer">
+            <span class="pill-glyph" aria-hidden="true">✦</span>
+            <span>Google AI Studio</span>
             <span class="btn-arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="ghost-glass-btn" data-link="baoUng" href="#" target="_blank" rel="noopener noreferrer">
-            <span>Về Website chính Báo Ứng</span>
+          <a class="frosted-link-pill" data-link="baoUng" href="#" target="_blank" rel="noopener noreferrer">
+            <span class="pill-glyph" aria-hidden="true">≺✦</span>
+            <span>Website chính Báo Ứng</span>
           </a>
         </div>
       </div>
@@ -529,65 +588,23 @@
         <span>Thẩm Khuynh Hòa · Bắc Kinh</span>
       </div>
       <div class="footer-links">
-        <a data-link="baoUng" href="#" target="_blank" rel="noopener noreferrer">Website chính Báo Ứng</a>
-        <span aria-hidden="true">·</span>
-        <a data-link="aiStudio" href="#" target="_blank" rel="noopener noreferrer">Google AI Studio</a>
+        <a class="frosted-link-pill compact" data-link="baoUng" href="#" target="_blank" rel="noopener noreferrer">
+          <span class="pill-glyph" aria-hidden="true">≺✦</span>
+          <span>Website chính</span>
+        </a>
+        <a class="frosted-link-pill compact" data-link="aiStudio" href="#" target="_blank" rel="noopener noreferrer">
+          <span class="pill-glyph" aria-hidden="true">✦</span>
+          <span>AI Studio</span>
+        </a>
       </div>
     </div>
   </footer>
 
   <!-- =========================================================
-       TRÌNH PHÁT RADIO NỔI (GLASS DOCK)
-       ========================================================= -->
-  <aside id="radio-dock" class="radio-dock glass-block is-collapsed" aria-label="Trình phát nhạc Radio">
-    <button id="radio-mini-btn" class="radio-mini-btn" type="button" aria-label="Mở bảng điều khiển Radio">
-      <span class="vinyl-disc" aria-hidden="true"></span>
-      <span class="mini-eq" aria-hidden="true">
-        <i></i><i></i><i></i>
-      </span>
-      <span class="mini-label">Radio</span>
-    </button>
-
-    <div class="radio-panel">
-      <div class="radio-header">
-        <div class="radio-badge">
-          <span class="vinyl-disc is-small" aria-hidden="true"></span>
-          <span>Bắc Kinh FM · Radio</span>
-        </div>
-        <button id="radio-collapse-btn" class="icon-glass-btn small" type="button" aria-label="Thu gọn Radio">−</button>
-      </div>
-
-      <div class="radio-track-info">
-        <div class="track-title" id="radio-track-title">Chưa có bài nhạc</div>
-        <div class="track-artist" id="radio-track-artist">Thêm link nhạc trong js/config.js</div>
-      </div>
-
-      <div class="radio-progress-wrap">
-        <span class="time-text" id="radio-current-time">0:00</span>
-        <input type="range" id="radio-seek" class="radio-slider" min="0" max="100" value="0" aria-label="Tiến độ bài hát" />
-        <span class="time-text" id="radio-duration">0:00</span>
-      </div>
-
-      <div class="radio-controls">
-        <button id="radio-prev-btn" class="icon-glass-btn small" type="button" aria-label="Bài trước">◁</button>
-        <button id="radio-play-btn" class="play-glass-btn" type="button" aria-label="Phát hoặc tạm dừng">▶</button>
-        <button id="radio-next-btn" class="icon-glass-btn small" type="button" aria-label="Bài tiếp theo">▷</button>
-        <div class="volume-wrap">
-          <span class="vol-icon" aria-hidden="true">♪</span>
-          <input type="range" id="radio-volume" class="radio-slider vol-slider" min="0" max="1" step="0.05" value="0.65" aria-label="Âm lượng" />
-        </div>
-      </div>
-
-      <ul class="radio-playlist" id="radio-playlist" aria-label="Danh sách phát"></ul>
-    </div>
-    <audio id="radio-audio" preload="metadata"></audio>
-  </aside>
-
-  <!-- =========================================================
-       MODAL PHÓNG TO ẢNH (LIGHTBOX) & MODAL CHI TIẾT NPC
+       MODAL PHÓNG TO ẢNH (LIGHTBOX) & THÔNG BÁO
        ========================================================= -->
   <div id="lightbox-modal" class="glass-modal" aria-hidden="true" role="dialog" aria-label="Xem ảnh kích thước lớn">
-    <button id="lightbox-close" class="modal-close-btn glass-pill-btn" type="button" aria-label="Đóng">Đóng ×</button>
+    <button id="lightbox-close" class="modal-close-btn frosted-link-pill" type="button" aria-label="Đóng">Đóng ×</button>
     <div class="lightbox-content glass-block">
       <img id="lightbox-img" src="" alt="" />
       <p id="lightbox-caption" class="lightbox-caption"></p>
@@ -596,7 +613,6 @@
 
   <div id="toast-notify" class="toast-notify glass-block" role="status" aria-live="polite"></div>
 
-  <!-- Scripts -->
   <script src="js/config.js"></script>
   <script src="js/main.js"></script>
 </body>

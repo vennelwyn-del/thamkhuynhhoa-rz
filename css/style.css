@@ -164,7 +164,7 @@ ul {
 }
 
 /* ==========================================================================
-   THÀNH PHẦN KÍNH MỜ & HỌA TIẾT TRUNG HOA DÙNG CHUNG
+   THÀNH PHẦN KÍNH MỜ, BLOCK LINK NHỎ & HỌA TIẾT TRUNG HOA
    ========================================================================== */
 
 .glass-block {
@@ -213,95 +213,100 @@ ul {
   border-right: 1.5px solid var(--accent);
 }
 
-/* Nút bấm */
-.glass-pill-btn {
+/* Block kính mờ nhỏ gọn giống kiểu Website chính / Gate Intro */
+.frosted-link-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.52rem 1rem;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.42rem 0.92rem;
   border-radius: var(--radius-pill);
   background: var(--pill-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--glass-border);
-  font-size: 0.84rem;
+  box-shadow: var(--glass-inset);
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
   font-weight: 500;
-  color: var(--text-primary);
-  transition: transform var(--dur-fast) var(--ease-silk), border-color var(--dur-fast), background-color var(--dur-fast);
-}
-
-.glass-pill-btn:hover {
-  transform: translateY(-2px);
-  border-color: var(--glass-border-strong);
-  background: var(--glass-bg-hover);
-}
-
-.pill-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.primary-glass-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  padding: 0.85rem 1.55rem;
-  border-radius: var(--radius-pill);
-  background: var(--btn-primary-bg);
-  color: var(--btn-primary-text);
-  font-size: 0.92rem;
-  font-weight: 600;
   letter-spacing: 0.01em;
-  box-shadow: 0 10px 26px var(--accent-glow);
-  transition: transform var(--dur-fast) var(--ease-silk), box-shadow var(--dur-fast);
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease-silk),
+    border-color var(--dur-fast),
+    background-color var(--dur-fast),
+    box-shadow var(--dur-fast);
 }
 
-.primary-glass-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 32px var(--accent-glow);
+.frosted-link-pill:hover {
+  transform: translateY(-1.5px);
+  border-color: var(--glass-border-strong);
+  background: var(--glass-bg-hover);
 }
 
-.ghost-glass-btn {
+.frosted-link-pill.compact {
+  padding: 0.36rem 0.82rem;
+  font-size: 0.88rem;
+}
+
+.pill-glyph {
+  font-size: 0.82rem;
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+/* Block CTA kính mờ trang nhã (không quá chói, đồng bộ kiểu block mờ) */
+.frosted-cta-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  padding: 0.85rem 1.45rem;
+  gap: 0.52rem;
+  padding: 0.68rem 1.32rem;
   border-radius: var(--radius-pill);
-  background: var(--pill-bg);
-  border: 1px solid var(--glass-border);
-  color: var(--text-primary);
-  font-size: 0.9rem;
+  background: var(--accent-soft);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16), var(--glass-inset);
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
   font-weight: 500;
-  transition: transform var(--dur-fast) var(--ease-silk), border-color var(--dur-fast), background-color var(--dur-fast);
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease-silk),
+    border-color var(--dur-fast),
+    background-color var(--dur-fast),
+    box-shadow var(--dur-fast);
 }
 
-.ghost-glass-btn:hover {
+.frosted-cta-pill:hover {
   transform: translateY(-2px);
-  border-color: var(--glass-border-strong);
   background: var(--glass-bg-hover);
+  box-shadow: 0 12px 28px var(--accent-glow), var(--glass-inset);
 }
 
 .icon-glass-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: var(--pill-bg);
   border: 1px solid var(--glass-border);
-  font-size: 1rem;
+  backdrop-filter: blur(14px);
+  font-size: 0.94rem;
+  flex-shrink: 0;
   transition: transform var(--dur-fast) var(--ease-silk), border-color var(--dur-fast), background-color var(--dur-fast);
 }
 
 .icon-glass-btn.small {
-  width: 32px;
-  height: 32px;
-  font-size: 0.86rem;
+  width: 30px;
+  height: 30px;
+  font-size: 0.84rem;
 }
 
 .icon-glass-btn:hover {
@@ -376,11 +381,22 @@ img.is-loaded + .vignette-fallback {
 .gate-top-controls {
   position: fixed;
   top: 1.15rem;
+  left: 1.25rem;
   right: 1.25rem;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  justify-content: space-between;
+  gap: 0.75rem;
   z-index: 5;
+  pointer-events: none;
+}
+
+.gate-top-left,
+.gate-top-right {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  pointer-events: auto;
 }
 
 .gate-card {
@@ -391,7 +407,6 @@ img.is-loaded + .vignette-fallback {
   border-radius: var(--radius-xl);
 }
 
-/* Nhãn chữ Hán dọc kiểu dải lụa cổ điển */
 .gate-ribbon {
   position: absolute;
   top: -1px;
@@ -427,7 +442,6 @@ img.is-loaded + .vignette-fallback {
   border-radius: 4px;
 }
 
-/* Khung tròn ảnh đại diện ở Gate */
 .gate-avatar-wrap {
   position: relative;
   width: 142px;
@@ -512,24 +526,25 @@ img.is-loaded + .vignette-fallback {
   gap: 0.7rem;
 }
 
-.gate-actions .primary-glass-btn,
-.gate-actions .ghost-glass-btn {
-  width: min(300px, 100%);
+.gate-actions .frosted-cta-pill,
+.gate-actions .frosted-link-pill {
+  width: min(290px, 100%);
 }
 
 /* ==========================================================================
-   THANH ĐIỀU HƯỚNG CHÍNH (HEADER)
+   THANH TRÊN CÙNG (CĂN GIỮA CHUẨN, CÂN ĐỐI TRÁI - GIỮA - PHẢI)
    ========================================================================== */
 
 .main-header {
   position: fixed;
   top: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(var(--container-max), calc(100% - 2rem));
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: min(1240px, calc(100% - 2rem));
   z-index: var(--z-header);
   border-radius: var(--radius-pill);
-  padding: 0.55rem 1rem;
+  padding: 0.48rem 0.75rem;
   background: var(--glass-bg-elevated);
 }
 
@@ -537,56 +552,31 @@ img.is-loaded + .vignette-fallback {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-}
-
-.brand-seal {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  font-family: var(--font-hanzi);
-  font-size: 1rem;
-  color: var(--seal-text);
-  background: var(--seal-bg);
-  border: 1px solid var(--seal-border);
-}
-
-.brand-text {
+.header-left,
+.header-right {
   display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-
-.brand-name {
-  font-family: var(--font-serif);
-  font-size: 1.08rem;
-  font-weight: 600;
-}
-
-.brand-sub {
-  font-size: 0.72rem;
-  color: var(--text-muted);
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
 }
 
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 1.2rem;
+  justify-content: center;
+  gap: 1.05rem;
+  flex-wrap: nowrap;
 }
 
 .nav-link {
   position: relative;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   color: var(--text-secondary);
   padding: 0.3rem 0.1rem;
+  white-space: nowrap;
   transition: color var(--dur-fast);
 }
 
@@ -613,24 +603,229 @@ img.is-loaded + .vignette-fallback {
   transform: scaleX(1);
 }
 
-.header-tools {
+.mobile-only {
+  display: none;
+}
+
+/* ==========================================================================
+   TRÌNH PHÁT AUDIO TRÊN THANH HEADER (PHÍA TRÊN BÊN PHẢI)
+   ========================================================================== */
+
+.radio-dock {
+  position: relative;
+}
+
+.radio-top-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.25rem 0.72rem 0.25rem 0.3rem;
+  border-radius: var(--radius-pill);
+  background: var(--pill-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-inset);
+  transition: border-color var(--dur-fast), background-color var(--dur-fast);
+}
+
+.radio-top-pill:hover {
+  border-color: var(--glass-border-strong);
+  background: var(--glass-bg-hover);
+}
+
+.radio-quick-play {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.radio-toggle-panel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.radio-toggle-panel .caret {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.vinyl-disc {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, var(--accent-strong) 0 3.5px, var(--glass-bg) 3.5px 5.5px, var(--text-primary) 5.5px 12px);
+  border: 1px solid var(--glass-border-strong);
+  opacity: 0.92;
+}
+
+.vinyl-disc.is-small {
+  width: 22px;
+  height: 22px;
+}
+
+.mini-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.mini-eq i {
+  display: block;
+  width: 2px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.radio-panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  width: min(340px, calc(100vw - 2rem));
+  padding: 1.15rem;
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg-elevated);
+  z-index: var(--z-radio);
+}
+
+.radio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.radio-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--accent-strong);
+}
+
+.radio-track-info {
+  margin-bottom: 0.8rem;
+}
+
+.track-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-artist {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.radio-progress-wrap {
+  display: grid;
+  grid-template-columns: 36px 1fr 36px;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.time-text {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.radio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--divider-line);
+  outline: none;
+  cursor: pointer;
+}
+
+.radio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-strong);
+  border: 2px solid var(--bg-base);
+}
+
+.radio-controls {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  margin-bottom: 0.85rem;
 }
 
-.tool-link {
-  padding: 0.42rem 0.88rem;
-  font-size: 0.8rem;
-}
-
-.tool-link-accent {
-  border-color: var(--glass-border-strong);
+.play-glass-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
   background: var(--accent-soft);
+  border: 1px solid var(--glass-border-strong);
+  color: var(--text-primary);
+  font-size: 0.9rem;
 }
 
-.mobile-only {
-  display: none;
+.volume-wrap {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 92px;
+}
+
+.vol-icon {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.radio-playlist {
+  max-height: 132px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--divider-line);
+}
+
+.playlist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-align: left;
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+
+.playlist-item:hover,
+.playlist-item.is-active {
+  background: var(--accent-soft);
+  color: var(--text-primary);
 }
 
 /* ==========================================================================
@@ -752,8 +947,9 @@ img.is-loaded + .vignette-fallback {
 .hero-cta-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-top: 1.85rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
 }
 
 .hero-quick-stats {
@@ -786,7 +982,6 @@ img.is-loaded + .vignette-fallback {
   color: var(--text-primary);
 }
 
-/* Khung ảnh Hero + Dải chữ dọc + Hình tròn tuyết Hậu Hải */
 .hero-visual {
   padding: 1.5rem;
   display: flex;
@@ -930,11 +1125,11 @@ img.is-loaded + .vignette-fallback {
 }
 
 .filter-btn {
-  padding: 0.52rem 1.1rem;
+  padding: 0.5rem 1.08rem;
   border-radius: var(--radius-pill);
   font-size: 0.86rem;
   color: var(--text-secondary);
-  transition: background-color var(--dur-fast), color var(--dur-fast), transform var(--dur-fast);
+  transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
 }
 
 .filter-btn:hover {
@@ -942,9 +1137,10 @@ img.is-loaded + .vignette-fallback {
 }
 
 .filter-btn.is-active {
-  background: var(--btn-primary-bg);
-  color: var(--btn-primary-text);
-  font-weight: 600;
+  background: var(--accent-soft);
+  border: 1px solid var(--glass-border-strong);
+  color: var(--text-primary);
+  font-weight: 500;
 }
 
 .wardrobe-grid {
@@ -1294,10 +1490,10 @@ img.is-loaded + .vignette-fallback {
 }
 
 .quote-tab.is-active {
-  background: var(--btn-primary-bg);
-  color: var(--btn-primary-text);
-  border-color: transparent;
-  font-weight: 600;
+  background: var(--accent-soft);
+  border-color: var(--glass-border-strong);
+  color: var(--text-primary);
+  font-weight: 500;
 }
 
 .quote-display {
@@ -1324,19 +1520,19 @@ img.is-loaded + .vignette-fallback {
    ========================================================================== */
 
 .portal-card {
-  padding: 3.3rem 2rem;
+  padding: 2.8rem 2rem;
   text-align: center;
 }
 
 .portal-seal {
   display: inline-grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  margin-bottom: 1.1rem;
+  width: 50px;
+  height: 50px;
+  margin-bottom: 1rem;
   border-radius: 12px;
   font-family: var(--font-hanzi);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   color: var(--seal-text);
   background: var(--seal-bg);
   border: 1px solid var(--seal-border);
@@ -1344,13 +1540,13 @@ img.is-loaded + .vignette-fallback {
 
 .portal-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
   font-weight: 500;
 }
 
 .portal-desc {
   max-width: 52ch;
-  margin: 0.85rem auto 1.85rem;
+  margin: 0.8rem auto 1.65rem;
   font-size: 0.94rem;
   color: var(--text-secondary);
 }
@@ -1359,14 +1555,15 @@ img.is-loaded + .vignette-fallback {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.85rem;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .site-footer {
   width: min(var(--container-max), calc(100% - 2rem));
   margin: 0 auto 2.5rem;
   border-radius: var(--radius-pill);
-  padding: 0.95rem 1.5rem;
+  padding: 0.9rem 1.35rem;
 }
 
 .footer-inner {
@@ -1385,219 +1582,23 @@ img.is-loaded + .vignette-fallback {
   gap: 0.65rem;
 }
 
+.brand-seal {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-family: var(--font-hanzi);
+  font-size: 0.95rem;
+  color: var(--seal-text);
+  background: var(--seal-bg);
+  border: 1px solid var(--seal-border);
+}
+
 .footer-links {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-}
-
-.footer-links a:hover {
-  color: var(--accent-strong);
-}
-
-/* ==========================================================================
-   TRÌNH PHÁT RADIO NỔI
-   ========================================================================== */
-
-.radio-dock {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  z-index: var(--z-radio);
-  background: var(--glass-bg-elevated);
-}
-
-.radio-dock.is-collapsed {
-  border-radius: var(--radius-pill);
-  padding: 0.45rem 0.95rem 0.45rem 0.55rem;
-}
-
-.radio-dock:not(.is-collapsed) {
-  width: min(340px, calc(100vw - 2rem));
-  padding: 1.15rem;
-  border-radius: var(--radius-lg);
-}
-
-.radio-mini-btn {
-  display: flex;
-  align-items: center;
   gap: 0.55rem;
-}
-
-.radio-dock:not(.is-collapsed) .radio-mini-btn {
-  display: none;
-}
-
-.radio-dock.is-collapsed .radio-panel {
-  display: none;
-}
-
-.vinyl-disc {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at center, var(--accent-strong) 0 4px, var(--glass-bg) 4px 6px, var(--text-primary) 6px 14px);
-  border: 1px solid var(--glass-border-strong);
-  opacity: 0.9;
-}
-
-.vinyl-disc.is-small {
-  width: 20px;
-  height: 20px;
-}
-
-.mini-eq {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2.5px;
-  height: 15px;
-}
-
-.mini-eq i {
-  display: block;
-  width: 2.5px;
-  height: 5px;
-  border-radius: 2px;
-  background: var(--accent);
-}
-
-.mini-label {
-  font-size: 0.84rem;
-  font-weight: 500;
-}
-
-.radio-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.85rem;
-}
-
-.radio-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--accent-strong);
-}
-
-.radio-track-info {
-  margin-bottom: 0.8rem;
-}
-
-.track-title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.track-artist {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.radio-progress-wrap {
-  display: grid;
-  grid-template-columns: 36px 1fr 36px;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.8rem;
-}
-
-.time-text {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.radio-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 4px;
-  border-radius: 999px;
-  background: var(--divider-line);
-  outline: none;
-  cursor: pointer;
-}
-
-.radio-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--accent-strong);
-  border: 2px solid var(--bg-base);
-}
-
-.radio-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.85rem;
-}
-
-.play-glass-btn {
-  display: inline-grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--btn-primary-bg);
-  color: var(--btn-primary-text);
-  font-size: 0.92rem;
-  box-shadow: 0 6px 16px var(--accent-glow);
-}
-
-.volume-wrap {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  width: 92px;
-}
-
-.vol-icon {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.radio-playlist {
-  max-height: 132px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding-top: 0.65rem;
-  border-top: 1px solid var(--divider-line);
-}
-
-.playlist-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  width: 100%;
-  padding: 0.45rem 0.65rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-  text-align: left;
-  transition: background-color var(--dur-fast), color var(--dur-fast);
-}
-
-.playlist-item:hover,
-.playlist-item.is-active {
-  background: var(--accent-soft);
-  color: var(--text-primary);
 }
 
 /* ==========================================================================
@@ -1682,7 +1683,7 @@ img.is-loaded + .vignette-fallback {
    RESPONSIVE MOBILE & TABLET
    ========================================================================== */
 
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
   .main-nav {
     position: fixed;
     top: calc(var(--header-height) + 8px);
@@ -1717,7 +1718,9 @@ img.is-loaded + .vignette-fallback {
   .mobile-only {
     display: inline-flex;
   }
+}
 
+@media (max-width: 960px) {
   .hero-grid,
   .profile-grid,
   .location-layout,
@@ -1740,9 +1743,22 @@ img.is-loaded + .vignette-fallback {
   }
 }
 
-@media (max-width: 640px) {
-  .header-tools .tool-link {
+@media (max-width: 680px) {
+  .header-right [data-link="aiStudio"] {
     display: none;
+  }
+
+  .frosted-link-pill {
+    padding: 0.36rem 0.72rem;
+    font-size: 0.84rem;
+  }
+
+  .radio-panel {
+    position: fixed;
+    top: calc(var(--header-height) + 12px);
+    left: 1rem;
+    right: 1rem;
+    width: auto;
   }
 
   .hero-info {
@@ -1775,10 +1791,5 @@ img.is-loaded + .vignette-fallback {
 
   .gate-ribbon {
     left: 16px;
-  }
-
-  .radio-dock {
-    right: 0.85rem;
-    bottom: 0.85rem;
   }
 }

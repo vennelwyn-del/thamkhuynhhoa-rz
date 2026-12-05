@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THẨM KHUYNH HÒA — HIỆU ỨNG CHUYỂN ĐỘNG & KHUNG HÌNH MƯỢT MÀ
+   THẨM KHUYNH HÒA — HIỆU ỨNG CHUYỂN ĐỘNG, TUYẾT RƠI ĐA TẦNG & KHUNG HÌNH
    ========================================================================== */
 
 /* Chuyển mượt khi đổi chế độ Light / Dark */
@@ -16,10 +16,9 @@ html.theme-transitioning *::after {
 }
 
 /* ==========================================================================
-   KEYFRAMES NỀN & KHÍ CHẤT
+   KEYFRAMES NỀN & TUYẾT RƠI ĐA TẦNG
    ========================================================================== */
 
-/* Gợn sáng ánh nước và tuyết phản chiếu nhẹ */
 @keyframes causticWave {
   0% {
     transform: translate3d(-2%, -1%, 0) scale(1);
@@ -35,7 +34,6 @@ html.theme-transitioning *::after {
   }
 }
 
-/* Mây sương lướt nhẹ trong lớp nền dự phòng */
 @keyframes atmosphereBreath {
   0% {
     transform: scale(1) translate3d(0, 0, 0);
@@ -45,6 +43,31 @@ html.theme-transitioning *::after {
   }
   100% {
     transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+/* Hai lớp tuyết nền rơi tuần hoàn không điểm đứt */
+@keyframes snowLayerFallFar {
+  0% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(22px, 130px, 0);
+  }
+  100% {
+    transform: translate3d(0px, 260px, 0);
+  }
+}
+
+@keyframes snowLayerFallNear {
+  0% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(-26px, 170px, 0);
+  }
+  100% {
+    transform: translate3d(0px, 340px, 0);
   }
 }
 
@@ -86,21 +109,7 @@ html.theme-transitioning *::after {
   }
 }
 
-/* Nhịp thở nhẹ cho chấm sáng nhỏ */
-@keyframes pulseSoft {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.75;
-    box-shadow: 0 0 0 0 var(--accent-glow);
-  }
-  50% {
-    transform: scale(1.18);
-    opacity: 1;
-    box-shadow: 0 0 12px 3px var(--accent-glow);
-  }
-}
-
-/* Vệt lụa sáng quét qua nút bấm */
+/* Vệt lụa sáng quét qua nút */
 @keyframes silkSweep {
   0% {
     transform: translateX(-140%) skewX(-22deg);
@@ -138,7 +147,7 @@ html.theme-transitioning *::after {
   }
 }
 
-/* Đĩa nhạc Radio xoay & Sóng nhạc */
+/* Đĩa nhạc Audio xoay & Sóng nhạc */
 @keyframes vinylSpin {
   from {
     transform: rotate(0deg);
@@ -154,12 +163,12 @@ html.theme-transitioning *::after {
     opacity: 0.55;
   }
   50% {
-    height: 15px;
+    height: 14px;
     opacity: 1;
   }
 }
 
-/* Modal Lightbox bật lên mượt mà */
+/* Modal Lightbox */
 @keyframes modalPopIn {
   0% {
     opacity: 0;
@@ -172,7 +181,7 @@ html.theme-transitioning *::after {
 }
 
 /* ==========================================================================
-   GẮN HIỆU ỨNG CHO CÁC LỚP THÀNH PHẦN
+   GẮN HIỆU ỨNG CHO NỀN, TUYẾT RƠI & GATE
    ========================================================================== */
 
 .fallback-atmosphere {
@@ -181,6 +190,45 @@ html.theme-transitioning *::after {
 
 .water-caustics-layer {
   animation: causticWave 16s ease-in-out infinite;
+}
+
+/* Lớp tuyết mịn xa xăm */
+.water-caustics-layer::before {
+  content: '';
+  position: absolute;
+  top: -260px;
+  left: -40px;
+  right: -40px;
+  bottom: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.4px 1.4px at 28px 42px, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1.1px 1.1px at 96px 118px, rgba(215, 240, 255, 0.45), transparent),
+    radial-gradient(1.6px 1.6px at 168px 66px, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.2px 1.2px at 224px 190px, rgba(215, 240, 255, 0.42), transparent),
+    radial-gradient(1.3px 1.3px at 62px 214px, rgba(255, 255, 255, 0.48), transparent),
+    radial-gradient(1px 1px at 144px 158px, rgba(255, 255, 255, 0.38), transparent);
+  background-size: 260px 260px;
+  animation: snowLayerFallFar 14s linear infinite;
+}
+
+/* Lớp bông tuyết mờ gần hơn */
+.water-caustics-layer::after {
+  content: '';
+  position: absolute;
+  top: -340px;
+  left: -50px;
+  right: -50px;
+  bottom: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2.4px 2.4px at 44px 72px, rgba(255, 255, 255, 0.42), transparent),
+    radial-gradient(2px 2px at 152px 180px, rgba(196, 232, 255, 0.36), transparent),
+    radial-gradient(2.8px 2.8px at 268px 110px, rgba(255, 255, 255, 0.38), transparent),
+    radial-gradient(1.9px 1.9px at 110px 290px, rgba(220, 244, 255, 0.34), transparent),
+    radial-gradient(2.3px 2.3px at 298px 250px, rgba(255, 255, 255, 0.35), transparent);
+  background-size: 340px 340px;
+  animation: snowLayerFallNear 10.5s linear infinite;
 }
 
 .moon-ring-outer {
@@ -199,15 +247,11 @@ html.theme-transitioning *::after {
   animation: floatSubtle 5.2s ease-in-out infinite;
 }
 
-.pill-dot {
-  animation: pulseSoft 2.8s ease-in-out infinite;
-}
-
 .gate-card {
   animation: gateCardAppear 1.05s var(--ease-silk) both;
 }
 
-/* Hiệu ứng đóng màn Gate mượt mà */
+/* Đóng / mở lại Gate mượt mà */
 .gate-overlay {
   transition:
     opacity 0.85s var(--ease-silk),
@@ -225,14 +269,14 @@ html.theme-transitioning *::after {
 .gate-overlay.is-leaving .gate-card {
   transform: translate3d(0, -18px, 0) scale(0.97);
   filter: blur(8px);
+  opacity: 0;
   transition:
     transform 0.7s var(--ease-silk),
     filter 0.7s var(--ease-silk),
     opacity 0.65s var(--ease-silk);
-  opacity: 0;
 }
 
-/* Hiển thị giao diện chính sau khi mở cổng */
+/* Hiển thị thanh trên cùng & nội dung sau khi mở Gate (giữ nguyên căn giữa) */
 .main-header,
 .main-content,
 .site-footer {
@@ -241,7 +285,17 @@ html.theme-transitioning *::after {
     transform 0.9s var(--ease-silk);
 }
 
-body.is-locked .main-header,
+body.is-locked .main-header {
+  opacity: 0;
+  transform: translate3d(0, -14px, 0);
+  pointer-events: none;
+}
+
+body:not(.is-locked) .main-header {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 body.is-locked .main-content,
 body.is-locked .site-footer {
   opacity: 0;
@@ -249,7 +303,6 @@ body.is-locked .site-footer {
   pointer-events: none;
 }
 
-body:not(.is-locked) .main-header,
 body:not(.is-locked) .main-content,
 body:not(.is-locked) .site-footer {
   opacity: 1;
@@ -257,7 +310,7 @@ body:not(.is-locked) .site-footer {
 }
 
 /* ==========================================================================
-   HIỆU ỨNG CUỘN TRANG (SCROLL REVEAL)
+   HIỆU ỨNG CUỘN TRANG & TƯƠNG TÁC
    ========================================================================== */
 
 .reveal-item {
@@ -277,13 +330,13 @@ body:not(.is-locked) .site-footer {
   filter: blur(0);
 }
 
-/* Nút bấm có vệt lụa lướt khi hover */
-.primary-glass-btn {
+/* Vệt lụa lướt trên block CTA kính mờ */
+.frosted-cta-pill {
   position: relative;
   overflow: hidden;
 }
 
-.primary-glass-btn::after {
+.frosted-cta-pill::after {
   content: '';
   position: absolute;
   top: 0;
@@ -293,27 +346,38 @@ body:not(.is-locked) .site-footer {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.34),
+    rgba(255, 255, 255, 0.24),
     transparent
   );
   transform: translateX(-140%) skewX(-22deg);
   pointer-events: none;
 }
 
-.primary-glass-btn:hover::after {
+.frosted-cta-pill:hover::after {
   animation: silkSweep 0.85s var(--ease-silk);
 }
 
-.primary-glass-btn .btn-arrow {
+.frosted-cta-pill .btn-arrow {
   display: inline-block;
   transition: transform 0.35s var(--ease-silk);
 }
 
-.primary-glass-btn:hover .btn-arrow {
-  transform: translate3d(4px, 0, 0);
+.frosted-cta-pill:hover .btn-arrow {
+  transform: translate3d(3px, -1px, 0);
 }
 
-/* Hiệu ứng nâng nhẹ khối kính và góc trang trí Trung Hoa */
+.frosted-link-pill .pill-glyph,
+.frosted-cta-pill .pill-glyph {
+  display: inline-block;
+  transition: transform 0.35s var(--ease-silk), opacity 0.35s ease;
+}
+
+.frosted-link-pill:hover .pill-glyph,
+.frosted-cta-pill:hover .pill-glyph {
+  transform: scale(1.12);
+}
+
+/* Khối kính mờ & góc kiến trúc Trung Hoa */
 .glass-block {
   transition:
     transform 0.45s var(--ease-silk),
@@ -336,7 +400,7 @@ body:not(.is-locked) .site-footer {
   opacity: 0.95;
 }
 
-/* Lọc thẻ trang phục mượt mà */
+/* Lọc trang phục */
 .wardrobe-card {
   transition:
     opacity 0.42s var(--ease-silk),
@@ -364,13 +428,16 @@ body:not(.is-locked) .site-footer {
   transform: scale(1.045);
 }
 
-/* Chuyển tab Không gian & Lời thoại */
+/* Chuyển Tab Địa điểm & Lời thoại */
 .location-panel-anim,
 .quote-fade-anim {
   animation: tabFadeSlide 0.55s var(--ease-silk) both;
 }
 
-/* Trạng thái Radio đang phát nhạc */
+/* ==========================================================================
+   TRÌNH PHÁT AUDIO PHÍA TRÊN (DROPDOWN & ĐĨA XOAY)
+   ========================================================================== */
+
 .radio-dock .vinyl-disc {
   animation: vinylSpin 9s linear infinite;
   animation-play-state: paused;
@@ -397,14 +464,32 @@ body:not(.is-locked) .site-footer {
   animation-delay: 0.44s;
 }
 
-/* Mở đóng panel Radio mượt */
-.radio-dock {
+.radio-panel {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, -10px, 0) scale(0.97);
+  transform-origin: top right;
+  pointer-events: none;
   transition:
-    width 0.45s var(--ease-silk),
-    padding 0.45s var(--ease-silk),
-    border-radius 0.45s var(--ease-silk),
-    transform 0.45s var(--ease-silk),
-    opacity 0.45s var(--ease-silk);
+    opacity 0.34s var(--ease-silk),
+    transform 0.38s var(--ease-silk),
+    visibility 0.34s var(--ease-silk);
+}
+
+.radio-dock:not(.is-collapsed) .radio-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+.radio-toggle-panel .caret {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-silk);
+}
+
+.radio-dock:not(.is-collapsed) .radio-toggle-panel .caret {
+  transform: rotate(180deg);
 }
 
 /* Modal Lightbox */
@@ -416,7 +501,6 @@ body:not(.is-locked) .site-footer {
   animation: modalPopIn 0.42s var(--ease-silk) both;
 }
 
-/* Giảm chuyển động nếu hệ điều hành cài đặt */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
