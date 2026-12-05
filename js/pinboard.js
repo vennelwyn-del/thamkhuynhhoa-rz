@@ -1,6 +1,6 @@
 /* ==========================================================================
-   FILE 9/11 · js/pinboard.js
-   Thẩm Khuynh Hòa (沈倾禾) · Sơ Đồ Dây Nối Quan Hệ SVG Tương Tác
+   FILE 4/6 (JS) · js/pinboard.js
+   Thẩm Khuynh Hòa (沈倾禾) · Sơ Đồ Kết Nối Quan Hệ Bắc Kinh
    ========================================================================== */
 
 (function () {
@@ -15,10 +15,10 @@
   let initialized = false;
 
   const GROUP_LABELS = {
-    all: "ĐANG XEM TỔNG QUAN MẠNG LƯỚI",
-    marriage: "NHÓM: HÔN NHÂN & GIA TỘC BẮC KINH",
-    business: "NHÓM: QUỸ KINH HOA & ĐỜI SỐNG QUỐC MẬU",
-    past: "NHÓM: QUÁ KHỨ & 2 BẠN TÌNH CŨ CANON"
+    all: "TỔNG QUAN MẠNG LƯỚI",
+    marriage: "HÔN NHÂN & GIA ĐÌNH",
+    business: "CÔNG VIỆC & ĐỜI SỐNG",
+    past: "NGƯỜI QUEN CŨ"
   };
 
   function getBoardData() {
@@ -171,7 +171,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. BẢNG INSPECTOR ĐỌC CHI TIẾT DÂY NỐI
+     3. KHUNG CHI TIẾT LIÊN KẾT
   ------------------------------------------------------------------------ */
   function renderInspector() {
     const inspector = document.getElementById("pinboard-inspector");
@@ -190,12 +190,12 @@
       if (title) {
         title.textContent =
           activeGroup === "all"
-            ? "Chạm vào một nhân vật trên sơ đồ"
+            ? "Chạm một điểm trên sơ đồ"
             : `Đang lọc: ${GROUP_LABELS[activeGroup]}`;
       }
       if (desc) {
         desc.textContent =
-          "Chọn bất kỳ nút nào (như Thẩm Khuynh Hòa, {{user}}, Lương Văn Tâm, Ôn Nhược Thủy, Hứa Gia Ý hay Triệu Kỳ Sơn) để làm rõ các dây nối ràng buộc trực tiếp.";
+          "Chọn bất kỳ thẻ nhân vật hoặc địa điểm nào để xem mối liên kết xung quanh Thẩm Khuynh Hòa.";
       }
 
       if (linksWrap) {
@@ -251,7 +251,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. XỬ LÝ TƯƠNG TÁC & ĐỒNG BỘ NÚT LỌC
+     4. XỬ LÝ CHỌN & ĐẶT LẠI BỘ LỌC
   ------------------------------------------------------------------------ */
   function syncFilterButtons() {
     document.querySelectorAll("#pinboard-filters .pill-btn[data-pin-group]").forEach((btn) => {
